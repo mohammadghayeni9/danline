@@ -4,7 +4,7 @@ import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
 
-import './assets/main.css'
+import './assets/css/main.css'
 
 const app = createApp(App)
 
@@ -13,4 +13,4 @@ app.use(router)
 
 setTimeout(() => {
     app.mount('#app');
-}, 30000)
+}, 3000)
