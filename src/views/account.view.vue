@@ -1,6 +1,11 @@
 <script setup>
 import mainLogoSVG from '@/components/svgs/main-logo.svg'
 import LoginForm from '@/components/forms/account/LoginForm.vue';
+import PhoneNumberForm from '@/components/forms/account/PhoneNumberForm.vue'
+import VerificationCodeForm from '@/components/forms/account/VerificationCodeForm.vue'
+import RegisterForm from '@/components/forms/account/RegisterForm.vue';
+import SendCode from '@/components/forms/account/SendCode.vue';
+import ForgetPassword from '@/components/forms/account/ForgetPassword.vue';
 
 </script>
 
@@ -12,6 +17,11 @@ import LoginForm from '@/components/forms/account/LoginForm.vue';
             </div>
             <div class="account-view__wrapper-form">
                 <LoginForm />
+                <!-- <PhoneNumberForm /> -->
+                <!-- <VerificationCodeForm /> -->
+                <!-- <RegisterForm /> -->
+                <!-- <ForgetPassword /> -->
+                <!-- <SendCode /> -->
             </div>
         </div>
     </div>
@@ -27,6 +37,7 @@ import LoginForm from '@/components/forms/account/LoginForm.vue';
     &__wrapper {
         display: flex;
         flex-direction: column;
+        align-items: center;
         margin-top: 5rem;
         &-logo {
 
