@@ -12,7 +12,8 @@
     "sass": "^1.62.1",
     "vite-svg-loader": "^4.0.0",
     "vue": "^3.2.47",
-    "vue-router": "^4.1.6"
+    "vue-router": "^4.1.6",
+    "vuetify": "^3.2.2"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.0.0",
