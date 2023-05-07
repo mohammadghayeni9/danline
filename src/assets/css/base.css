@@ -2,20 +2,17 @@
   --color-background-primary: #FFFFFF;
   --color-background-secondary: #FFEF5A;
 
-  --border-radius-primary: 1rem;
+  --color-text-primary: #000000;
+
+  --color-primary-main: #8A2AB7;
+
+  --border-radius-primary: 1.5rem;
+
+  --box-shadow-primary: 0px 4px 4px 0px rgba(0, 0, 0, 0.25)
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: var(--vt-c-black);
-    --color-background-soft: var(--vt-c-black-soft);
-    --color-background-mute: var(--vt-c-black-mute);
-
-    --color-border: var(--vt-c-divider-dark-2);
-    --color-border-hover: var(--vt-c-divider-dark-1);
-
-    --color-heading: var(--vt-c-text-dark-1);
-    --color-text: var(--vt-c-text-dark-2);
   }
 }
 
