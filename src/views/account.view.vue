@@ -17,11 +17,11 @@ import ForgetPassword from '@/components/forms/account/ForgetPassword.vue';
             </div>
             <div class="account-view__wrapper-form">
                 <LoginForm />
-                <!-- <PhoneNumberForm /> -->
-                <!-- <VerificationCodeForm /> -->
-                <!-- <RegisterForm /> -->
-                <!-- <ForgetPassword /> -->
-                <!-- <SendCode /> -->
+                <!-- <PhoneNumberForm />
+                <VerificationCodeForm />
+                <RegisterForm />
+                <ForgetPassword />
+                <SendCode /> -->
             </div>
         </div>
     </div>
@@ -39,6 +39,7 @@ import ForgetPassword from '@/components/forms/account/ForgetPassword.vue';
         flex-direction: column;
         align-items: center;
         margin-top: 5rem;
+
         &-logo {
 
         }
@@ -47,6 +48,7 @@ import ForgetPassword from '@/components/forms/account/ForgetPassword.vue';
             background-color: var(--color-background-primary);
             border-radius: var(--border-radius-primary);
             padding: 1rem;
+            margin: 4rem auto;
         }
     }
 }

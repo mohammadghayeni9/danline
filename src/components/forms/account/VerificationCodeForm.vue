@@ -1,26 +1,26 @@
 <script setup>
 import { ref } from 'vue';
 
-const verification_code = ref(null);
+const verificationCode = ref(null);
 let time = "01:30"
-const no_have_code = () => {
-    console.log(verification_code);
+const noHaveCode = () => {
+    console.log(verificationCode);
 }
 
 </script>
 
 <template>
-    <div class="phone-number-form">
+    <div class="verification-code-form">
         <p>کد تایید ثبت نام:</p>
         <!-- https://github.com/suweya/vue-verification-code-input -->
-        <input type="text" placeholder="09155555555" v-model="verification_code">
+        <input type="text" placeholder="09155555555" v-model="verificationCode">
         <div>
             <button class="btn-submit">ورود</button>
             <div class="problem-code">
                 <p class="teme-code">
                     زمان باقی مانده: {{ time }}
                 </p>
-                <p class="no-code" @click="no_have_code">
+                <p class="no-code" @click="noHaveCode">
                     کد تایید را دریافت نکرده ام
                 </p>
             </div>
@@ -29,7 +29,7 @@ const no_have_code = () => {
 </template>
 
 <style lang="scss" scoped>
-.phone-number-form {
+.verification-code-form {
     display: flex;
     justify-content: center;
     flex-direction: column;

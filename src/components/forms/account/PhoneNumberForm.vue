@@ -1,14 +1,14 @@
 <script setup>
 import { ref } from 'vue';
 
-const phone_number = ref(null);
+const phoneNumber = ref(null);
 
 </script>
 
 <template>
     <div class="phone-number-form">
         <p>لطفا شماره تلفن همراه خود را وارد کنید:</p>
-        <input type="text" placeholder="09155555555" v-model="phone_number">
+        <input type="text" placeholder="09155555555" v-model="phoneNumber">
         <button>ورود</button>
     </div>
 </template>
