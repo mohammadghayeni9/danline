@@ -17,11 +17,11 @@ import ForgetPassword from '@/components/Forms/Account/ForgetPassword.vue';
             </div>
             <div class="account-view__wrapper-form">
                 <LoginForm />
-                <!-- <PhoneNumberForm />
-                <VerificationCodeForm />
-                <RegisterForm />
-                <ForgetPassword />
-                <SendCode /> -->
+                <!-- <PhoneNumberForm /> -->
+                <!-- <VerificationCodeForm /> -->
+                <!-- <RegisterForm /> -->
+                <!-- <ForgetPassword /> -->
+                <!-- <SendCode />  -->
             </div>
         </div>
     </div>
