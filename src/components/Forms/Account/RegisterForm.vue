@@ -17,14 +17,14 @@ const registerForm = reactive({
 
 <template>
     <div class="register-form">
-        <p>لطفا اطلاعات مورد نظر را تکمیل کنید:</p>
+        <p>لطفا اطلاعات مورد نظر را تکمیل کنید</p>
         <v-text-field v-model="registerForm.username" class="mt-4" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="نام کاربری" variant="underlined"></v-text-field>
-        <v-text-field v-model="registerForm.password" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="کلمه عبور" variant="underlined"></v-text-field>
-        <v-text-field v-model="registerForm.repeatPassword" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="تکرار کلمه عبور" variant="underlined"></v-text-field>
-        <v-text-field v-model="registerForm.firstName" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="نام" variant="underlined"></v-text-field>
-        <v-text-field v-model="registerForm.lastName" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="نام خانوادگی" variant="underlined"></v-text-field>
-        <v-text-field v-model="registerForm.university" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="دانشگاه" variant="underlined"></v-text-field>
-        <v-text-field v-model="registerForm.college" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="دانشکده" variant="underlined"></v-text-field>
+        <v-text-field v-model="registerForm.password" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="کلمه عبور" variant="underlined"></v-text-field>
+        <v-text-field v-model="registerForm.repeatPassword" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="تکرار کلمه عبور" variant="underlined"></v-text-field>
+        <v-text-field v-model="registerForm.firstName" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="نام" variant="underlined"></v-text-field>
+        <v-text-field v-model="registerForm.lastName" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="نام خانوادگی" variant="underlined"></v-text-field>
+        <v-text-field v-model="registerForm.university" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="دانشگاه" variant="underlined"></v-text-field>
+        <v-text-field v-model="registerForm.college" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="دانشکده" variant="underlined"></v-text-field>
         <BaseButton class="mt-4" title="ثبت‌ نام" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)" radius="var(--border-radius-primary)" />
     </div>
 </template>

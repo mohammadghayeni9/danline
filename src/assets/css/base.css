@@ -26,14 +26,13 @@
 *::after {
   box-sizing: border-box;
   margin: 0;
-  position: relative;
-  font-weight: normal;
+  position: relative;  
+  font-family: IRANSans;
 }
 
 body {
   min-height: 100vh;
   transition: color 0.5s, background-color 0.5s;
   line-height: 1.6;
-  font-family: IRANSans;
   font-size: 16px;
 }

@@ -1,7 +1,9 @@
 <script setup>
 import { ref } from 'vue';
-import BaseButton from '../../Base/BaseButton.vue';
-const email = ref('')
+import BaseButton from '@/components/Base/BaseButton.vue';
+
+const email = ref(null);
+
 </script>
 
 <template>

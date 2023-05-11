@@ -5,7 +5,7 @@ import BaseButton from '../../Base/BaseButton.vue';
 
 <template>
     <div class="send-code">
-        <p>کلمه عبور برای شما پیامک شد.</p>
+        <p>کلمه عبور برای شما پیامک شد</p>
         <BaseButton class="mt-3" title="بازیابی رمز عبور" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)" radius="var(--border-radius-primary)" />
     </div>
 </template>
