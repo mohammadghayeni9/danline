@@ -36,5 +36,6 @@ const { backgroundColor, color, title, radius } = toRefs(props)
     padding: 0.6rem 1.5rem;
     text-align: center;
     box-shadow: var(--box-shadow-primary);
+    user-select: none;
 }
 </style>
