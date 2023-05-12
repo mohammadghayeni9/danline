@@ -29,6 +29,7 @@ const { backgroundColor, color, title, radius } = toRefs(props)
 
 <style lang="scss" scoped>
 .base-button {
+    cursor: pointer;
     background-color: v-bind(backgroundColor);
     color: v-bind(color);
     border-radius: v-bind(radius);

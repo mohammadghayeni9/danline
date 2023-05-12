@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue';
+import BaseButton from '../../Base/BaseButton.vue';
 
 const phoneNumber = ref(null);
 
@@ -8,8 +9,8 @@ const phoneNumber = ref(null);
 <template>
     <div class="phone-number-form">
         <p>لطفا شماره تلفن همراه خود را وارد کنید:</p>
-        <input type="text" placeholder="09155555555" v-model="phoneNumber">
-        <button>ورود</button>
+        <v-text-field v-model="phoneNumber" class="mt-4" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="شماره تلفن" variant="underlined"></v-text-field>
+        <BaseButton title="ارسال کد تأیید ثبت‌ نام" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)" radius="var(--border-radius-primary)" />
     </div>
 </template>
 
@@ -18,6 +19,7 @@ const phoneNumber = ref(null);
         display: flex;
         justify-content: center;
         flex-direction: column;
-        row-gap: 2.5rem;
+        row-gap: 2rem;
+        padding: 2rem .5rem;
     }
 </style>

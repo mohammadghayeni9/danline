@@ -11,7 +11,16 @@ const password = ref(null);
     <div class="login-form">
         <v-text-field v-model="username" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="نام کاربری" variant="underlined"></v-text-field>
         <v-text-field v-model="password" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="کلمه عبور" variant="underlined"></v-text-field>
-        <BaseButton title="ورود" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)" radius="var(--border-radius-primary)" />
+        <BaseButton title="ورود" class="mt-3" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)" radius="var(--border-radius-primary)" />
+        <v-row class="text-caption pt-4" justify="center">
+            <v-col class="pa-0 pointer" cols="auto">
+                فراموشی کلمه عبور
+            </v-col>
+            <v-col class="pa-0 px-2" cols="auto">/</v-col>
+            <v-col class="pa-0 pointer" cols="auto">
+                ثبت نام
+            </v-col>
+        </v-row>
     </div>
 </template>
 
@@ -20,6 +29,10 @@ const password = ref(null);
     display: flex;
     justify-content: center;
     flex-direction: column;
-    row-gap: 2.5rem;
+    row-gap: 1rem;
+    padding: 2rem .5rem;
+    .pointer {
+        cursor: pointer;
+    }
 }
 </style>
