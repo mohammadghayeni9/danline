@@ -93,7 +93,7 @@ const activeComponent = computed(() => {
             padding: 1.5rem;
             margin: 2rem auto;
             width: 100%;
-            min-width: 300px;
+            min-width: 100%;
             max-width: auto;
             box-shadow: var(--box-shadow-primary);
             position: relative;
