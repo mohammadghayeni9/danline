@@ -14,6 +14,8 @@ import { computed } from 'vue';
 const router = useRouter();
 const route = useRoute();
 
+const goBack = () => router.back();
+
 const activeComponent = computed(() => {
     switch (route.query.form) {
         case 'login':
@@ -48,7 +50,7 @@ const activeComponent = computed(() => {
 
 <template>
     <div class="account-view">
-        <backSVG class="back-svg" />
+        <backSVG class="back-svg" @click="goBack" />
         <div class="account-view__wrapper">
             <div class="account-view__wrapper-logo">
                 <mainLogoSVG />
@@ -57,7 +59,6 @@ const activeComponent = computed(() => {
                 <component :is="activeComponent"></component>
             </div>
         </div>
-        <!-- <rectangleBottomSVG class="rectangle-svg" /> -->
     </div>
 </template>
 
@@ -68,11 +69,13 @@ const activeComponent = computed(() => {
     background-color: var(--color-background-secondary);
     min-height: 100vh;
     position: relative;
+    padding: 0 2.25rem;
 
     .back-svg {
         position: absolute;
-        top: 2rem;
-        left: 2rem;
+        top: 2.25rem;
+        left: 2.25rem;
+        cursor: pointer;
     }
 
     &__wrapper {
@@ -80,6 +83,7 @@ const activeComponent = computed(() => {
         flex-direction: column;
         align-items: center;
         margin-top: 5rem;
+        width: 100%;
 
         &-logo {}
 
@@ -88,7 +92,9 @@ const activeComponent = computed(() => {
             border-radius: var(--border-radius-primary);
             padding: 1.5rem;
             margin: 2rem auto;
-            min-width: 300px;
+            width: 100%;
+            min-width: 100%;
+            max-width: auto;
             box-shadow: var(--box-shadow-primary);
             position: relative;
             z-index: 1;

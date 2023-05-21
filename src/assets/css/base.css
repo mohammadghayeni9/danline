@@ -6,9 +6,11 @@
 
   --color-primary-main: #00203F;
 
-  --border-radius-primary: 1.5rem;
+  --border-radius-primary: 1rem;
 
-  --box-shadow-primary: 0px 4px 10px 0px rgba(0, 0, 0, 0.25)
+  --box-shadow-primary: 0px 4px 10px 0px rgba(0, 0, 0, 0.25);
+
+  --width-max-size: 420px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -32,9 +34,17 @@
 
 body {
   min-height: 100vh;
+  background-color: var(--color-background-secondary);
   transition: color 0.5s, background-color 0.5s;
   line-height: 1.6;
   font-size: 16px;
+}
+
+@media screen and (min-width: 420px) {
+  body {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
 }
 
 .v-field__input {
