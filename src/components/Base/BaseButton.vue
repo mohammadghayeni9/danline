@@ -15,7 +15,7 @@ const props = defineProps({
     radius: {
         default: '10px'
     },
-})
+}) 
 
 const { backgroundColor, color, title, radius } = toRefs(props)
 
