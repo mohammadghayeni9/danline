@@ -18,4 +18,15 @@ const router = createRouter({
   ]
 })
 
+router.beforeEach((to, from) => {
+  if(localStorage.getItem('token')) {
+    return true
+  } else {
+    if(to.name != 'account') {
+      router.push('account')
+      return false;
+    }
+  }
+})
+
 export default router

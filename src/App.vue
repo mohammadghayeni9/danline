@@ -1,12 +1,20 @@
 <script setup>
-import { onMounted } from 'vue';
-import { RouterLink, RouterView } from 'vue-router'
+import { RouterView } from 'vue-router'
 
 </script>
 
 <template>
-  <RouterView />
+  <RouterView class="router-view" />
 </template>
 
 <style lang="scss" scoped>
+.router-view {
+  margin: auto;
+  max-width: var(--width-max-size);
+
+  @media screen and (min-width: 420px) {
+    border-radius: var(--border-radius-primary);
+    box-shadow: var(--box-shadow-primary);
+  }
+}
 </style>

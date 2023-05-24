@@ -14,6 +14,7 @@ import App from './App.vue'
 import router from './router'
 
 import './assets/css/main.css'
+import './registerServiceWorker'
 
 const app = createApp(App)
 
