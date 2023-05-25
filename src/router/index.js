@@ -1,10 +1,17 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import homeView from '@/views/home.view.vue'
+import booksView from '@/views/books.view.vue'
 import accountView from '@/views/account.view.vue'
 import teacherEvaluationView from '@/views/teacherEvaluation.view.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    {
+      path: '/',
+      name: 'home',
+      component: homeView
+    },
     {
       path: '/account',
       name: 'account',
@@ -14,7 +21,12 @@ const router = createRouter({
       path: '/teacher-evaluation',
       name: 'teacher-evaluation',
       component: teacherEvaluationView
-    }
+    },
+    {
+      path: '/books',
+      name: 'books',
+      component: booksView
+    },
   ]
 })
 
