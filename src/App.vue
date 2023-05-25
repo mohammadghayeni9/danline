@@ -9,6 +9,7 @@ import { RouterView } from 'vue-router'
 
 <style lang="scss" scoped>
 .router-view {
+  padding: 2rem;
   margin: auto;
   max-width: var(--width-max-size);
 

@@ -1,7 +1,6 @@
 <script setup>
 import mainLogoSVG from '@/components/svgs/main-logo.svg'
-import rectangleBottomSVG from '@/components/svgs/rectangle-bottom.svg'
-import backSVG from '@/components/svgs/back.svg'
+import HeaderPage from '@/components/header/HeaderPage.vue';
 import LoginForm from '@/components/Forms/Account/LoginForm.vue';
 import PhoneNumberForm from '@/components/Forms/Account/PhoneNumberForm.vue'
 import VerificationCodeForm from '@/components/Forms/Account/VerificationCodeForm.vue'
@@ -13,8 +12,6 @@ import { computed } from 'vue';
 
 const router = useRouter();
 const route = useRoute();
-
-const goBack = () => router.back();
 
 const activeComponent = computed(() => {
     switch (route.query.form) {
@@ -50,7 +47,7 @@ const activeComponent = computed(() => {
 
 <template>
     <div class="account-view">
-        <backSVG class="back-svg" @click="goBack" />
+        <HeaderPage />
         <div class="account-view__wrapper">
             <div class="account-view__wrapper-logo">
                 <mainLogoSVG />
@@ -65,22 +62,15 @@ const activeComponent = computed(() => {
 <style lang="scss" scoped>
 .account-view {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     background-color: var(--color-background-secondary);
     min-height: 100vh;
     position: relative;
-    padding: 0 2.25rem;
-
-    .back-svg {
-        position: absolute;
-        top: 2.25rem;
-        left: 2.25rem;
-        cursor: pointer;
-    }
 
     &__wrapper {
         display: flex;
         flex-direction: column;
+        justify-content: center;
         align-items: center;
         margin-top: 5rem;
         width: 100%;
