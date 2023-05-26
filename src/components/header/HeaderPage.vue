@@ -23,8 +23,8 @@ const goBack = () => router.back();
 
 <template>
     <div class="header-page">
-        <BaseSearch v-if="searchInput" class="header-page__search" />
-        <backSVG v-if="backBtn" class="back-svg" @click="goBack" />
+        <BaseSearch v-show="searchInput" class="header-page__search" />
+        <backSVG v-if="backBtn" class="back-svg mr-auto" @click="goBack" />
     </div>
 </template>
 
@@ -33,6 +33,12 @@ const goBack = () => router.back();
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+    z-index: 10;
     
+    .back-svg {
+        cursor: pointer;
+        margin-right: auto;
+    }
 }
 </style>

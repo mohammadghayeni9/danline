@@ -57,6 +57,9 @@ const { image, name, university, author, icon } = toRefs(props);
     }
 
     &__info {
+        // .icon-svg {
+        //     max-width: ;
+        // }
     }
 }
 </style>
