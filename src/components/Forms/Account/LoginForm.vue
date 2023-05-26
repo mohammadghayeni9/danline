@@ -19,6 +19,7 @@ const updateQueryRoute = (queryString) => {
 const login = () => {
     if (username.value == 'danline') {
         if (password.value == '123') {
+            localStorage.setItem('token', 'token')
             router.push('/');
         }
     }
