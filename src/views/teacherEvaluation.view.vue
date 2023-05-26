@@ -5,6 +5,7 @@ import universitySVG from '@/components/svgs/university.svg';
 import PersonalInfo from '@/components/profile/PersonalInfo.vue';
 import CommentCard from '@/components/comment/CommentCard.vue';
 import Background from '@/components/background/Background.vue';
+import RatingCard from '@/components/RatingCard/RatingCard.vue';
 
 </script>
 
@@ -15,6 +16,9 @@ import Background from '@/components/background/Background.vue';
         <Profile class="teacher-evaluation__profile" image="../../public/Mohammad.jpg" name="فریبرز رحیم‌نیا"
             info="دانشگاه فردوسی مشهد" :icon="universitySVG" />
         <PersonalInfo :information="{}" />
+        <div class="mt-8">
+            <RatingCard />
+        </div>
         <div class="teacher-evaluation__comments">
             <div class="teacher-evaluation__comments-title">دیدگاه‌ها</div>
             <div class="teacher-evaluation__comments-comment">
