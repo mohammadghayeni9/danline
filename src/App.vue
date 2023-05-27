@@ -1,21 +1,28 @@
 <script setup>
-import { RouterView } from 'vue-router'
+import Menu from '@/components/menu/Menu.vue';
+import { computed } from 'vue';
+import { RouterView, useRoute } from 'vue-router'
+
+const route = useRoute();
+
+const isAccountView = computed(() => route.name == 'account')
 
 </script>
 
 <template>
-  <RouterView class="router-view" />
+	<RouterView class="router-view" />
+	<Menu v-if="!isAccountView" />
 </template>
 
 <style lang="scss" scoped>
 .router-view {
-  padding: 2rem;
-  margin: auto;
-  max-width: var(--width-max-size);
+	padding: 1.5rem 1.75rem 6rem 1.75rem;
+	margin: auto;
+	max-width: var(--width-max-size);
 
-  @media screen and (min-width: 420px) {
-    border-radius: var(--border-radius-primary);
-    box-shadow: var(--box-shadow-primary);
-  }
+	@media screen and (min-width: 420px) {
+		border-radius: var(--border-radius-primary);
+		box-shadow: var(--box-shadow-primary);
+	}
 }
 </style>

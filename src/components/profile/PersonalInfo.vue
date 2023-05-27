@@ -1,6 +1,5 @@
 <script setup>
 import { ref } from 'vue';
-import collapseSVG from '@/components/svgs/collapse.svg';
 
 const props = defineProps({
     information: {

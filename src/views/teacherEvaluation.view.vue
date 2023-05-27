@@ -36,21 +36,21 @@ import Background from '@/components/background/Background.vue';
     overflow-x: hidden;
 
     &__profile {
-        margin: 2.5rem auto;
+        margin: 3rem auto 1.5rem auto;
     }
 
     &__comments {
-        margin: 3rem auto;
+        margin: 1.5rem auto;
 
         &-title {
             font-size: 1rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
         }
 
         &-comment {
             display: flex;
             flex-direction: column;
-            row-gap: 2rem;
+            row-gap: 1.25rem;
         }
     }
 
