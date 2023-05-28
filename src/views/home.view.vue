@@ -7,11 +7,11 @@ const router = useRouter();
 const pagesInfo = ref([
     {
         title: 'ارزشیابی اساتید',
-        url: 'teacher-evaluation'
+        url: 'teacher-search'
     },
     {
         title: 'کتاب',
-        url: 'book'
+        url: 'books'
     },
 ])
 
