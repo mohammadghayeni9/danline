@@ -4,6 +4,7 @@ import booksView from '@/views/books.view.vue'
 import accountView from '@/views/account.view.vue'
 import teacherEvaluationView from '@/views/teacherEvaluation.view.vue'
 import teacherSearchView from '@/views/teacherSearch.view.vue'
+import bookSearchView from '@/views/bookSearch.view.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -24,14 +25,19 @@ const router = createRouter({
       component: teacherEvaluationView
     },
     {
+      path: '/teacher-search',
+      name: 'teacher-search',
+      component: teacherSearchView
+    },
+    {
       path: '/books',
       name: 'books',
       component: booksView
     },
     {
-      path: '/teacher-search',
-      name: 'teacher-search',
-      component: teacherSearchView
+      path: '/book-search',
+      name: 'book-search',
+      component: bookSearchView
     },
   ]
 })
