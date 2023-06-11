@@ -72,6 +72,7 @@ const goToPage = (url) => router.push(url)
                 padding: 16px;
                 text-align: center;
                 box-shadow: var(--box-shadow-primary);
+                cursor: pointer;
             }
         }
     }
