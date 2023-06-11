@@ -5,7 +5,7 @@
     <div class="teacher-card">
         <div class="teacher-card__info">
             <div class="teacher-card__info-image">
-                <img src="public/Mohammad.jpg" alt="">
+                <img src="../../../public/Mohammad.jpg" alt="">
             </div>
             <div class="teacher-card__info-wrapper">
                 <div class="teacher-card__info-wrapper__name">فریبرز رحیم‌نیا</div>
