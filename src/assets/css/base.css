@@ -23,7 +23,17 @@
 
 @font-face {
   font-family: IRANSans;
-  src: url('@/assets/fonts/IRANSans.ttf');
+  src: url('@/assets/fonts/IRANSansWeb(FaNum).ttf');
+}
+
+@font-face {
+  font-family: IRANSansBold;
+  src: url('@/assets/fonts/IRANSansWeb(FaNum)_Bold.ttf');
+}
+
+@font-face {
+  font-family: IRANSansMedium;
+  src: url('@/assets/fonts/IRANSansWeb(FaNum)_Medium.ttf');
 }
 
 *,

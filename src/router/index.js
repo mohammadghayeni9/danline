@@ -5,6 +5,10 @@ import accountView from '@/views/account.view.vue'
 import teacherEvaluationView from '@/views/teacherEvaluation.view.vue'
 import teacherSearchView from '@/views/teacherSearch.view.vue'
 import bookSearchView from '@/views/bookSearch.view.vue'
+import newsNotificationsView from '@/views/newsAndNotifications.view.vue'
+import newsView from '@/views/news.view.vue'
+import notificationsView from '@/views/notifications.view.vue'
+import questionnairesView from '@/views/questionnaires.view.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -38,6 +42,26 @@ const router = createRouter({
       path: '/book-search',
       name: 'book-search',
       component: bookSearchView
+    },
+    {
+      path: '/news-notifications',
+      name: 'news-notifications',
+      component: newsNotificationsView
+    },
+    {
+      path: '/news',
+      name: 'news',
+      component: newsView
+    },
+    {
+      path: '/notifications',
+      name: 'notifications',
+      component: notificationsView
+    },
+    {
+      path: '/questionnaires',
+      name: 'questionnaires',
+      component: questionnairesView
     },
   ]
 })
