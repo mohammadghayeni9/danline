@@ -1,30 +1,47 @@
 <script setup>
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
+import questionnaireInfoBox from '@/components/questionnaire/questionnairesInfoBox.vue';
+import questionnaireCard from '@/components/questionnaire/questionnaireCard.vue';
+import questionnaireImage from '@/assets/images/questionnaire.png';
 
 </script>
 
 <template>
-    <div class="questionnaire">
+    <div class="questionnaires">
         <Background />
-        <HeaderPage :searchInput="true" />
-        <div class="questionnaire-title">
-            صفحه پرسشنامه در دست ساخت می‌باشد
+        <HeaderPage :image="questionnaireImage" text="پرسشنامه‌یار" />
+        <questionnaireInfoBox class="questionnaires__info-box" />
+        <div class="questionnaires__title">پرسشنامه‌ها</div>
+        <div class="questionnaires__wrapper">
+            <questionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش"/>
+            <questionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش"/>
+            <questionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش"/>
+            <questionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش"/>
         </div>
     </div>
 </template>
 
 <style lang="scss" scoped>
-.questionnaire {
+.questionnaires {
     min-height: 100vh;
     width: 100%;
     background-color: var(--color-background-primary);
     position: relative;
     overflow-x: hidden;
-    text-align: center;
     
-    &-title {
-        margin-top: 2rem;
+    &__info-box {
+        margin: 2.5rem auto;
+    }
+
+    &__title {
+        margin-bottom: 12px;
+    }
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
     }
 }
 </style>
