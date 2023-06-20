@@ -8,6 +8,7 @@ import bookSearchView from '@/views/bookSearch.view.vue'
 import newsNotificationsView from '@/views/newsAndNotifications.view.vue'
 import newsView from '@/views/news.view.vue'
 import notificationsView from '@/views/notifications.view.vue'
+import newsAndNotificationsDetailView from '@/views/newsAndNotificationsDetail.view.vue'
 import questionnairesView from '@/views/questionnaires.view.vue'
 
 const router = createRouter({
@@ -57,6 +58,16 @@ const router = createRouter({
       path: '/notifications',
       name: 'notifications',
       component: notificationsView
+    },
+    {
+      path: '/news/:id',
+      name: 'newsDetail',
+      component: newsAndNotificationsDetailView
+    },
+    {
+      path: '/notifications/:id',
+      name: 'notificationDetail',
+      component: newsAndNotificationsDetailView
     },
     {
       path: '/questionnaires',
