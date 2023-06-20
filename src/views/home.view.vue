@@ -11,7 +11,15 @@ const pagesInfo = ref([
     },
     {
         title: 'کتاب',
-        url: 'books'
+        url: 'book-search'
+    },
+    {
+        title: 'اخبار و اطلاعیه',
+        url: 'news-notifications'
+    },
+    {
+        title: 'پرسشنامه',
+        url: 'questionnaires'
     },
 ])
 
@@ -30,8 +38,11 @@ const goToPage = (url) => router.push(url)
                 صفحات تکمیل‌شده
             </div>
             <div class="home-tiles__wrapper">
-                <div class="home-tiles__wrapper-tile" v-for="pageInfo in pagesInfo" :key="pageInfo.title"
-                    @click="goToPage(pageInfo.url)">
+                <div 
+                    v-for="pageInfo in pagesInfo" :key="pageInfo.title"
+                    class="home-tiles__wrapper-tile" 
+                    @click="goToPage(pageInfo.url)"
+                >
                     {{ pageInfo.title }}
                 </div>
             </div>
@@ -64,6 +75,8 @@ const goToPage = (url) => router.push(url)
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            row-gap: 32px;
 
             &-tile {
                 background-color: var(--color-background-lighter);
