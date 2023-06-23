@@ -10,6 +10,8 @@ import newsView from '@/views/news.view.vue'
 import notificationsView from '@/views/notifications.view.vue'
 import newsAndNotificationsDetailView from '@/views/newsAndNotificationsDetail.view.vue'
 import questionnairesView from '@/views/questionnaires.view.vue'
+import questionnaireDetailView from '@/views/questionnaireDetail.view.vue'
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -73,6 +75,11 @@ const router = createRouter({
       path: '/questionnaires',
       name: 'questionnaires',
       component: questionnairesView
+    },
+    {
+      path: '/questionnaires/:id',
+      name: 'questionnaire-detail',
+      component: questionnaireDetailView
     },
   ]
 })

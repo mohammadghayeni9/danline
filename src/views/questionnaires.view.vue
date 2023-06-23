@@ -1,8 +1,8 @@
 <script setup>
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
-import questionnaireInfoBox from '@/components/questionnaire/questionnairesInfoBox.vue';
-import questionnaireCard from '@/components/questionnaire/questionnaireCard.vue';
+import QuestionnaireInfoBox from '@/components/questionnaire/QuestionnairesInfoBox.vue';
+import QuestionnaireCard from '@/components/questionnaire/QuestionnaireCard.vue';
 import questionnaireImage from '@/assets/images/questionnaire.png';
 
 </script>
@@ -11,13 +11,13 @@ import questionnaireImage from '@/assets/images/questionnaire.png';
     <div class="questionnaires">
         <Background />
         <HeaderPage :image="questionnaireImage" text="پرسشنامه‌یار" />
-        <questionnaireInfoBox class="questionnaires__info-box" />
+        <QuestionnaireInfoBox class="questionnaires__info-box" />
         <div class="questionnaires__title">پرسشنامه‌ها</div>
         <div class="questionnaires__wrapper">
-            <questionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش"/>
-            <questionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش"/>
-            <questionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش"/>
-            <questionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش"/>
+            <QuestionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش" link="2"/>
+            <QuestionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش" link="3"/>
+            <QuestionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش" link="4"/>
+            <QuestionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش" link="5" :isComplete="true" />
         </div>
     </div>
 </template>
