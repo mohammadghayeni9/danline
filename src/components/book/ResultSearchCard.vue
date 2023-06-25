@@ -1,40 +1,44 @@
 <script setup>
 import { ref, toRefs } from 'vue';
+import bookSVG from '@/components/svgs/book.svg';
+import handoutSVG from '@/components/svgs/handout.svg';
+import subjectSVG from '@/components/svgs/subject.svg';
+import authorSVG from '@/components/svgs/author.svg';
 
 const props = defineProps({
     searchType: {
-        default: "book",
-        type: String
+        type: String,
+        default: "book"
     },
     title: String
 })
 
-const {searchType, title} = toRefs(props)
+const { searchType, title } = toRefs(props)
 
-const srcIcon = ref('../../assets/icons/bookType_search.svg')
+let icon = bookSVG;
 
 switch (searchType.value) {
     case 'book':
-        srcIcon.value = '../../../src/assets/icons/bookType_search.svg'
+        icon = bookSVG;
         break;
     case 'handout':
-        srcIcon.value = '../../../src/assets/icons/handoutType_search.svg'
+        icon = handoutSVG;
         break;
     case 'subject':
-        srcIcon.value = '../../../src/assets/icons/subjectType_search.svg'
+        icon = subjectSVG;
         break;
     case 'writer':
-        srcIcon.value = '../../../src/assets/icons/writerType_search.svg'
+        icon = authorSVG;
         break;
     default:
-        srcIcon.value = '../../../src/assets/icons/bookType_search.svg'
+        icon = bookSVG
 }
 
 </script>
 
 <template>
     <div class="book-card">
-        <img :src="srcIcon" alt="" class="book-card_icon">
+        <component :is='icon'></component>
         <p class="book-card_title">
             {{ title.length > 48 ? title.slice(0, 48) + ' ...' : title }}
         </p>
@@ -43,17 +47,13 @@ switch (searchType.value) {
 
 <style scoped lang="scss">
 .book-card {
-    background-color: #EDEDED;
-    border-radius: 8px;
+    background-color: var(--color-background-lighter);
+    border-radius: var(--border-radius-secondary);
     display: flex;
     justify-content: flex-start;
     align-items: center;
     gap: 10px;
     padding-left: 10px;
-
-    &_icon {
-
-    }
 
     &_title {
         font-size: 12px;
