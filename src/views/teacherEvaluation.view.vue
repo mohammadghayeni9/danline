@@ -15,7 +15,7 @@ import RatingCard from '@/components/RatingCard/RatingCard.vue';
         <HeaderPage :searchInput="true" />
         <Profile class="teacher-evaluation__profile" image="../../public/Mohammad.jpg" name="فریبرز رحیم‌نیا"
             info="دانشگاه فردوسی مشهد" :icon="universitySVG" />
-        <PersonalInfo :information="{}" />
+        <PersonalInfo :information="{}" title="اطلاعات فردی" />
         <div class="mt-8">
             <RatingCard />
         </div>

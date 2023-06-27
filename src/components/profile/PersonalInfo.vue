@@ -1,11 +1,16 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, toRefs } from 'vue';
 
 const props = defineProps({
+    title: {
+        type: String,
+    },
     information: {
         type: Object
     }
 })
+
+const { title, information } = toRefs(props);
 
 const panel = ref([]);
 </script>
@@ -16,7 +21,7 @@ const panel = ref([]);
             v-model="panel"
         >
             <v-expansion-panel elevation="0">
-                <v-expansion-panel-title class="personal-info__title">اطلاعات فردی </v-expansion-panel-title>
+                <v-expansion-panel-title class="personal-info__title">{{ title }}</v-expansion-panel-title>
                 <v-expansion-panel-text class="personal-info__text">
                     استاد گروه مدیریت دانشکده علوم اداری و اقتصادی
                 </v-expansion-panel-text>

@@ -7,30 +7,45 @@ const props = defineProps({
     },
     date: {
         type: String
+    },
+    isComplete: {
+        type: Boolean,
+        default: false
+    },
+    link: {
+        type: String,
+        default: 'questionnaires/1'
     }
 })
 
-const { title, date } = toRefs(props)
+const { title, date, isComplete, link } = toRefs(props)
 </script>
 
 <template>
-    <div class="questionnaire-card">
+    <router-link :to="link" class="questionnaire-card" :class="{ completed: isComplete }">
         <div class="questionnaire-card__title">
             {{ title }}
         </div>
         <div class="questionnaire-card__date">
             {{ date }}
         </div>
-    </div>
+    </router-link>
 </template>
 
 <style lang="scss" scoped>
 .questionnaire-card {
+    color: var(--color-text-primary);
     background-color: var(--color-background-light);
+    border: 2px solid transparent;
     border-radius: var(--border-radius-secondary);
     display: flex;
     flex-direction: column;
     padding: 12px 12px 8px 12px;
+
+    &.completed {
+        background-color: transparent;
+        border: 2px solid var(--color-background-green);
+    }
 
     &__title {
         font-size: 0.8rem;
