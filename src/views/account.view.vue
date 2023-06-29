@@ -47,7 +47,7 @@ const activeComponent = computed(() => {
 
 <template>
     <div class="account-view">
-        <HeaderPage />
+        <HeaderPage v-if="route.query.form != 'login'" />
         <div class="account-view__wrapper">
             <div class="account-view__wrapper-logo">
                 <mainLogoSVG />

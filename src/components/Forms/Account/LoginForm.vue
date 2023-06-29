@@ -2,8 +2,10 @@
 import { ref } from 'vue';
 import BaseButton from '@/components/Base/BaseButton.vue';
 import { useRouter } from 'vue-router';
+import { useAuthStore } from '@/stores/auth.js';
 
 const router = useRouter();
+const { login } = useAuthStore()
 
 const username = ref(null);
 const password = ref(null);
@@ -16,22 +18,13 @@ const updateQueryRoute = (queryString) => {
     })
 }
 
-const login = () => {
-    if (username.value == 'danline') {
-        if (password.value == '123') {
-            localStorage.setItem('token', 'token')
-            router.push('/');
-        }
-    }
-}
-
 </script>
 
 <template>
-    <div class="login-form" @enter="login">
+    <div class="login-form" @keyup.enter="login(username, password)">
         <v-text-field v-model="username" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="نام کاربری" variant="underlined"></v-text-field>
         <v-text-field v-model="password" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="کلمه عبور" variant="underlined" type="password"></v-text-field>
-        <BaseButton title="ورود" class="mt-3" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)" radius="var(--border-radius-primary)" @click="login"/>
+        <BaseButton title="ورود" class="mt-3" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)" radius="var(--border-radius-primary)" @click="login(username, password)"/>
         <v-row class="text-caption pt-4" justify="center">
             <v-col class="pa-0 pointer" cols="auto" @click="updateQueryRoute('forget-password')">
                 فراموشی کلمه عبور
