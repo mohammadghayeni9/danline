@@ -74,7 +74,9 @@ const changeSearchingType = (value) => {
 
 // end choose book
 
-const goToDetailPage = (url) => router.push(url)
+const goToDetailPage = (type, url) => {
+    router.push({path: url, query: {type: type}})
+}
 
 
 
@@ -101,7 +103,10 @@ const goToDetailPage = (url) => router.push(url)
             </div>
             <div class="book-search__content_body">
                 <div v-for="(result, index) in __mock_bookSearch" :key="index">
-                    <ResultSearchCard :search-type="result.type" :title="result.title" v-if="searchingType == 'all' || searchingType == result.type" class="mb-3" />
+                    <div @click="goToDetailPage(result.type, '/books')">
+                        <ResultSearchCard :search-type="result.type" :title="result.title"
+                            v-if="searchingType == 'all' || searchingType == result.type" class="mb-3" />
+                    </div>
                 </div>
             </div>
         </div>

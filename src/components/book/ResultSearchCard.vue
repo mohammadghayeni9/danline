@@ -54,10 +54,12 @@ switch (searchType.value) {
     align-items: center;
     gap: 10px;
     padding-left: 10px;
+    cursor: pointer;
 
     &_title {
         font-size: 12px;
         text-align: start;
+        color: black;
     }
 }
 </style>
