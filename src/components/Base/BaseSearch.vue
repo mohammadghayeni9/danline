@@ -37,6 +37,7 @@ const { placeholder } = toRefs(props)
         background-color: var(--color-background-primary);
         padding: 5px 10px;
         outline: none;
+        flex: 1;
     }
 
     .search-svg {
