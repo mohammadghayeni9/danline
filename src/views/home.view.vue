@@ -1,50 +1,35 @@
 <script setup>
-import { ref } from 'vue';
 import { useRouter } from 'vue-router'
-import Background from '@/components/background/Background.vue';
+import logoHome from '@/assets/images/logo-home.png'
 
 const router = useRouter();
-const pagesInfo = ref([
-    {
-        title: 'ارزشیابی اساتید',
-        url: 'teacher-search'
-    },
-    {
-        title: 'کتاب',
-        url: 'book-search'
-    },
-    {
-        title: 'اخبار و اطلاعیه',
-        url: 'news-notifications'
-    },
-    {
-        title: 'پرسشنامه',
-        url: 'questionnaires'
-    },
-])
-
-const goToPage = (url) => router.push(url)
 </script>
 
 <template>
     <div class="home">
-        <Background />
-        <div class="home-title">
-            این صفحه در دست ساخت می‌باشد
-        </div>
-
-        <div class="home-tiles">
-            <div class="home-tiles__title">
-                صفحات تکمیل‌شده
+        <div class="home-header">
+            <div class="home-header__username">نام کاربری</div>
+            <div class="home-header__icon">
+                <img :src="logoHome">
             </div>
+        </div>
+        <div class="home-tiles">
             <div class="home-tiles__wrapper">
-                <div 
-                    v-for="pageInfo in pagesInfo" :key="pageInfo.title"
-                    class="home-tiles__wrapper-tile" 
-                    @click="goToPage(pageInfo.url)"
-                >
-                    {{ pageInfo.title }}
-                </div>
+                <router-link to="/teacher-search" class="home-tiles__wrapper__tile item1">
+                    ارزشیابی اساتید
+                </router-link>
+                <router-link to="/questionnaires" class="home-tiles__wrapper__tile item2">
+                    پرسشنامه
+                </router-link>
+                <router-link to="/news-notifications" class="home-tiles__wrapper__tile item3">
+                    اخبار و اطلاعیه
+                </router-link>
+                <router-link to="/book-search" class="home-tiles__wrapper__tile item4">
+                    کتاب و جزوه
+                </router-link>
+                <router-link to="/" class="home-tiles__wrapper__tile item5">
+                    پرسش و پاسخ
+                </router-link>
             </div>
         </div>
     </div>
@@ -58,9 +43,23 @@ const goToPage = (url) => router.push(url)
     position: relative;
     overflow-x: hidden;
 
-    &-title {
-        text-align: center;
-        margin: 3rem auto;
+    &-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: -18px;
+        margin-bottom: 24px;
+
+        &__username {
+            font-weight: bold;
+        }
+
+        &__icon {
+            img {
+                width: 130px;
+                max-width: 50vw;
+            }
+        }
     }
 
     &-tiles {
@@ -72,20 +71,53 @@ const goToPage = (url) => router.push(url)
         }
 
         &__wrapper {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            row-gap: 32px;
+            display: grid;
+            grid-template-areas:
+                'teacher teacher teacher teacher teacher questionnaire questionnaire'
+                'answer answer news news news questionnaire questionnaire'
+                'answer answer book book book book book';
+            gap: 12px;
 
-            &-tile {
+
+            &__tile {
                 background-color: var(--color-background-lighter);
-                border-radius: var(--border-radius-primary);
-                min-width: 45%;
-                padding: 16px;
+                border-radius: var(--border-radius-secondary);
+                color: var(--color-text-primary);
+                padding: 12px;
                 text-align: center;
                 box-shadow: var(--box-shadow-primary);
                 cursor: pointer;
+
+                &.item1 {
+                    grid-area: teacher;
+                    height: 85px;
+                    background-color: var(--color-background-main);
+                    color: var(--color-text-white);
+                }
+
+                &.item2 {
+                    grid-area: questionnaire;
+                    background-color: var(--color-background-yellow);
+                }
+
+                &.item3 {
+                    grid-area: news;
+                    height: 85px;
+                    background-color: var(--color-background-secondary);
+                }
+
+                &.item4 {
+                    grid-area: book;
+                    height: 85px;
+                    background-color: var(--color-background-green);
+                    color: var(--color-text-white);
+                }
+
+                &.item5 {
+                    grid-area: answer;
+                    background-color: var(--color-background-light);
+                    opacity: 0.5;
+                }
             }
         }
     }
