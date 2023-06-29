@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue';
-import BaseButton from '../../Base/BaseButton.vue';
+import BaseButton from '@/components/Base/BaseButton.vue';
 
 const phoneNumber = ref(null);
 
@@ -8,7 +8,7 @@ const phoneNumber = ref(null);
 
 <template>
     <div class="phone-number-form">
-        <p>لطفا شماره تلفن همراه خود را وارد کنید:</p>
+        <div class="text-center">شماره تلفن خود را وارد کنید</div>
         <v-text-field v-model="phoneNumber" class="mt-4" :autofocus="true" base-color="var(--color-primary-main)" color="var(--color-primary-main)" label="شماره تلفن" variant="underlined"></v-text-field>
         <BaseButton title="ارسال کد تأیید ثبت‌ نام" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)" radius="var(--border-radius-primary)" />
     </div>

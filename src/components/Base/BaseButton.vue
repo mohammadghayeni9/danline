@@ -1,6 +1,6 @@
 <script setup>
 import { toRefs } from 'vue';
-
+import loadingDots from '@/components/loadingDots.vue'
 
 const props = defineProps({
     backgroundColor: {
@@ -15,6 +15,12 @@ const props = defineProps({
     radius: {
         default: '10px'
     },
+    isLoading: {
+        default: false
+    },
+    height: {
+        default: '45px'
+    }
 }) 
 
 const { backgroundColor, color, title, radius } = toRefs(props)
@@ -23,7 +29,8 @@ const { backgroundColor, color, title, radius } = toRefs(props)
 
 <template>
     <div class="base-button">
-        {{ title }}
+        <loadingDots v-if="isLoading" />
+        <span v-else>{{ title }}</span>
     </div>
 </template>
 
@@ -37,5 +44,8 @@ const { backgroundColor, color, title, radius } = toRefs(props)
     text-align: center;
     box-shadow: var(--box-shadow-primary);
     user-select: none;
+    display: flex;
+    justify-content: center;
+    min-height: v-bind(height);
 }
 </style>
