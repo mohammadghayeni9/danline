@@ -1,15 +1,25 @@
 <script setup>
+import { toRefs } from 'vue';
+
+const props = defineProps({
+    teacherCardData: {
+        type: Object,
+        default: {}
+    }
+})
+
+const { teacherCardData } = toRefs(props)
 </script>
 
 <template>
     <div class="teacher-card">
         <div class="teacher-card__info">
             <div class="teacher-card__info-image">
-                <img src="../../../public/Mohammad.jpg" alt="">
+                <img :src="teacherCardData.picture" alt="">
             </div>
             <div class="teacher-card__info-wrapper">
-                <div class="teacher-card__info-wrapper__name">فریبرز رحیم‌نیا</div>
-                <div class="teacher-card__info-wrapper__university">دانشگاه فردوسی مشهد</div>
+                <div class="teacher-card__info-wrapper__name">{{ teacherCardData.fullname }}</div>
+                <div class="teacher-card__info-wrapper__university">دانشگاه {{ teacherCardData.university }}</div>
             </div>
         </div>
         <div class="teacher-card__counter">

@@ -27,7 +27,7 @@ const router = createRouter({
 			component: accountView
 		},
 		{
-			path: '/teacher-evaluation',
+			path: '/teacher-evaluation/:id',
 			name: 'teacher-evaluation',
 			component: teacherEvaluationView
 		},
@@ -85,7 +85,6 @@ const router = createRouter({
 })
 
 router.beforeEach((to, from, next) => {
-	console.log(to);
 	if (to.name !== 'account') {
 		if (localStorage.getItem('token')) next()
 		else {	

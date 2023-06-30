@@ -4,15 +4,36 @@ import Background from '@/components/background/Background.vue';
 import mainLogoSVG from '@/components/svgs/main-logo.svg';
 import BaseSearch from '@/components/Base/BaseSearch.vue';
 import TeacherCard from '@/components/teacher/TeacherCard.vue';
-import { computed, ref } from 'vue';
+import BaseButton from '@/components/Base/BaseButton.vue';
+import loadingDots from '@/components/loadingDots.vue';
 import { useRouter } from 'vue-router';
+import { useTeacherStore } from '@/stores/teacher'
+import { computed, ref } from 'vue';
 
 const router = useRouter();
+const teacherStore = useTeacherStore();
 
 const searchInputValue = ref(null);
-const activeSearch = computed(() => searchInputValue.value);
+const activeSearch = ref(false);
+const loading = ref(false);
+const searchTeachersResult = computed(() => teacherStore.searchTeachersResult?.data)
 
-const goToDetailPage = (url) => router.push(url)
+const goToDetailPageWithId = (id) =>
+    router.push({ name: 'teacher-evaluation', params: { id } })
+
+const searchTeachers = async () => {
+    try {
+        loading.value = true
+        activeSearch.value = true
+        teacherStore.searchTeachers(searchInputValue.value).
+            then(() => {
+                loading.value = false
+            })
+    } catch (error) {
+        console.log(error.response);
+        loading.value = false
+    }
+}
 
 </script>
 
@@ -22,15 +43,18 @@ const goToDetailPage = (url) => router.push(url)
         <HeaderPage />
         <div class="teacher-search__header" :class="{ 'active': activeSearch }">
             <mainLogoSVG class="teacher-search__header-logo" />
-            <BaseSearch class="teacher-search__header-search" :placeholder="'نام استاد، دانشگاه ...'"
-                v-model="searchInputValue" />
+            <BaseSearch @keyup.enter="searchTeachers" class="teacher-search__header-search"
+                :placeholder="'نام استاد، دانشگاه ...'" v-model="searchInputValue" />
+            <BaseButton color="white" background-color="#006790" radius="15px" class="teacher-search__header-btn"
+                title="جستجو" height="40px" v-if="!activeSearch" @click="searchTeachers" />
+            <loadingDots v-else-if="loading" class="teacher-search__header-loading" />
         </div>
-        <div class="teacher-search__content" v-if="activeSearch">
-            <TeacherCard @click="goToDetailPage('/teacher-evaluation')" />
-            <TeacherCard @click="goToDetailPage('/teacher-evaluation')" />
-            <TeacherCard @click="goToDetailPage('/teacher-evaluation')" />
-            <TeacherCard @click="goToDetailPage('/teacher-evaluation')" />
-            <TeacherCard @click="goToDetailPage('/teacher-evaluation')" />
+        <div class="teacher-search__content" v-if="activeSearch && !loading">
+            <TeacherCard v-for="teacher in searchTeachersResult" :teacherCardData="teacher"
+                @click="goToDetailPageWithId(teacher.id)" />
+        </div>
+        <div class="text-center" v-if="!loading && activeSearch && !searchTeachersResult?.length > 0">
+            استاد مورد نظر یافت نشد
         </div>
     </div>
 </template>
@@ -62,13 +86,24 @@ const goToDetailPage = (url) => router.push(url)
             }
 
             .teacher-search__header-search {
-                margin-top: -4rem;
+                margin-top: -4.5rem;
             }
         }
 
         &-search {
             border: 1px solid var(--color-primary-main);
             padding: 5px;
+        }
+
+        &-btn {
+            width: 120px;
+            margin: auto;
+            margin-top: 20px;
+        }
+
+        &-loading {
+            margin: auto;
+            margin-top: 32px;
         }
     }
 

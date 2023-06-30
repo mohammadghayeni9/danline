@@ -1,0 +1,31 @@
+import { defineStore } from 'pinia'
+import axios from '../axios'
+
+export const useTeacherStore = defineStore({
+	id: 'teacher',
+	state: () => ({
+		searchTeachersResult: null,
+		teacherDetail: null
+	}),
+
+	actions: {
+		async searchTeachers(searchText) {
+			try {
+				const response = await axios.get(`/master/master-search-view/?search=${searchText}`)
+				this.searchTeachersResult = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getTeacherDetail(pk) {
+			try {
+				const response = await axios.post('/master/master-detail-view/', {
+					pk
+				})
+				this.teacherDetail = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		}
+	}
+})

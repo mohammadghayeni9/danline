@@ -40,7 +40,7 @@ const { backgroundColor, color, title, radius } = toRefs(props)
     background-color: v-bind(backgroundColor);
     color: v-bind(color);
     border-radius: v-bind(radius);
-    padding: 0.6rem 1.5rem;
+    padding: 0.5rem 1.5rem;
     text-align: center;
     box-shadow: var(--box-shadow-primary);
     user-select: none;

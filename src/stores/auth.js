@@ -1,4 +1,3 @@
-import { useRouter } from 'vue-router'
 import { defineStore } from 'pinia'
 import axios from '../axios'
 
@@ -14,7 +13,6 @@ export const useAuthStore = defineStore({
 		completionProfileData: null,
 		completionProfileError: null,
 		phoneNumber: null,
-		router: useRouter(),
 	}),
 
 	actions: {

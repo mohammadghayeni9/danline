@@ -94,8 +94,8 @@ const goToDetailPage = (type, url) => {
                 v-model="searchInputValue" />
             <router-link to="/what-is-shabak" class="what-is-shabak" v-if="!isBuyStrategy && !activeSearch">شابک
                 چیست؟</router-link>
-            <BaseButton color="white" background-color="#006790" radius="15px" class="book-search_btn" title="جستجو"
-                :onclick="changeStatusSearch" v-if="!activeSearch" />
+            <BaseButton color="var(--color-text-white)" background-color="var(--color-background-main)" radius="15px" class="book-search_btn" title="جستجو"
+                @click="changeStatusSearch" height="40px" v-if="!activeSearch" />
         </div>
         <div class="book-search__content" v-if="activeSearch">
             <div class="book-search__content_types">
@@ -129,7 +129,7 @@ const goToDetailPage = (type, url) => {
 
         &-logo {
             transition: all 0.2s ease;
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
             opacity: 1;
         }
 
@@ -169,7 +169,7 @@ const goToDetailPage = (type, url) => {
     &_btn {
         width: 120px;
         margin: auto;
-        margin-top: 32px;
+        margin-top: 20px;
     }
 
     &__content {

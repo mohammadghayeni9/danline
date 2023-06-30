@@ -23,7 +23,7 @@ const panel = ref([]);
             <v-expansion-panel elevation="0">
                 <v-expansion-panel-title class="personal-info__title">{{ title }}</v-expansion-panel-title>
                 <v-expansion-panel-text class="personal-info__text">
-                    استاد گروه مدیریت دانشکده علوم اداری و اقتصادی
+                    استاد گروه {{ information.group }}
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="personal-info__text">
                     تلفن: 05133283293

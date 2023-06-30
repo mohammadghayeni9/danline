@@ -2,29 +2,24 @@
 import { toRefs } from 'vue';
 
 const props = defineProps({
-    image: {
-        type: String
-    },
-    name: {
-        type: String
-    },
-    info: {
-        type: String
+    profileData: {
+        type: Object,
+        default: {}
     },
     icon: {
         type: String
     }
 });
 
-const { image, name, university, author, icon } = toRefs(props);
+const { profileData, icon } = toRefs(props);
 </script>
 
 <template>
     <div class="profile">
         <div class="profile__image">
-            <img :src="image">
+            <img :src="profileData.picture">
         </div>
-        <div class="profile__name">{{ name }}</div>
+        <div class="profile__name">{{ profileData.fullname }}</div>
         <div class="profile__info">
             <!-- <component :is="icon" class="icon-svg"></component> -->
             {{ info }}
