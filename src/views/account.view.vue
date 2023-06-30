@@ -72,7 +72,7 @@ const activeComponent = computed(() => {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        margin-top: 5rem;
+        margin-top: 2.5rem;
         width: 100%;
 
         &-logo {}
@@ -81,7 +81,7 @@ const activeComponent = computed(() => {
             background-color: var(--color-background-primary);
             border-radius: var(--border-radius-primary);
             padding: 1.5rem;
-            margin: 2rem auto;
+            margin: 1rem auto;
             width: 100%;
             min-width: 100%;
             max-width: auto;

@@ -14,85 +14,98 @@ import questionnaireDetailView from '@/views/questionnaireDetail.view.vue'
 
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: homeView
-    },
-    {
-      path: '/account',
-      name: 'account',
-      component: accountView
-    },
-    {
-      path: '/teacher-evaluation',
-      name: 'teacher-evaluation',
-      component: teacherEvaluationView
-    },
-    {
-      path: '/teacher-search',
-      name: 'teacher-search',
-      component: teacherSearchView
-    },
-    {
-      path: '/books',
-      name: 'books',
-      component: booksView
-    },
-    {
-      path: '/book-search',
-      name: 'book-search',
-      component: bookSearchView
-    },
-    {
-      path: '/news-notifications',
-      name: 'news-notifications',
-      component: newsNotificationsView
-    },
-    {
-      path: '/news',
-      name: 'news',
-      component: newsView
-    },
-    {
-      path: '/notifications',
-      name: 'notifications',
-      component: notificationsView
-    },
-    {
-      path: '/news/:id',
-      name: 'newsDetail',
-      component: newsAndNotificationsDetailView
-    },
-    {
-      path: '/notifications/:id',
-      name: 'notificationDetail',
-      component: newsAndNotificationsDetailView
-    },
-    {
-      path: '/questionnaires',
-      name: 'questionnaires',
-      component: questionnairesView
-    },
-    {
-      path: '/questionnaires/:id',
-      name: 'questionnaire-detail',
-      component: questionnaireDetailView
-    },
-  ]
+	history: createWebHistory(import.meta.env.BASE_URL),
+	routes: [
+		{
+			path: '/',
+			name: 'home',
+			component: homeView
+		},
+		{
+			path: '/account',
+			name: 'account',
+			component: accountView
+		},
+		{
+			path: '/teacher-evaluation',
+			name: 'teacher-evaluation',
+			component: teacherEvaluationView
+		},
+		{
+			path: '/teacher-search',
+			name: 'teacher-search',
+			component: teacherSearchView
+		},
+		{
+			path: '/books',
+			name: 'books',
+			component: booksView
+		},
+		{
+			path: '/book-search',
+			name: 'book-search',
+			component: bookSearchView
+		},
+		{
+			path: '/news-notifications',
+			name: 'news-notifications',
+			component: newsNotificationsView
+		},
+		{
+			path: '/news',
+			name: 'news',
+			component: newsView
+		},
+		{
+			path: '/notifications',
+			name: 'notifications',
+			component: notificationsView
+		},
+		{
+			path: '/news/:id',
+			name: 'newsDetail',
+			component: newsAndNotificationsDetailView
+		},
+		{
+			path: '/notifications/:id',
+			name: 'notificationDetail',
+			component: newsAndNotificationsDetailView
+		},
+		{
+			path: '/questionnaires',
+			name: 'questionnaires',
+			component: questionnairesView
+		},
+		{
+			path: '/questionnaires/:id',
+			name: 'questionnaire-detail',
+			component: questionnaireDetailView
+		},
+	]
 })
 
-router.beforeEach((to, from) => {
-  if(localStorage.getItem('token')) {
-    return true
-  } else {
-    if(to.name != 'account') {
-      router.push('account')
-      return false;
-    }
-  }
+router.beforeEach((to, from, next) => {
+	console.log(to);
+	if (to.name !== 'account') {
+		if (localStorage.getItem('token')) next()
+		else {	
+			next({ name: 'account' })
+			localStorage.clear()
+		} 
+	}
+	else {
+		if (localStorage.getItem('token')) {
+			if (to.query.form === 'register') {
+				next()
+			} else {
+				next({ name: 'home' })
+			}
+		}
+		else {
+			next()
+			localStorage.clear()
+		}
+	};
 })
 
 export default router

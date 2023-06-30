@@ -8,8 +8,8 @@ import { computed } from 'vue';
 const router = useRouter();
 const authStore = useAuthStore();
 
-const data = computed(() => authStore.data);
-const error = computed(() => authStore.error);
+const data = computed(() => authStore.loginData);
+const error = computed(() => authStore.loginError);
 const loading = ref(false);
 
 const username = ref(null);
@@ -30,6 +30,8 @@ const login = async () => {
             then(() => {
                 localStorage.setItem('token', data.value.data.access);
                 router.push('/');
+                loading.value = false;
+            }).catch(() => {
                 loading.value = false;
             })
     } catch (error) {

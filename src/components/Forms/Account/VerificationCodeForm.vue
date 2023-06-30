@@ -1,10 +1,16 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue';
 import BaseButton from '@/components/Base/BaseButton.vue';
+import { useRouter } from 'vue-router';
+import { useAuthStore } from '@/stores/auth.js';
 
-const phoneNumber = ref(null);
+
+const router = useRouter();
+const authStore = useAuthStore();
+
 const verificationCode = ref(null);
 const timer = ref(120);
+const loading = ref(false)
 
 const decreaseTimer = () => {
     if (timer.value > 0) {
@@ -12,9 +18,45 @@ const decreaseTimer = () => {
     }
 }
 
-const noHaveCode = () => {
-    timer.value = 120;
-    console.log(verificationCode);
+const resendCode = async () => {
+    try {
+        authStore.getVerifyCode().
+            then(() => {
+                timer.value = 120;
+            })
+    } catch (error) {
+        console.log(error.response);
+    }
+}
+
+const editPhoneNumber = () => {
+    router.push({
+        query: {
+            form: 'phone-number'
+        }
+    })
+}
+
+const createUser = async () => {
+    try {
+        loading.value = true;
+        authStore.createUser(verificationCode.value).
+            then(() => {
+                if (authStore.creationUserData.status === 200) {
+                    localStorage.setItem('token', authStore.creationUserData.data.token)
+                    router.push({
+                        query: {
+                            form: 'register'
+                        }
+                    })
+                }
+                loading.value = false;
+            }).catch(() => {
+                loading.value = false
+            })
+    } catch (error) {
+        loading.value = false
+    }
 }
 
 const setDecreaseTimerInterval = () => setInterval(decreaseTimer, 1000);
@@ -33,17 +75,18 @@ onUnmounted(() => {
 <template>
     <div class="verification-code-form">
         <p class="mx-auto">کد تایید ثبت نام</p>
-        <v-text-field v-model="phoneNumber" class="mt-4" :autofocus="true" base-color="var(--color-primary-main)"
-            color="var(--color-primary-main)" label="شماره تلفن" variant="underlined"></v-text-field>
-        <BaseButton title="ارسال کد تایید ثبت‌ نام" backgroundColor="var(--color-background-secondary)"
-            color="var(--color-text-primary)" radius="var(--border-radius-primary)" />
+        <v-text-field v-model="verificationCode" :autofocus="true" base-color="var(--color-primary-main)"
+            color="var(--color-primary-main)" label="کد تایید" variant="underlined"></v-text-field>
+        <BaseButton title="فعال‌سازی" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)"
+            radius="var(--border-radius-primary)" :isLoading="loading" @click="createUser" />
         <div class="problem-code">
-            <p class="teme-code" v-if="timer > 0">
+            <div class="timer" v-if="timer > 0">
                 زمان باقی مانده: {{ timer }}
-            </p>
-            <p class="no-code" v-else @click="noHaveCode">
+            </div>
+            <div class="no-code" v-else @click="resendCode">
                 کد تایید را دریافت نکرده ام
-            </p>
+            </div>
+            <div class="edit-number" @click="editPhoneNumber">ویرایش شماره</div>
         </div>
     </div>
 </template>
@@ -53,19 +96,21 @@ onUnmounted(() => {
     display: flex;
     justify-content: center;
     flex-direction: column;
-    row-gap: 2rem;
+    row-gap: 1rem;
     padding: 2rem .5rem;
 
     .problem-code {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
         text-align: center;
-        font-size: .6rem;
-        
-
-        .teme-code {
-            margin: -.6rem 0 .6rem 0;
-        }
+        font-size: .7rem;
 
         .no-code {
+            cursor: pointer;
+        }
+
+        .edit-number {
             cursor: pointer;
         }
     }

@@ -10,7 +10,7 @@ const isAccountView = computed(() => route.name == 'account')
 </script>
 
 <template>
-	<RouterView class="router-view" />
+	<RouterView class="router-view" :style="{ paddingBottom: isAccountView ? '2rem' : '6rem' }" />
 	<Menu v-if="!isAccountView" />
 </template>
 
