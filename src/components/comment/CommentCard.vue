@@ -1,5 +1,17 @@
 <script setup>
+import { computed, toRefs } from 'vue';
+import apiConstants from '@/constants/api';
+import placeholder from '@/assets/images/placeholder.png'
 
+const props = defineProps({
+    commentCardData: {
+        type: Object,
+        default: {}
+    }
+})
+
+const { commentCardData } = toRefs(props)
+const profileImageComputed = computed(() => commentCardData.value?.picture ? apiConstants.baseURL + commentCardData.value?.picture : placeholder)
 </script>
 
 <template>
@@ -7,13 +19,13 @@
         <div class="comment-card__header">
             <div class="comment-card__header-info">
                 <div class="comment-card__header-info__image">
-                    <img src="../../../public/Mohammad.jpg">
+                    <img :src="profileImageComputed">
                 </div>
-                <div class="comment-card__header-info__name">مهدی طالبی</div>
+                <div class="comment-card__header-info__name">{{ commentCardData.user }}</div>
             </div>
             <div class="comment-card__header-date">۲ روز پیش</div>
         </div>
-        <div class="comment-card__content">به نظرم شیوه تدریس ایشون خیلی خوبه ولی اصلا بلد نیستن کلاس‌داری کنن. </div>
+        <div class="comment-card__content">{{ commentCardData.body }}</div>
         <div class="comment-card__actions"></div>
     </div>
 </template>

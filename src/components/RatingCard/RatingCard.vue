@@ -28,97 +28,77 @@ const acceptRate = () => {
 
 <template>
     <div class="rating-card">
-        <Transition>
-            <div class="rating-card_is-rating" v-if="isRating">
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">قدرت علمی</div>
-                    <v-rating density="comfortable" size="small" class="" v-model="currentRates.scientificCapabilities" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
-                </div>
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">تعامل با دانشجویان</div>
-                    <v-rating density="comfortable" size="small" class="" v-model="currentRates.interactionWithStudents" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
-                </div>
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">نمره‌دهی</div>
-                    <v-rating density="comfortable" size="small" class="" v-model="currentRates.grading" bg-color="orange-lighten-1" color="blue"></v-rating>
-                </div>
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">کلاس داری مناسب</div>
-                    <v-rating density="comfortable" size="small" class="" v-model="currentRates.classroomManagement" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
-                </div>
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">سختی تکالیف</div>
-                    <v-rating density="comfortable" size="small" class="" v-model="currentRates.difficultyOfAssignments" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
-                </div>
-                <div class="d-flex justify-center align-center pt-1 px-2">
-                    <div class="complete-comment-button" @click="acceptRate">
-                        <img src="../../assets/icons/tik_icon__ratingCard.png" class="tik-img-black" alt="">
-                    </div>
+        <div :class="[isRating ? 'rating-card__is-rating' : 'rating-card__not-rating']">
+            <div class="rating-card__item">
+                <div class="rating-card__tate-title">قدرت علمی</div>
+                <v-rating density="comfortable" :readonly="!isRating" size="small" color="var(--color-background-yellow)"
+                    dir="ltr"></v-rating>
+            </div>
+            <div class="rating-card__item">
+                <div class="rating-card__tate-title"> تعامل با دانشجویان</div>
+                <v-rating density="comfortable" :readonly="!isRating" size="small" color="var(--color-background-yellow)"
+                    dir="ltr"></v-rating>
+            </div>
+            <div class="rating-card__item">
+                <div class="rating-card__tate-title">نمره‌دهی</div>
+                <v-rating density="comfortable" :readonly="!isRating" size="small"
+                    color="var(--color-background-yellow)" dir="ltr"></v-rating>
+            </div>
+            <div class="rating-card__item">
+                <div class="rating-card__tate-title">کلاس داری مناسب</div>
+                <v-rating density="comfortable" :readonly="!isRating" size="small"
+                    color="var(--color-background-yellow)" dir="ltr"></v-rating>
+            </div>
+            <div class="rating-card__item">
+                <div class="rating-card__tate-title">سختی تکالیف</div>
+                <v-rating density="comfortable" :readonly="!isRating" size="small"
+                    color="var(--color-background-yellow)" dir="ltr"></v-rating>
+            </div>
+            <div class="d-flex justify-center align-center pt-4 px-2" v-if="isRating">
+                <div class="complete-comment-button" @click="acceptRate">
+                    <img src="../../assets/icons/tik_icon__ratingCard.png" class="tik-img-black" alt="">
                 </div>
             </div>
-        </Transition>
-        <Transition>
-            <div class="rating-card_not-rating" v-if="!isRating">
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">قدرت علمی</div>
-                    <v-rating density="comfortable" readonly size="small" class="" v-model="currentRates.scientificCapabilities" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
+            <div class="d-flex justify-space-between align-center pt-4 px-2" v-else>
+                <div class="number-comments">
+                    تعداد نظرات ثبت شده: {{ comments }}
                 </div>
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">تعامل با دانشجویان</div>
-                    <v-rating density="comfortable" readonly size="small" class="" v-model="currentRates.interactionWithStudents" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
-                </div>
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">نمره‌دهی</div>
-                    <v-rating density="comfortable" readonly size="small" class="" v-model="currentRates.grading" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
-                </div>
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">کلاس داری مناسب</div>
-                    <v-rating density="comfortable" readonly size="small" class="" v-model="currentRates.classroomManagement" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
-                </div>
-                <div class="d-flex pb-3">
-                    <div class="rating-card_tate-title">سختی تکالیف</div>
-                    <v-rating density="comfortable" readonly size="small" class="" v-model="currentRates.difficultyOfAssignments" bg-color="orange-lighten-1"
-                        color="blue"></v-rating>
-                </div>
-                <div class="d-flex justify-space-between align-center pt-1 px-2">
-                    <div class="number-comments">
-                        تعداد نظرات ثبت شده: {{ comments }}
-                    </div>
-                    <div class="comment-button-dark" @click="() => { isRating = true }">
-                        ثبت نظر
-                    </div>
+                <div class="comment-button-dark" @click="() => { isRating = true }">
+                    ثبت نظر
                 </div>
             </div>
-        </Transition>
+        </div>
     </div>
 </template>
 
 <style lang="scss" scoped>
 .rating-card {
 
-    &_is-rating {
+    &__is-rating {
         padding: 18px 14px;
         border-radius: var(--border-radius-primary);
-        background-color: white;
-        border: 3px black solid;
+        background-color: var(--color-text-white);
+        border: 2px solid var(--color-text-primary);
+        transition: all 0.4s ease;
     }
 
-    &_not-rating {
+    &__not-rating {
         padding: 18px 14px;
         border-radius: var(--border-radius-primary);
         background-color: var(--color-background-lighter);
+        border: 2px solid var(--color-background-lighter);
+        transition: all 0.4s ease;
     }
 
-    &_tate-title {
-        font-size: .9rem;   
+    &__item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    &__tate-title {
+        font-size: 0.85rem;
     }
 
     .number-comments {
@@ -126,20 +106,20 @@ const acceptRate = () => {
     }
 
     .comment-button-dark {
-        background-color: #00203F;
-        color: white;
+        background-color: var(--color-primary-main);
+        color: var(--color-text-white);
         border-radius: 15px;
-        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+        box-shadow: var(--box-shadow-primary);
         padding: .2rem .5rem;
         font-size: .7rem;
         cursor: pointer;
     }
 
     .complete-comment-button {
-        background-color: #00FF19;
+        background-color: var(--color-background-green);
         border-radius: 15px;
-        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-        padding: .7rem 1.5rem;
+        box-shadow: var(--box-shadow-primary);
+        padding: .75rem 1.5rem;
         font-size: .7rem;
         cursor: pointer;
         position: relative;

@@ -13,7 +13,8 @@ import { useRoute } from 'vue-router';
 const teacherStore = useTeacherStore();
 const route = useRoute();
 
-const teacherDetailComputed = computed(() => teacherStore.teacherDetail?.data?.data?.master) 
+const teacherDetailComputed = computed(() => teacherStore.teacherDetail?.data?.data?.master)
+const teacherCommentsComputed = computed(() => teacherStore.teacherComments?.data?.data?.comments)
 
 const getTeacherDetail = () => {
     try {
@@ -23,8 +24,17 @@ const getTeacherDetail = () => {
     }
 }
 
+const getTeacherComments = () => {
+    try {
+        teacherStore.getTeacherComments(route.params.id);
+    } catch (error) {
+        console.log(error.response);
+    }
+}
+
 onMounted(() => {
     getTeacherDetail()
+    getTeacherComments()
 })
 
 </script>
@@ -35,17 +45,13 @@ onMounted(() => {
         <HeaderPage :searchInput="true" />
         <Profile class="teacher-evaluation__profile" :profileData="teacherDetailComputed" :icon="universitySVG" />
         <PersonalInfo :information="teacherDetailComputed" title="اطلاعات فردی" />
-        <div class="mt-8">
+        <div class="mt-3">
             <RatingCard />
         </div>
         <div class="teacher-evaluation__comments">
             <div class="teacher-evaluation__comments-title">دیدگاه‌ها</div>
             <div class="teacher-evaluation__comments-comment">
-                <CommentCard />
-                <CommentCard />
-                <CommentCard />
-                <CommentCard />
-                <CommentCard />
+                <CommentCard v-for="comment in teacherCommentsComputed" :commentCardData="comment" />
             </div>
         </div>
     </div>

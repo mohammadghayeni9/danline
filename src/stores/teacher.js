@@ -5,7 +5,8 @@ export const useTeacherStore = defineStore({
 	id: 'teacher',
 	state: () => ({
 		searchTeachersResult: null,
-		teacherDetail: null
+		teacherDetail: null,
+		teacherComments: null,
 	}),
 
 	actions: {
@@ -26,6 +27,16 @@ export const useTeacherStore = defineStore({
 			} catch (error) {
 				console.log(error.response);
 			}
-		}
+		},
+		async getTeacherComments(pk) {
+			try {
+				const response = await axios.post('/master/show-comments/', {
+					pk
+				})
+				this.teacherComments = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
 	}
 })

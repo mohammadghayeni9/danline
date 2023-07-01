@@ -1,5 +1,6 @@
 <script setup>
-import { toRefs } from 'vue';
+import { computed, toRefs } from 'vue';
+import apiConstants from '@/constants/api';
 
 const props = defineProps({
     profileData: {
@@ -12,12 +13,14 @@ const props = defineProps({
 });
 
 const { profileData, icon } = toRefs(props);
+
+const profileImageComputed = computed(() => apiConstants.baseURL + profileData.value?.picture)
 </script>
 
 <template>
     <div class="profile">
         <div class="profile__image">
-            <img :src="profileData.picture">
+            <img :src="profileImageComputed">
         </div>
         <div class="profile__name">{{ profileData.fullname }}</div>
         <div class="profile__info">

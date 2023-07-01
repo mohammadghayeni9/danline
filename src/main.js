@@ -24,6 +24,4 @@ app.use(pinia)
 app.use(router)
 app.use(vuetify)
 
-setTimeout(() => {
-    app.mount('#app');
-}, 3000)
+app.mount('#app')
