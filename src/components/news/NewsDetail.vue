@@ -1,10 +1,10 @@
 <script setup>
-
+import placeholder from '@/assets/images/placeholder.png'
 </script>
 
 <template>
     <router-link to="news/1" class="news-detail">
-        <img class="news-detail__image" src="../../../public/Mohammad.jpg" alt="">
+        <img class="news-detail__image" :src="placeholder" alt="">
         <div class="news-detail__title">دانشجوی دانشگاه فردوسی مشهد برگزیده سومین دوره جایزه ملی کتاب سال جوانان شد.</div>
         <div class="news-detail__date">۲ روز پیش</div>
     </router-link>
@@ -19,13 +19,13 @@
     border-radius: var(--border-radius-secondary);
     width: 100%;
     color: var(--color-text-primary);
+    min-width: 300px;
 
     &__image {
         display: flex;
         justify-content: center;
         margin: auto;
         object-fit: cover;
-        min-width: 300px;
         max-width: 100%;
         min-height: 170px;
     }
