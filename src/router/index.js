@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import homeView from '@/views/home.view.vue'
 import booksView from '@/views/books.view.vue'
 import accountView from '@/views/account.view.vue'
@@ -14,7 +14,7 @@ import questionnaireDetailView from '@/views/questionnaireDetail.view.vue'
 
 
 const router = createRouter({
-	history: createWebHistory(import.meta.env.BASE_URL),
+	history: createWebHashHistory(import.meta.env.BASE_URL),
 	routes: [
 		{
 			path: '/',
