@@ -7,6 +7,7 @@ export const useTeacherStore = defineStore({
 		searchTeachersResult: null,
 		teacherDetail: null,
 		teacherComments: null,
+		teacherComment: null,
 	}),
 
 	actions: {
@@ -38,5 +39,16 @@ export const useTeacherStore = defineStore({
 				console.log(error.response);
 			}
 		},
+		async sendComment(pk, commentText) {
+			try {
+				const response = await axios.post('/master/create-comments/', {
+					master: Number(pk),
+					body: commentText
+				})
+				this.teacherComment = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		}
 	}
 })

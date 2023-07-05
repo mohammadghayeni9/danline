@@ -3,6 +3,7 @@ import homeView from '@/views/home.view.vue'
 import booksView from '@/views/books.view.vue'
 import accountView from '@/views/account.view.vue'
 import teacherEvaluationView from '@/views/teacherEvaluation.view.vue'
+import teacherEvaluationCommentsView from '@/views/teacherEvaluationComments.view.vue'
 import teacherSearchView from '@/views/teacherSearch.view.vue'
 import bookSearchView from '@/views/bookSearch.view.vue'
 import newsNotificationsView from '@/views/newsAndNotifications.view.vue'
@@ -30,6 +31,11 @@ const router = createRouter({
 			path: '/teacher-evaluation/:id',
 			name: 'teacher-evaluation',
 			component: teacherEvaluationView
+		},
+		{
+			path: '/teacher-evaluation/:id/comments',
+			name: 'teacher-evaluation-comments',
+			component: teacherEvaluationCommentsView
 		},
 		{
 			path: '/teacher-search',

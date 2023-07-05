@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Profile from '@/components/profile/Profile.vue';
 import universitySVG from '@/components/svgs/university.svg';
@@ -7,6 +7,8 @@ import PersonalInfo from '@/components/profile/PersonalInfo.vue';
 import CommentCard from '@/components/comment/CommentCard.vue';
 import Background from '@/components/background/Background.vue';
 import RatingCard from '@/components/RatingCard/RatingCard.vue';
+import commentIcon from '@/assets/icons/comment.png'
+import loadingDots from '@/components/loadingDots.vue'
 import { useTeacherStore } from '@/stores/teacher'
 import { useRoute } from 'vue-router';
 
@@ -15,6 +17,10 @@ const route = useRoute();
 
 const teacherDetailComputed = computed(() => teacherStore.teacherDetail?.data?.data?.master)
 const teacherCommentsComputed = computed(() => teacherStore.teacherComments?.data?.data?.comments)
+
+const commentsLoading = ref(false)
+const commentLoading = ref(false)
+const newCommentText = ref('')
 
 const getTeacherDetail = () => {
     try {
@@ -26,8 +32,27 @@ const getTeacherDetail = () => {
 
 const getTeacherComments = () => {
     try {
-        teacherStore.getTeacherComments(route.params.id);
+        commentsLoading.value = true;
+        teacherStore.getTeacherComments(route.params.id).
+            then(() => commentsLoading.value = false).
+            catch(() => commentsLoading.value = false);
     } catch (error) {
+        commentsLoading.value = false
+        console.log(error.response);
+    }
+}
+
+const sendComment = () => {
+    try {
+        commentLoading.value = true;
+        teacherStore.sendComment(route.params.id, newCommentText.value).
+            then(() => {
+                getTeacherComments()
+                commentLoading.value = false
+            }).
+            catch(() => commentLoading.value = false)
+    } catch (error) {
+        commentLoading.value = false
         console.log(error.response);
     }
 }
@@ -49,10 +74,24 @@ onMounted(() => {
             <RatingCard />
         </div>
         <div class="teacher-evaluation__comments">
-            <div class="teacher-evaluation__comments-title">دیدگاه‌ها</div>
-            <div class="teacher-evaluation__comments-comment">
-                <CommentCard v-for="comment in teacherCommentsComputed" :commentCardData="comment" />
+            <div class="teacher-evaluation__comments-title">
+                <img :src="commentIcon">
+                <span>دیدگاه‌ها</span>
             </div>
+            <loadingDots class="mx-auto" v-if="commentsLoading" />
+            <div class="teacher-evaluation__comments-comment" v-else-if="teacherCommentsComputed?.length">
+                <CommentCard v-for="comment in teacherCommentsComputed" :commentCardData="comment" />
+                <router-link class="teacher-evaluation__comments-comment__link" :to="route.params.id + '/comments'">همه
+                    دیدگاه‌ها</router-link>
+            </div>
+            <div v-else class="teacher-evaluation__comments-no-comment">
+                در رابطه با این استاد دیدگاهی ثبت نشده‌ است
+            </div>
+        </div>
+        <div class="teacher-evaluation__input-wrapper">
+            <textarea class="teacher-evaluation__input-wrapper__textarea" v-model="newCommentText" name="comment"
+                placeholder="ارسال دیدگاه ..."></textarea>
+            <button class="teacher-evaluation__input-wrapper__button" @click="sendComment">ثبت دیدگاه</button>
         </div>
     </div>
 </template>
@@ -74,12 +113,56 @@ onMounted(() => {
         &-title {
             font-size: 1rem;
             margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+
+            img {
+                max-width: 44px;
+                margin-right: -5px;
+            }
         }
 
         &-comment {
             display: flex;
             flex-direction: column;
             row-gap: 1.25rem;
+
+            &__link {
+                color: var(--colo-text-primary);
+                font-size: 0.8rem;
+                text-align: center;
+                margin-top: 10px;
+            }
+        }
+
+        &-no-comment {
+            text-align: center;
+            font-size: 0.8rem;
+        }
+    }
+
+    &__input-wrapper {
+
+        &__textarea {
+            margin-top: 12px;
+            border: 1px solid var(--color-text-primary);
+            border-radius: var(--border-radius-primary);
+            width: 100%;
+            min-height: 120px;
+            outline: none;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        &__button {
+            background-color: var(--color-primary-main);
+            color: var(--color-text-white);
+            border-radius: var(--border-radius-primary);
+            font-size: 0.7rem;
+            padding: 0.3rem 0.9rem;
+            display: block;
+            margin-right: auto;
+            margin-top: 10px;
         }
     }
 
