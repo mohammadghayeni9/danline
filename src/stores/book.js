@@ -1,0 +1,31 @@
+import { defineStore } from 'pinia'
+import axios from '../axios'
+
+export const useBookStore = defineStore({
+	id: 'book',
+	state: () => ({
+		searchBooksResult: null,
+		bookDetail: null,
+	}),
+
+	actions: {
+		async searchBooks(searchText) {
+			try {
+				const response = await axios.get(`/book/book-search-view/?search=${searchText}`)
+				this.searchBooksResult = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getBookDetail(pk) {
+			try {
+				const response = await axios.post('/book/book-detail-view/', {
+					pk
+				})
+				this.bookDetail = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+	}
+})

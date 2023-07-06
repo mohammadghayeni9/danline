@@ -7,10 +7,14 @@ const props = defineProps({
     },
     information: {
         type: Object
+    },
+    type: {
+        type: String,
+        default: 'teacher'
     }
 })
 
-const { title, information } = toRefs(props);
+const { title, information, type } = toRefs(props);
 
 const panel = ref([]);
 </script>
@@ -20,7 +24,7 @@ const panel = ref([]);
         <v-expansion-panels
             v-model="panel"
         >
-            <v-expansion-panel elevation="0">
+            <v-expansion-panel elevation="0" v-if="type === 'teacher'">
                 <v-expansion-panel-title class="personal-info__title">{{ title }}</v-expansion-panel-title>
                 <v-expansion-panel-text class="personal-info__text">
                     استاد گروه {{ information.group }}
@@ -32,6 +36,18 @@ const panel = ref([]);
                     سایر: معاون طرح و برنامه دانشگاه فردوسی مشهد (1392-1400)
                 </v-expansion-panel-text>
             </v-expansion-panel>
+            <v-expansion-panel elevation="0" v-if="type === 'book'">
+                <v-expansion-panel-title class="personal-info__title">{{ title }}</v-expansion-panel-title>
+                <v-expansion-panel-text class="personal-info__text">
+                    انتشارات: {{ information.field }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="personal-info__text">
+                    کیفیت کتاب: دسته دوم 
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="personal-info__text">
+                    سایر: {{ information.description }}
+                </v-expansion-panel-text>
+            </v-expansion-panel>
         </v-expansion-panels>
     </div>
 </template>
@@ -41,6 +57,7 @@ const panel = ref([]);
     .v-expansion-panel {
         border-radius: var(--border-radius-primary);
         background-color: var(--color-background-lighter);
+        text-align: start;
     }
 }
 </style>
@@ -48,7 +65,7 @@ const panel = ref([]);
 <style lang="scss" scoped>
 .personal-info {
     &__title {
-        font-size: 1rem;
+        font-size: 0.9rem;
         padding: 18px 14px;
     }
 

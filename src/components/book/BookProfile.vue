@@ -1,4 +1,5 @@
 <script setup>
+import authorIcon from '@/assets/icons/author.png';
 import { toRefs } from 'vue';
 
 const props = defineProps({
@@ -23,8 +24,8 @@ const { image, title, author } = toRefs(props);
         </div>
         <div class="book-profile__title">{{ title }}</div>
         <div class="book-profile__author">
-            <!-- icon -->
-            {{ author }}
+            <img :src="authorIcon" >
+            <span>{{ author }}</span>
         </div>
     </div>
 </template>
@@ -37,9 +38,7 @@ const { image, title, author } = toRefs(props);
     align-items: center;
 
     &__image {
-
         overflow: hidden;
-
 
         img {
             min-width: 110px;
@@ -53,13 +52,20 @@ const { image, title, author } = toRefs(props);
     }
 
     &__title {
-        padding: 6px 0;
+        padding: 6px 0 0 0;
         font-size: .9rem;
     }
 
     &__author {
         display: flex;
+        align-items: center;
         font-size: .8rem;
+
+        img {
+            filter: grayscale(100%);
+            max-width: 40px;
+            max-height: 40px;
+        }
     }
 }
 </style>

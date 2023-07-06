@@ -43,8 +43,8 @@ const router = createRouter({
 			component: teacherSearchView
 		},
 		{
-			path: '/books',
-			name: 'books',
+			path: '/book/:id',
+			name: 'book',
 			component: booksView
 		},
 		{

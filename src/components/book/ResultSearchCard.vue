@@ -1,46 +1,42 @@
 <script setup>
-import { ref, toRefs } from 'vue';
-import bookSVG from '@/components/svgs/book.svg';
-import handoutSVG from '@/components/svgs/handout.svg';
-import subjectSVG from '@/components/svgs/subject.svg';
-import authorSVG from '@/components/svgs/author.svg';
+import { computed, toRefs } from 'vue';
+import bookIcon from '@/assets/icons/book.png';
+import handoutIcon from '@/assets/icons/handout.png';
+import subjectIcon from '@/assets/icons/subject.png';
+import authorIcon from '@/assets/icons/author.png';
 
 const props = defineProps({
-    searchType: {
-        type: String,
-        default: "book"
-    },
-    title: String
+    bookCardData: {
+        type: Object,
+        default: {}
+    }
 })
 
-const { searchType, title } = toRefs(props)
+const { bookCardData } = toRefs(props)
 
-let icon = bookSVG;
+const bookCardIconComputed = computed(() => {
+    switch (bookCardData.value?.kind) {
+        case 'B':
+            return bookIcon;
+        case 'H':
+            return handoutIcon;
+        case 'S':
+            return subjectIcon;
+        case 'A':
+            return authorIcon;
+        default:
+            return bookIcon
+    }
+});
 
-switch (searchType.value) {
-    case 'book':
-        icon = bookSVG;
-        break;
-    case 'handout':
-        icon = handoutSVG;
-        break;
-    case 'subject':
-        icon = subjectSVG;
-        break;
-    case 'writer':
-        icon = authorSVG;
-        break;
-    default:
-        icon = bookSVG
-}
 
 </script>
 
 <template>
     <div class="book-card">
-        <component :is='icon'></component>
+        <img :src="bookCardIconComputed" alt="">
         <p class="book-card_title">
-            {{ title.length > 48 ? title.slice(0, 48) + ' ...' : title }}
+            {{ bookCardData.name?.length > 48 ? bookCardData.name?.slice(0, 48) + ' ...' : bookCardData.name }}
         </p>
     </div>
 </template>
@@ -55,6 +51,13 @@ switch (searchType.value) {
     gap: 10px;
     padding-left: 10px;
     cursor: pointer;
+
+    img {
+        min-width: 45px;
+        min-height: 45px;
+        max-width: 45px;
+        max-height: 45px;
+    }
 
     &_title {
         font-size: 12px;

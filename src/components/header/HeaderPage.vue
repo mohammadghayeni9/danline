@@ -34,7 +34,7 @@ const goBack = () => router.back();
             <span v-if="text">{{ text }}</span>
         </div>
         <BaseSearch v-show="searchInput" class="header-page__search" />
-        <backSVG v-if="backBtn" class="back-svg mr-auto" @click="goBack" />
+        <backSVG v-if="backBtn" class="back-svg" :class="{ 'mr-auto': !searchInput }" @click="goBack" />
     </div>
 </template>
 
@@ -52,10 +52,12 @@ const goBack = () => router.back();
         column-gap: 4px;
 
         img {
-            max-width: 37px;
-            min-width: 37px;
-            max-height: 37px;
-            min-height: 37px;
+            max-width: 40px;
+            min-width: 40px;
+            max-height: 40px;
+            min-height: 40px;
+            margin-right: -6px;
+            cursor: pointer;
         }
 
         span {
@@ -65,7 +67,6 @@ const goBack = () => router.back();
     
     .back-svg {
         cursor: pointer;
-        margin-right: auto;
     }
 }
 </style>

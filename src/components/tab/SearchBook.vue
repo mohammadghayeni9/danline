@@ -17,12 +17,12 @@ const changeTab = (value) => {
 <template>
     <div class="search-tab">
         <div class="search-tab_container">
-            <div class="search-tab_container_btn" :class="{ 'active': isBuyStrategy }"
-                @click="() => changeTab(true)">
+            <div class="search-tab_container_btn buy-btn" :class="{ 'active': isBuyStrategy }"
+                >
                 خرید کتاب
             </div>
-            <div class="search-tab_container_btn" :class="{ 'active': !isBuyStrategy }"
-                @click="() => changeTab(false)">
+            <div class="search-tab_container_btn sale-btn" :class="{ 'active': !isBuyStrategy }"
+                >
                 فروش کتاب
             </div>
         </div>
@@ -47,10 +47,15 @@ const changeTab = (value) => {
             font-size: 14px;
             width: 90px;
             height: 100%;
-            cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
+            user-select: none;
+
+            &.sale-btn {
+                pointer-events: none;
+            }
+
             &.active {
                 background: #FDC913;
             }

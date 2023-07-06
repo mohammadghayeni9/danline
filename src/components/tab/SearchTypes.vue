@@ -21,20 +21,20 @@ const changeTab = (value) => {
                 @click="() => changeTab('all')">
                 همه
             </div>
-            <div class="search-tab_container_btn" :class="{ 'active': searchType == 'book' }"
-                @click="() => changeTab('book')">
+            <div class="search-tab_container_btn" :class="{ 'active': searchType == 'B' }"
+                @click="() => changeTab('B')">
                 کتاب
             </div>
-            <div class="search-tab_container_btn" :class="{ 'active': searchType == 'subject' }"
-                @click="() => changeTab('subject')">
+            <div class="search-tab_container_btn" :class="{ 'active': searchType == 'S' }"
+                @click="() => changeTab('S')">
                 موضوع
             </div>
-            <div class="search-tab_container_btn" :class="{ 'active': searchType == 'writer' }"
-                @click="() => changeTab('writer')">
+            <div class="search-tab_container_btn" :class="{ 'active': searchType == 'A' }"
+                @click="() => changeTab('A')">
                 نویسنده
             </div>
-            <div class="search-tab_container_btn" :class="{ 'active': searchType == 'handout' }"
-                @click="() => changeTab('handout')">
+            <div class="search-tab_container_btn" :class="{ 'active': searchType == 'H' }"
+                @click="() => changeTab('H')">
                 جزوه
             </div>
         </div>

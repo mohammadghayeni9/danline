@@ -2,8 +2,15 @@
 import BookProfile from '../BookProfile.vue';
 import PersonalInfo from '@/components/profile/PersonalInfo.vue';
 import BookList from "@/components/book/BookList.vue";
+import apiConstants from '@/constants/api';
+import basketIcon from '@/assets/icons/basket-header.png'
+import { useBookStore } from '@/stores/book.js'
+import { computed } from 'vue';
 
-// import writerSVG from '@/assets/icons/writer_icon.svg';
+const bookStore = useBookStore();
+
+const bookDetailComputed = computed(() => bookStore.bookDetail?.data?.data?.book)
+const bookImageComputed = computed(() => apiConstants.baseURL + bookDetailComputed.value?.pictures[0])
 
 const _books = [
     {
@@ -53,18 +60,19 @@ const bookInfo = {
 <template>
     <div class="author-type">
         <div class="author-type_title">
-            <BookProfile :image="bookInfo.image" :title="bookInfo.title" :author="bookInfo.author"></BookProfile>
+            <BookProfile :image="bookImageComputed" :title="bookDetailComputed?.name"
+                :author="bookDetailComputed?.collector"></BookProfile>
         </div>
-        <PersonalInfo :information="{}" title="اطلاعات بیشتر:" />
+        <PersonalInfo :information="bookDetailComputed" type="book" title="اطلاعات بیشتر" />
         <div class="author-type_shop">
             <div class="author-type_shop_price">
                 قیمت:
-                {{ bookInfo.price }}
-                هزار تومان
+                {{ bookDetailComputed?.price }}
+                تومان
             </div>
             <div class="author-type_shop_add-to-shop">
                 افزودن به سبد خرید
-                <div>shop icon</div>
+                <img :src="basketIcon" alt="">
             </div>
         </div>
         <BookList title="از همین نویسنده" :books="_books"></BookList>
@@ -90,20 +98,28 @@ const bookInfo = {
     &_shop {
         width: 100%;
         margin: 18px 0;
-        padding: 14px;
+        padding: 6px 14px;
         display: flex;
         justify-content: space-between;
         align-items: center;
         border-radius: var(--border-radius-primary);
         background-color: var(--color-background-lighter);
-        
-        &_price {
+        font-size: 0.9rem;
 
-        }
+        &_price {}
+
         &_add-to-shop {
             display: flex;
-            font-size: .7rem;
-            gap: 5px;
+            align-items: center;
+            font-size: .65rem;
+
+            img {
+                max-width: 38px;
+                min-width: 38px;
+                max-height: 38px;
+                min-height: 38px;
+                cursor: pointer;
+            }
         }
     }
 

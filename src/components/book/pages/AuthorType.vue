@@ -1,5 +1,5 @@
 <script setup>
-// import writerSVG from '@/assets/icons/writer_icon.svg';
+import AuthorIcon from '@/assets/icons/author.png';
 import BookList from "@/components/book/BookList.vue";
 
 const _books = [
