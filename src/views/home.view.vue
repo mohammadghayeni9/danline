@@ -166,11 +166,12 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     min-width: 110px;
                     display: flex;
                     align-items: center;
+                    justify-content: space-between;
                     font-size: 1rem;
 
                     img {
-                        max-width: 80px;
-                        transform: translateX(40px) scale(1.3);
+                        max-width: 46px;
+                        transform: translateX(45%) scale(2.3);
                     }
 
                     span {
@@ -248,7 +249,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                         font-size: 1.6rem;
                         display: flex;
                         flex-direction: column;
-                        
+
                         span {
                             font-family: ordibehesht;
                         }
