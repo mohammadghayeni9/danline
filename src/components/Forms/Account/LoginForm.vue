@@ -29,6 +29,7 @@ const login = async () => {
         authStore.login(username.value, password.value).
             then(() => {
                 localStorage.setItem('token', data.value.data.access);
+                localStorage.setItem('username', username.value);
                 router.push('/');
                 loading.value = false;
             }).catch(() => {

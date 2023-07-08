@@ -4,8 +4,10 @@
   --color-background-light: #D9D9D9;
   --color-background-lighter: #EDEDED;
   --color-background-main: #006790;
-  --color-background-yellow: #FDC913;
+  --color-background-yellow: #020201;
   --color-background-green: #00B612;
+  --color-background-green-light: #77F14E;
+  --color-background-red: #EE390E;
 
   --color-text-primary: #000000;
   --color-text-secondary: #006790;
@@ -41,6 +43,11 @@
 @font-face {
   font-family: IRANSansMedium;
   src: url('@/assets/fonts/IRANSansWeb(FaNum)_Medium.ttf');
+}
+
+@font-face {
+  font-family: ordibehesht;
+  src: url('@/assets/fonts/Ordibehesht.ttf');
 }
 
 *,

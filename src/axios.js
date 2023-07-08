@@ -5,7 +5,7 @@ const instance = axios.create({
   baseURL: apiConstants.baseURL,
   headers: {
     'Content-Type': 'application/json',
-    'Authorization': `Bearer ${localStorage.getItem('token')}`
+    'Authorization': localStorage.getItem('token') ? `Bearer ${localStorage.getItem('token')}` : null
   },
 });
 

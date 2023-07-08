@@ -24,6 +24,7 @@ const completeProfile = () => {
             then(() => {
                 loading.value = false;
                 if (authStore.completionProfileData.status === 200) {
+                    localStorage.setItem('username', username.value);
                     router.push('/');
                 }
             }).catch((error) => {
@@ -44,7 +45,7 @@ const completeProfile = () => {
         <v-text-field v-model="registerForm.username" class="mt-4" :autofocus="true" base-color="var(--color-primary-main)"
             color="var(--color-primary-main)" label="نام کاربری *" variant="underlined"></v-text-field>
         <v-text-field v-model="registerForm.password" base-color="var(--color-primary-main)"
-            color="var(--color-primary-main)" label="کلمه عبور *" variant="underlined"></v-text-field>
+            color="var(--color-primary-main)" type="password" label="کلمه عبور *" variant="underlined"></v-text-field>
         <v-text-field v-model="registerForm.firstName" base-color="var(--color-primary-main)"
             color="var(--color-primary-main)" label="نام" variant="underlined"></v-text-field>
         <v-text-field v-model="registerForm.lastName" base-color="var(--color-primary-main)"

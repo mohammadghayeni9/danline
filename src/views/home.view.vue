@@ -1,39 +1,81 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import logoHome from '@/assets/images/logo-home.png'
+import sliderImage1 from '@/assets/images/slider/1.jpeg'
+import sliderImage2 from '@/assets/images/slider/2.jpeg'
+import sliderImage3 from '@/assets/images/slider/3.jpeg'
+import teacherImage from '@/assets/images/dashboard/teacher.png'
+import newsImage from '@/assets/images/dashboard/news.png'
+import answerImage from '@/assets/images/dashboard/answer.png'
+import bookImage from '@/assets/images/dashboard/book.png'
+import questionnaireImage from '@/assets/images/dashboard/questionnaire.png'
+import { computed, ref } from 'vue'
 
 const router = useRouter();
+const sliderImages = ref([sliderImage1, sliderImage2, sliderImage3])
+
+const usernameComputed = computed(() => localStorage.getItem("username"))
 </script>
 
 <template>
     <div class="home">
         <div class="home-header">
-            <div class="home-header__username">نام کاربری</div>
+            <div class="home-header__username">{{ usernameComputed }}</div>
             <div class="home-header__icon">
                 <img :src="logoHome">
             </div>
         </div>
+        <div class="home-slider">
+            <v-carousel cycle height="215" min-height="215" :show-arrows="false" touch>
+                <v-carousel-item v-for="image in sliderImages" :key="image" :src="image" cover>
+                </v-carousel-item>
+            </v-carousel>
+        </div>
         <div class="home-tiles">
             <div class="home-tiles__wrapper">
                 <router-link to="/teacher-search" class="home-tiles__wrapper__tile item1">
-                    ارزشیابی اساتید
+                    <img :src="teacherImage">
+                    <span>
+                        ارزشیابی اساتید
+                    </span>
                 </router-link>
                 <router-link to="/questionnaires" class="home-tiles__wrapper__tile item2">
-                    پرسشنامه
+                    <span>پرسشنامه</span>
+                    <img :src="questionnaireImage">
                 </router-link>
                 <router-link to="/news-notifications" class="home-tiles__wrapper__tile item3">
-                    اخبار و اطلاعیه
+                    <div class="item3-text">
+                        <span>اخبار</span>
+                        <span>اطلاعیه</span>
+                    </div>
+                    <img :src="newsImage">
                 </router-link>
                 <router-link to="/book-search" class="home-tiles__wrapper__tile item4">
-                    کتاب و جزوه
+                    <span>کتاب و جزوه</span>
+                    <img :src="bookImage">
                 </router-link>
                 <router-link to="/" class="home-tiles__wrapper__tile item5">
-                    پرسش و پاسخ
+                    <img :src="answerImage">
+                    <div class="item5-text">
+                        <span>پرسش</span>
+                        <span>پاسخ</span>
+                    </div>
                 </router-link>
             </div>
         </div>
     </div>
 </template>
+
+<style lang="scss">
+.home {
+    &-slider {
+        .v-carousel__controls {
+            background-color: transparent;
+            bottom: -10px;
+        }
+    }
+}
+</style>
 
 <style lang="scss" scoped>
 .home {
@@ -48,7 +90,7 @@ const router = useRouter();
         justify-content: space-between;
         align-items: center;
         margin-top: -18px;
-        margin-bottom: 24px;
+        margin-bottom: 12px;
 
         &__username {
             font-weight: bold;
@@ -62,9 +104,16 @@ const router = useRouter();
         }
     }
 
+    &-slider {
+        margin-bottom: 20px;
+        overflow: hidden;
+        border-radius: var(--border-radius-secondary);
+    }
+
     &-tiles {
         display: flex;
         flex-direction: column;
+        align-items: center;
 
         &__title {
             padding: 2rem 0;
@@ -76,7 +125,7 @@ const router = useRouter();
                 'teacher teacher teacher teacher teacher questionnaire questionnaire'
                 'answer answer news news news questionnaire questionnaire'
                 'answer answer book book book book book';
-            gap: 12px;
+            gap: 8px;
 
 
             &__tile {
@@ -87,36 +136,123 @@ const router = useRouter();
                 text-align: center;
                 box-shadow: var(--box-shadow-primary);
                 cursor: pointer;
+                font-weight: bold;
 
                 &.item1 {
                     grid-area: teacher;
-                    height: 85px;
-                    background-color: var(--color-background-main);
-                    color: var(--color-text-white);
+                    height: 105px;
+                    background-color: var(--color-background-green-light);
+                    color: var(--color-primary-main);
+                    display: flex;
+                    align-items: center;
+
+                    img {
+                        max-width: 120px;
+                        margin-right: -25px;
+                        transform: scale(1.05);
+                    }
+
+                    span {
+                        font-size: 1.65rem;
+                        margin-right: -10px;
+                        white-space: nowrap;
+                        font-family: ordibehesht;
+                    }
                 }
 
                 &.item2 {
                     grid-area: questionnaire;
-                    background-color: var(--color-background-yellow);
+                    background-color: var(--color-background-red);
+                    min-width: 110px;
+                    display: flex;
+                    align-items: center;
+                    font-size: 1rem;
+
+                    img {
+                        max-width: 80px;
+                        transform: translateX(40px) scale(1.3);
+                    }
+
+                    span {
+                        font-size: 1.4rem;
+                        font-family: ordibehesht;
+                    }
                 }
 
                 &.item3 {
                     grid-area: news;
-                    height: 85px;
+                    height: 100px;
                     background-color: var(--color-background-secondary);
+                    display: flex;
+                    align-items: center;
+
+                    .item3-text {
+                        display: flex;
+                        flex-direction: column;
+                        color: var(--color-primary-main);
+
+                        span {
+                            font-size: 1.4rem;
+                            font-family: ordibehesht;
+                        }
+                    }
+
+                    img {
+                        max-width: 78px;
+                        margin-left: -15px;
+                        margin-top: -8px;
+                        transform: scale(1.1);
+                    }
                 }
 
                 &.item4 {
                     grid-area: book;
                     height: 85px;
-                    background-color: var(--color-background-green);
+                    background-image: linear-gradient(90deg, var(--color-primary-main), var(--color-text-primary));
                     color: var(--color-text-white);
+                    display: flex;
+                    align-items: center;
+
+                    img {
+                        max-width: 150px;
+                        transform: translate(5px, -10px) scale(1.5);
+                    }
+
+                    span {
+                        white-space: nowrap;
+                        font-size: 1.6rem;
+                        transform: translateX(-30px);
+                        font-family: ordibehesht;
+                    }
+
                 }
 
                 &.item5 {
                     grid-area: answer;
                     background-color: var(--color-background-light);
                     opacity: 0.5;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-evenly;
+                    filter: grayscale(100%);
+                    align-items: center;
+
+                    img {
+                        margin-top: -12px;
+                        max-width: 65px;
+                        transform: scale(1.25);
+                    }
+
+                    .item5-text {
+                        margin-top: -12px;
+                        font-size: 1.6rem;
+                        display: flex;
+                        flex-direction: column;
+                        
+                        span {
+                            font-family: ordibehesht;
+                        }
+                    }
                 }
             }
         }

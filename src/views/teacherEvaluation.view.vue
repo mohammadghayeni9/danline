@@ -47,7 +47,7 @@ const sendComment = () => {
         commentLoading.value = true;
         teacherStore.sendComment(route.params.id, newCommentText.value).
             then(() => {
-                getTeacherComments()
+                teacherStore.getTeacherComments(route.params.id)
                 commentLoading.value = false
             }).
             catch(() => commentLoading.value = false)
