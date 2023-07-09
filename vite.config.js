@@ -15,7 +15,7 @@ export default defineConfig({
 			workbox: {
 				cleanupOutdatedCaches: false
 			},
-			includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+			includeAssets: ['favicon.ico'],
 			manifest: {
 				name: 'برنامه کاربردی دانلاین',
 				short_name: 'دانلاین',
