@@ -2,9 +2,12 @@
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
 import placeholderImage from "@/assets/images/placeholder.png"
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
-const username = ref('');
+const username = computed(() => localStorage.getItem('username'));
+const accountPanel = ref(false);
+const settingPanel = ref(false);
+const contactUsPanel = ref(false);
 
 </script>
 
@@ -28,6 +31,45 @@ const username = ref('');
                 </div>
             </div>
         </div>
+        <div class="profile__account">
+            <v-expansion-panels v-model="accountPanel">
+                <v-expansion-panel elevation="0">
+                    <v-expansion-panel-title class="personal-info__title">حساب کاربری</v-expansion-panel-title>
+                    <v-expansion-panel-text class="personal-info__text">
+                        تلفن: 05133283293
+                    </v-expansion-panel-text>
+                    <v-expansion-panel-text class="personal-info__text">
+                        سایر: معاون طرح و برنامه دانشگاه فردوسی مشهد (1392-1400)
+                    </v-expansion-panel-text>
+                </v-expansion-panel>
+            </v-expansion-panels>
+        </div>
+        <div class="profile__setting">
+            <v-expansion-panels v-model="settingPanel">
+                <v-expansion-panel elevation="0">
+                    <v-expansion-panel-title class="personal-info__title">تنظیمات نرم‌افزار</v-expansion-panel-title>
+                    <v-expansion-panel-text class="personal-info__text">
+                        تلفن: 05133283293
+                    </v-expansion-panel-text>
+                    <v-expansion-panel-text class="personal-info__text">
+                        سایر: معاون طرح و برنامه دانشگاه فردوسی مشهد (1392-1400)
+                    </v-expansion-panel-text>
+                </v-expansion-panel>
+            </v-expansion-panels>
+        </div>
+        <div class="profile__contact-us">
+            <v-expansion-panels v-model="contactUsPanel">
+                <v-expansion-panel elevation="0">
+                    <v-expansion-panel-title class="personal-info__title">ارتباط با ما</v-expansion-panel-title>
+                    <v-expansion-panel-text class="personal-info__text">
+                        تلفن: 05133283293
+                    </v-expansion-panel-text>
+                    <v-expansion-panel-text class="personal-info__text">
+                        سایر: معاون طرح و برنامه دانشگاه فردوسی مشهد (1392-1400)
+                    </v-expansion-panel-text>
+                </v-expansion-panel>
+            </v-expansion-panels>
+        </div>
     </div>
 </template>
 
@@ -38,10 +80,15 @@ const username = ref('');
     background-color: var(--color-background-primary);
     position: relative;
     overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 
     &__personal-info {
-        margin-top: 4rem;
+        margin-top: 2rem;
         display: flex;
+        justify-content: space-around;
+        align-items: flex-end;
 
         &__image {
             border-radius: 50%;
@@ -58,20 +105,24 @@ const username = ref('');
         }
 
         &__info {
-            margin-top: 2rem;
 
             &-name {
-
+                margin-bottom: -0.25rem;
             }
 
-            &-id {
-
-            }
+            &-id {}
 
             &-bio {
+                margin-top: -0.75rem;
+
                 &__title {
                     font-size: 0.65rem;
                     color: var(--color-text-light);
+                    margin-bottom: 0.2rem;
+                }
+
+                &__text {
+                    font-size: 0.85rem;
                 }
             }
         }

@@ -21,9 +21,7 @@ const panel = ref([]);
 
 <template>
     <div class="personal-info">
-        <v-expansion-panels
-            v-model="panel"
-        >
+        <v-expansion-panels v-model="panel">
             <v-expansion-panel elevation="0" v-if="type === 'teacher'">
                 <v-expansion-panel-title class="personal-info__title">{{ title }}</v-expansion-panel-title>
                 <v-expansion-panel-text class="personal-info__text">
@@ -42,7 +40,7 @@ const panel = ref([]);
                     انتشارات: {{ information.field }}
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="personal-info__text">
-                    کیفیت کتاب: دسته دوم 
+                    کیفیت کتاب: دسته دوم
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="personal-info__text">
                     سایر: {{ information.description }}
@@ -53,12 +51,10 @@ const panel = ref([]);
 </template>
 
 <style lang="scss">
-.personal-info {
-    .v-expansion-panel {
-        border-radius: var(--border-radius-primary);
-        background-color: var(--color-background-lighter);
-        text-align: start;
-    }
+.v-expansion-panel {
+    border-radius: var(--border-radius-primary);
+    background-color: var(--color-background-lighter);
+    text-align: start;
 }
 </style>
 
