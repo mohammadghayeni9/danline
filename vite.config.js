@@ -15,7 +15,6 @@ export default defineConfig({
 			workbox: {
 				cleanupOutdatedCaches: false
 			},
-			includeAssets: ['favicon.ico'],
 			manifest: {
 				name: 'برنامه کاربردی دانلاین',
 				short_name: 'دانلاین',
@@ -23,16 +22,36 @@ export default defineConfig({
 				theme_color: '#ffffff',
 				icons: [
 					{
-						src: 'pwa-192x192.png',
-						sizes: '192x192',
-						type: 'image/png'
+						src: 'public/icon-72x72.png',
+						sizes: '72x72',
+						type: 'image/png',
+						purpose: 'maskable any',
 					},
 					{
-						src: 'pwa-512x512.png',
-						sizes: '512x512',
-						type: 'image/png'
-					}
-				]
+						src: 'public/icon-128x128.png',
+						sizes: '128x128',
+						type: 'image/png',
+						purpose: 'maskable any',
+					},
+					{
+						src: 'public/icon-144x144.png',
+						sizes: '144x144',
+						type: 'image/png',
+						purpose: 'maskable any',
+					},
+					{
+						src: 'public/icon-152x152.png',
+						sizes: '152x152',
+						type: 'image/png',
+						purpose: 'maskable any',
+					},
+					{
+						src: 'public/icon-192x192.png',
+						sizes: '192x192',
+						type: 'image/png',
+						purpose: 'maskable any',
+					},
+				]		
 			}
 		})
 	],
