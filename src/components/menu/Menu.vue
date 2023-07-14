@@ -32,8 +32,8 @@ const route = useRoute();
     background-color: var(--color-background-light);
     height: 70px;
     width: 100%;
-    border-top-right-radius: var(--border-radius-primary);
-    border-top-left-radius: var(--border-radius-primary);
+    border-top-right-radius: 1.75rem;
+    border-top-left-radius: 1.75rem;
     position: fixed;
     bottom: 0;
     max-width: var(--width-max-size);
@@ -41,7 +41,7 @@ const route = useRoute();
     right: 0;
     padding-top: 8px;
     margin: auto;
-    // column-gap: 2rem;
+    z-index: 10000;
 
     &-user {
         display: flex;
