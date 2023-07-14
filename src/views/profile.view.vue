@@ -2,12 +2,27 @@
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
 import placeholderImage from "@/assets/images/placeholder.png"
-import { computed, ref } from 'vue';
+import logoutIcon from "@/assets/images/logout.png"
+import BaseButton from "@/components/Base/BaseButton.vue"
 
-const username = computed(() => localStorage.getItem('username'));
+import { ref } from 'vue';
+
+const username = ref(localStorage.getItem('username'));
+const temp = ref(null)
 const accountPanel = ref(false);
+const passwordPanel = ref(false);
 const settingPanel = ref(false);
 const contactUsPanel = ref(false);
+
+const currentPassword = ref(null);
+const newPassword = ref(null);
+const newPasswordRepetition = ref(null);
+
+
+const logout = () => {
+    localStorage.clear();
+    location.reload();
+}
 
 </script>
 
@@ -23,9 +38,10 @@ const contactUsPanel = ref(false);
                 <div class="profile__personal-info__info-name">محمد قاینی</div>
                 <div class="profile__personal-info__info-id">
                     <v-text-field v-model="username" base-color="var(--color-primary-main)"
-                        color="var(--color-primary-main)" variant="underlined"></v-text-field>
+                        color="var(--color-primary-main)" variant="underlined" readonly></v-text-field>
                 </div>
                 <div class="profile__personal-info__info-bio">
+                    {{temp}}
                     <div class="profile__personal-info__info-bio__title">بیوگرافی</div>
                     <div class="profile__personal-info__info-bio__text">استاد هیئت علمی دانشگاه فردوسی</div>
                 </div>
@@ -34,12 +50,26 @@ const contactUsPanel = ref(false);
         <div class="profile__account">
             <v-expansion-panels v-model="accountPanel">
                 <v-expansion-panel elevation="0">
-                    <v-expansion-panel-title class="personal-info__title">حساب کاربری</v-expansion-panel-title>
-                    <v-expansion-panel-text class="personal-info__text">
-                        تلفن: 05133283293
+                    <v-expansion-panel-title class="expansion-panel__title">حساب کاربری</v-expansion-panel-title>
+                    <v-expansion-panel-text class="expansion-panel__text">
+                        اطلاعات مربوط به حساب کاربری در اینجا قرار خواهد گرفت
                     </v-expansion-panel-text>
-                    <v-expansion-panel-text class="personal-info__text">
-                        سایر: معاون طرح و برنامه دانشگاه فردوسی مشهد (1392-1400)
+                    
+                    <v-expansion-panel-text class="expansion-panel__text">
+                        <v-expansion-panels  v-model="passwordPanel">
+                            <v-expansion-panel>
+                                    <v-expansion-panel-title class="expansion-panel__title">تغییر کلمه عبور </v-expansion-panel-title>
+                                    <v-expansion-panel-text class="expansion-panel__text">
+                                        <v-text-field label="کلمه عبور فعلی" v-model="currentPassword" base-color="var(--color-primary-main)"
+                        color="var(--color-primary-main)" variant="underlined" ></v-text-field>
+                        <v-text-field label="کلمه عبور جدید" v-model="newPassword" base-color="var(--color-primary-main)"
+                        color="var(--color-primary-main)" variant="underlined" ></v-text-field>
+                        <v-text-field label="تکرار کلمه عبور" v-model="newPasswordRepetition" base-color="var(--color-primary-main)"
+                        color="var(--color-primary-main)" variant="underlined" ></v-text-field>
+                        <BaseButton height="40px" background-color="var(--color-background-yellow)" title="تغییر کلمه عبور" class="mt-2" ></BaseButton>
+                                    </v-expansion-panel-text>
+                            </v-expansion-panel>
+                        </v-expansion-panels>
                     </v-expansion-panel-text>
                 </v-expansion-panel>
             </v-expansion-panels>
@@ -47,12 +77,9 @@ const contactUsPanel = ref(false);
         <div class="profile__setting">
             <v-expansion-panels v-model="settingPanel">
                 <v-expansion-panel elevation="0">
-                    <v-expansion-panel-title class="personal-info__title">تنظیمات نرم‌افزار</v-expansion-panel-title>
-                    <v-expansion-panel-text class="personal-info__text">
-                        تلفن: 05133283293
-                    </v-expansion-panel-text>
-                    <v-expansion-panel-text class="personal-info__text">
-                        سایر: معاون طرح و برنامه دانشگاه فردوسی مشهد (1392-1400)
+                    <v-expansion-panel-title class="expansion-panel__title">تنظیمات نرم‌افزار</v-expansion-panel-title>
+                    <v-expansion-panel-text class="expansion-panel__text">
+                        اطلاعات مربوط به تنظیمات نرم‌افزار در اینجا قرار خواهد گرفت
                     </v-expansion-panel-text>
                 </v-expansion-panel>
             </v-expansion-panels>
@@ -60,15 +87,16 @@ const contactUsPanel = ref(false);
         <div class="profile__contact-us">
             <v-expansion-panels v-model="contactUsPanel">
                 <v-expansion-panel elevation="0">
-                    <v-expansion-panel-title class="personal-info__title">ارتباط با ما</v-expansion-panel-title>
-                    <v-expansion-panel-text class="personal-info__text">
-                        تلفن: 05133283293
-                    </v-expansion-panel-text>
-                    <v-expansion-panel-text class="personal-info__text">
-                        سایر: معاون طرح و برنامه دانشگاه فردوسی مشهد (1392-1400)
+                    <v-expansion-panel-title class="expansion-panel__title">ارتباط با ما</v-expansion-panel-title>
+                    <v-expansion-panel-text class="expansion-panel__text">
+                        لطفا هرگونه نظر، انتقاد و پیشنهاد خود را برای ما به آدرس ایمیل danline@gmail.com ارسال نمایید.
                     </v-expansion-panel-text>
                 </v-expansion-panel>
             </v-expansion-panels>
+        </div>
+        <div class="profile__logout" @click="logout">
+            <span>خروج از حساب کاربری</span>
+            <img :src="logoutIcon">
         </div>
     </div>
 </template>
@@ -86,9 +114,10 @@ const contactUsPanel = ref(false);
 
     &__personal-info {
         margin-top: 2rem;
+        margin-bottom: 1rem;
         display: flex;
         justify-content: space-around;
-        align-items: flex-end;
+        align-items: flex-start;
 
         &__image {
             border-radius: 50%;
@@ -107,6 +136,7 @@ const contactUsPanel = ref(false);
         &__info {
 
             &-name {
+                margin-top: 1.5rem;
                 margin-bottom: -0.25rem;
             }
 
@@ -122,9 +152,27 @@ const contactUsPanel = ref(false);
                 }
 
                 &__text {
-                    font-size: 0.85rem;
+                    font-size: 0.8rem;
                 }
             }
+        }
+    }
+
+    &__logout {
+        display: flex;
+        align-items: center;
+        margin-right: auto;
+        gap: 5px;
+        margin-top: 0.5rem;
+        cursor: pointer;
+        max-width: fit-content;
+
+        span {
+            font-size: 0.8rem;
+        }
+
+        img {
+            max-width: 30px;
         }
     }
 }

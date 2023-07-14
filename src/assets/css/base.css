@@ -80,3 +80,15 @@ body {
   padding-left: 8px;
   padding-bottom: 2px;
 }
+
+.v-label {
+  font-size: 0.8rem;
+}
+
+.v-field-label--floating {
+  font-size: 0.6rem !important;
+}
+
+input::placeholder {
+  font-size: 0.8rem;
+}
