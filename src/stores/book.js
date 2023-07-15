@@ -8,7 +8,8 @@ export const useBookStore = defineStore({
 		bookDetail: null,
 		writerDetail: null,
 		subjectDetail: null,
-		basketIsVisible: false
+		basketIsVisible: false,
+		paymentLink: null,
 	}),
 
 	actions: {
@@ -50,5 +51,16 @@ export const useBookStore = defineStore({
 				console.log(error.response);
 			}
 		},
+		async buyBook(pk) {
+			try {
+				const response = await axios.post('/book/buy/', {
+					book: pk,
+					back_url: 'https://danline.ir'
+				})
+				this.paymentLink = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		}
 	}
 })

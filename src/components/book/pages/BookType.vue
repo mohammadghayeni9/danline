@@ -19,7 +19,7 @@ const addBookToBuyBasket = () => {
     if (localStorage.getItem('basket')) {
         basket = JSON.parse(localStorage.getItem('basket'))
     }
-    basket.push(bookDetailComputed.value)
+    basket = bookDetailComputed.value;
     localStorage.setItem('basket', JSON.stringify(basket))
 }
 
@@ -36,7 +36,7 @@ const addBookToBuyBasket = () => {
             <div class="author-type_shop_price">
                 قیمت:
                 {{ bookDetailComputed?.price }}
-                تومان
+                ریال
             </div>
             <div class="author-type_shop_add-to-shop" @click="addBookToBuyBasket">
                 افزودن به سبد خرید

@@ -2,20 +2,36 @@
 import closeSVG from '@/components/svgs/close.svg'
 import BaseButton from '@/components/Base/BaseButton.vue'
 import { useBookStore } from '@/stores/book.js'
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 const bookStore = useBookStore();
 
 const bookListComputed = computed(() => JSON.parse(localStorage.getItem('basket')))
-const sumPayment = computed(() => {
-    let sum = 0;
-    if (bookListComputed.value?.length) {
-        bookListComputed.value.map((book) => {
-            sum += Number(book.price);
-        })
+// const sumPayment = computed(() => {
+//     let sum = 0;
+//     if (bookListComputed.value?.length) {
+//         bookListComputed.value.map((book) => {
+//             sum += Number(book.price);
+//         })
+//     }
+//     return sum;
+// })
+
+const buyBook = () => {
+    try {
+        loading.value = true;
+        bookStore.buyBook(bookListComputed.value.id).
+            then(() => {
+                loading.value = false
+                window.location.href = bookStore.paymentLink?.data?.data?.url;
+            }).
+            catch(() => loading.value = false)
+    } catch (error) {
+        loading.value = false
     }
-    return sum;
-})
+}
+
+const loading = ref(false);
 
 </script>
 
@@ -23,18 +39,18 @@ const sumPayment = computed(() => {
     <div class="basket" :class="{ 'active': bookStore.basketIsVisible }">
         <closeSVG class="basket__close-svg" @click="bookStore.basketIsVisible = false" />
         <div class="basket__list">
-            <div class="basket__list-book" v-for="(book, index) in bookListComputed">
-                <span>{{ index + 1 }}</span>
-                <span>{{ book.name }}</span>
-                <span>{{ book.price }} تومان</span>
+            <div class="basket__list-book">
+                <!-- <span>{{ index + 1 }}</span> -->
+                <span>{{ bookListComputed?.name }}</span>
+                <span>{{ bookListComputed?.price }} ریال</span>
             </div>
         </div>
         <hr>
         <div class="basket__sum">
             <span>مجموع پرداختی</span>
-            <span>{{ sumPayment }} تومان</span>
+            <span>{{ bookListComputed?.price }} ریال</span>
         </div>
-        <BaseButton class="basket__payment-btn" title="ادامه و پرداخت" height="40px" background-color="var(--color-background-yellow)" />
+        <BaseButton class="basket__payment-btn" title="ادامه و پرداخت" height="40px" background-color="var(--color-background-yellow)" :isLoading="loading" @click="buyBook" />
     </div>
 </template>
 
@@ -100,6 +116,7 @@ const sumPayment = computed(() => {
 
     &__payment-btn {
         max-width: 150px;
+        min-width: 150px;
         margin-top: 1rem;
         margin-right: auto;
     }
