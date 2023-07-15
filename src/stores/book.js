@@ -6,6 +6,9 @@ export const useBookStore = defineStore({
 	state: () => ({
 		searchBooksResult: null,
 		bookDetail: null,
+		writerDetail: null,
+		subjectDetail: null,
+		basketIsVisible: false
 	}),
 
 	actions: {
@@ -23,6 +26,26 @@ export const useBookStore = defineStore({
 					pk
 				})
 				this.bookDetail = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getWriterDetail(pk) {
+			try {
+				const response = await axios.post('/book/writer-detail-view/', {
+					pk
+				})
+				this.writerDetail = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getSubjectDetail(pk) {
+			try {
+				const response = await axios.post('/book/category-detail-view/', {
+					pk
+				})
+				this.subjectDetail = response;
 			} catch (error) {
 				console.log(error.response);
 			}

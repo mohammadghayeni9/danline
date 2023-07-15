@@ -1,6 +1,9 @@
 <script setup>
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
+import { useNewsStore } from '@/stores/news';
+
+const { newsDetail,  getNewsDetail } = useNewsStore();
 
 </script>
 

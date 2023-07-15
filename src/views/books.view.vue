@@ -8,6 +8,7 @@ import basketIcon from '@/assets/icons/basket-header.png'
 import { useRoute } from 'vue-router'
 import { useBookStore } from '@/stores/book.js'
 import { computed, onMounted } from 'vue';
+import Basket from '@/components/basket/Basket.vue';
 
 const route = useRoute();
 const bookStore = useBookStore();
@@ -35,8 +36,27 @@ const getBookDetail = async () => {
     }
 }
 
+const getWriterDetail = async () => {
+    try {
+        bookStore.getWriterDetail(route.params.id)
+    } catch (error) {
+        console.log(error.response);
+    }
+}
+
+const getSubjectDetail = async () => {
+    try {
+        bookStore.getSubjectDetail(route.params.id)
+    } catch (error) {
+        console.log(error.response);
+    }
+}
+
+
 onMounted(() => {
     getBookDetail()
+    getWriterDetail()
+    getSubjectDetail()
 })
 
 </script>
@@ -44,10 +64,11 @@ onMounted(() => {
 <template>
     <div class="books">
         <Background />
-        <HeaderPage :searchInput="true" :image="basketIcon" />
+        <HeaderPage :searchInput="true" :image="basketIcon" :action="() => bookStore.basketIsVisible = true" />
         <div class="books_wrapper">
             <component :is="activePageType"></component>
         </div>
+    	<Basket />
     </div>
 </template>
 

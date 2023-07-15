@@ -18,10 +18,13 @@ const props = defineProps({
     },
     text: {
         type: String,
-    }
+    },
+    action: {
+        type: Function
+    },
 });
 
-const { backBtn, searchInput, image, text } = toRefs(props);
+const { backBtn, searchInput, image, text, action } = toRefs(props);
 
 const router = useRouter();
 const goBack = () => router.back();
@@ -29,7 +32,7 @@ const goBack = () => router.back();
 
 <template>
     <div class="header-page">
-        <div class="header-page__right-icon" v-show="image || text">
+        <div class="header-page__right-icon" v-show="image || text" @click="action">
             <img v-if="image" :src="image">
             <span v-if="text">{{ text }}</span>
         </div>

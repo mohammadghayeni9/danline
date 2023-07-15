@@ -3,6 +3,30 @@ import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
 import NewsDetail from '@/components/news/NewsDetail.vue';
 import Notification from '@/components/notification/Notification.vue';
+import loadingDots from '@/components/loadingDots.vue';
+import { useNewsStore } from '@/stores/news';
+import { computed, onMounted, ref } from 'vue';
+
+const { news,  getNews } = useNewsStore();
+
+const loading = ref(false);
+
+const newsComputed = computed(() => news?.data?.data?.notifications)
+
+const getNewsData = () => {
+    try {
+        loading.value = true;
+        getNews().
+            then(() => loading.value = false).
+            catch(() => loading.value = false)
+    } catch (error) {
+        loading.value = false;
+    }
+}
+
+onMounted(() => {
+    getNewsData();
+})
 
 </script>
 
@@ -16,10 +40,8 @@ import Notification from '@/components/notification/Notification.vue';
         </div>
 
         <div class="news-wrapper">
-            <NewsDetail />
-            <NewsDetail />
-            <NewsDetail />
-            <NewsDetail />
+            <loadingDots v-if="loading" class="news-wrapper__loading" />
+            <NewsDetail v-else v-for="news in newsComputed" :news-card-data="news" />
         </div>
 
         <div class="notifications__header">
@@ -28,10 +50,8 @@ import Notification from '@/components/notification/Notification.vue';
         </div>
 
         <div class="notifications-wrapper">
-            <Notification />
-            <Notification />
-            <Notification />
-            <Notification />
+            <loadingDots v-if="loading" class="notifications-wrapper__loading" />
+            <Notification v-else v-for="notification in newsComputed" />
         </div>
     </div>
 </template>
@@ -66,6 +86,10 @@ import Notification from '@/components/notification/Notification.vue';
             display: flex;
             column-gap: 25px;
             padding-bottom: 12px;
+
+            &__loading {
+                margin: auto;
+            }
         }
     }
 
@@ -90,6 +114,10 @@ import Notification from '@/components/notification/Notification.vue';
             display: flex;
             flex-direction: column;
             row-gap: 0.8rem;
+
+            &__loading {
+                margin: auto;
+            }
         }
     }
 }

@@ -40,9 +40,6 @@ const panel = ref([]);
                     انتشارات: {{ information.field }}
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="expansion-panel__text">
-                    کیفیت کتاب: دسته دوم
-                </v-expansion-panel-text>
-                <v-expansion-panel-text class="expansion-panel__text">
                     سایر: {{ information.description }}
                 </v-expansion-panel-text>
             </v-expansion-panel>

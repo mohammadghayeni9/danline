@@ -1,6 +1,6 @@
 <script setup>
 import { toRefs } from 'vue';
-
+import apiConstants from '@/constants/api';
 
 const props = defineProps({
     books: {
@@ -18,8 +18,8 @@ const { books, title } = toRefs(props)
     <div class="book-list">
         <p class="book-list_title">{{ title }}</p>
         <div class="book-list_slider">
-            <div v-for="(book, index) in books" class="book-list_slider_item">
-                <img class="book-list_slider_item_img" src="@/assets/images/example_book.png" alt="">
+            <div v-for="book in books" class="book-list_slider_item">
+                <img class="book-list_slider_item_img" :src="apiConstants.baseURL + book?.pictures[0]">
             </div>
         </div>
     </div>

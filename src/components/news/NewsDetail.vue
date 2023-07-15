@@ -1,11 +1,24 @@
 <script setup>
 import placeholder from '@/assets/images/placeholder.png'
+import { toRefs } from 'vue';
+
+const props = defineProps({
+    newsCardData: {
+        type: Object,
+        default: {}
+    }
+})
+
+const { newsCardData } = toRefs(props);
+
+const imageComputed = computed(() => newsCardData.value || placeholder)
+
 </script>
 
 <template>
-    <router-link to="news/1" class="news-detail">
-        <img class="news-detail__image" :src="placeholder" alt="">
-        <div class="news-detail__title">دانشجوی دانشگاه فردوسی مشهد برگزیده سومین دوره جایزه ملی کتاب سال جوانان شد.</div>
+    <router-link :to="`news/${newsCardData.id}`" class="news-detail">
+        <img class="news-detail__image" :src="imageComputed">
+        <div class="news-detail__title">{{ newsCardData.title }}</div>
         <div class="news-detail__date">۲ روز پیش</div>
     </router-link>
 </template>

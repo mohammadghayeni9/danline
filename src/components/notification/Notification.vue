@@ -1,10 +1,19 @@
 <script setup>
+import { toRefs } from 'vue';
 
+const props = defineProps({
+    notificationCardData: {
+        type: Object,
+        default: {}
+    }
+})
+
+const { notificationCardData } = toRefs(props);
 </script>
 
 <template>
-    <router-link to="notifications/1" class="notification">
-        <div class="notification__title">دانشجوی دانشگاه فردوسی مشهد برگزیده سومین دوره جایزه ملی کتاب سال جوانان شد.</div>
+    <router-link :to="`notifications/${notificationCardData.id}`" class="notification">
+        <div class="notification__title">{{ notificationCardData.title }}</div>
         <div class="notification__date">۲ روز پیش</div>
     </router-link>
 </template>

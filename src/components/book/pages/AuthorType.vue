@@ -1,6 +1,13 @@
 <script setup>
 import AuthorIcon from '@/assets/icons/author.png';
 import BookList from "@/components/book/BookList.vue";
+import { useBookStore } from '@/stores/book.js'
+import { computed } from 'vue';
+
+const bookStore = useBookStore();
+
+const subjectDetailComputed = computed(() => bookStore.subjectDetail?.data?.data?.category)
+
 
 const _books = [
     {
@@ -39,8 +46,6 @@ const description = "نادر ابراهیمی (۱۴ فروردین ۱۳۱۵ –
 <template>
     <div class="author-type">
         <div class="author-type_title">
-
-            <!-- <writerSVG class="writer-svg"></writerSVG> -->
             <p>رمان فارسی</p>
         </div>
         <p class="author-type_summery">{{ description }}</p>
