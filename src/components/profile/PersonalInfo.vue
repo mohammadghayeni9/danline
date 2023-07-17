@@ -25,13 +25,10 @@ const panel = ref([]);
             <v-expansion-panel elevation="0" v-if="type === 'teacher'">
                 <v-expansion-panel-title class="expansion-panel__title">{{ title }}</v-expansion-panel-title>
                 <v-expansion-panel-text class="expansion-panel__text">
+                    رشته {{ information.major }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text">
                     استاد گروه {{ information.group }}
-                </v-expansion-panel-text>
-                <v-expansion-panel-text class="expansion-panel__text">
-                    تلفن: 05133283293
-                </v-expansion-panel-text>
-                <v-expansion-panel-text class="expansion-panel__text">
-                    سایر: معاون طرح و برنامه دانشگاه فردوسی مشهد (1392-1400)
                 </v-expansion-panel-text>
             </v-expansion-panel>
             <v-expansion-panel elevation="0" v-if="type === 'book'">

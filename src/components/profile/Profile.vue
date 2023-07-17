@@ -24,8 +24,8 @@ const profileImageComputed = computed(() => apiConstants.baseURL + profileData.v
         </div>
         <div class="profile__name">{{ profileData.fullname }}</div>
         <div class="profile__info">
-            <!-- <component :is="icon" class="icon-svg"></component> -->
-            {{ info }}
+            دانشگاه 
+            {{ profileData.university }}
         </div>
     </div>
 </template>
