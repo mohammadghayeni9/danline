@@ -1,6 +1,6 @@
 <script setup>
 import placeholder from '@/assets/images/placeholder.png'
-import { toRefs } from 'vue';
+import { computed, toRefs } from 'vue';
 
 const props = defineProps({
     newsCardData: {
