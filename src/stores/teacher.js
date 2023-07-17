@@ -8,6 +8,7 @@ export const useTeacherStore = defineStore({
 		teacherDetail: null,
 		teacherComments: null,
 		teacherComment: null,
+		evalItems: [],
 	}),
 
 	actions: {
@@ -46,6 +47,24 @@ export const useTeacherStore = defineStore({
 					body: commentText
 				})
 				this.teacherComment = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getEvalItems() {
+			try {
+				const response = await axios.post('/master/eval/list-item/')
+				this.evalItems = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async evalTeacher(teacherId, scores) {
+			try {
+				const response = await axios.post('/master/eval/eval-master', {
+					master: teacherId,
+					eval: scores
+				})
 			} catch (error) {
 				console.log(error.response);
 			}

@@ -1,61 +1,72 @@
 <script setup>
-import { ref, toRefs } from 'vue';
+import { useTeacherStore } from '@/stores/teacher'
+import { ref, toRefs, onMounted, computed } from 'vue';
+import { useRoute } from 'vue-router'
+
+const teacherStore = useTeacherStore();
+const route = useRoute();
+
 const props = defineProps({
-    currentRates: {
-        default: {
-            scientificCapabilities: 2.5,
-            interactionWithStudents: 2.5,
-            grading: 2,
-            classroomManagement: 2.5,
-            difficultyOfAssignments: 2.5,
-        }
-    },
     comments: {
         default: 25
     }
 })
-const { currentRates, comments } = toRefs(props)
+const { comments } = toRefs(props)
 const isRating = ref(false)
 
-const acceptRate = () => {
-    console.log(currentRates.value);
-    isRating.value = false
-    // api post rate
+const evalTeacher = () => {
+    try {
+        isRating.value = false;
+        loading.value = true;
+        teacherStore.evalTeacher(route.params.id, scoresComputed.value).
+            then(() => loading.value = false).
+            catch(() => loading.value = false)
+    } catch (error) {
+        loading.value = false;
+    }
 }
 
-// const criterion = ['قدرت علمی', 'تعامل با دانشجویان', 'نمره‌دهی', 'کلاس داری مناسب', 'سختی تکالیف']
+const loading = ref(false);
+const evalItemsComputed = computed(() => teacherStore.evalItems?.data?.data?.items);
+const scores = ref([]);
+
+const scoresComputed = computed(() =>
+    scores.value.map((score, index) => [index, score]).
+    filter((score) => score != null)
+)
+
+const getEvalItems = () => {
+    try {
+        loading.value = true;
+        teacherStore.getEvalItems().
+            then(() => {
+                loading.value = false;
+                for (const item of evalItemsComputed.value) {
+                    scores.value[item.id] = 0;
+                }
+            }).
+            catch(() => loading.value = false)
+    } catch (error) {
+        loading.value = false;
+    }
+}
+
+onMounted(() => {
+    getEvalItems();
+})
+
 </script>
 
 <template>
     <div class="rating-card">
         <div :class="[isRating ? 'rating-card__is-rating' : 'rating-card__not-rating']">
-            <div class="rating-card__item">
-                <div class="rating-card__tate-title">قدرت علمی</div>
-                <v-rating density="comfortable" :readonly="!isRating" size="small" color="var(--color-background-yellow)"
+            <div class="rating-card__item" v-for="item in evalItemsComputed">
+                <div class="rating-card__tate-title">{{ item.name }}</div>
+                <v-rating density="comfortable" value="3" v-model="scores[item.id]" :readonly="!isRating" size="small" color="var(--color-background-yellow)"
                     dir="ltr"></v-rating>
-            </div>
-            <div class="rating-card__item">
-                <div class="rating-card__tate-title"> تعامل با دانشجویان</div>
-                <v-rating density="comfortable" :readonly="!isRating" size="small" color="var(--color-background-yellow)"
-                    dir="ltr"></v-rating>
-            </div>
-            <div class="rating-card__item">
-                <div class="rating-card__tate-title">نمره‌دهی</div>
-                <v-rating density="comfortable" :readonly="!isRating" size="small"
-                    color="var(--color-background-yellow)" dir="ltr"></v-rating>
-            </div>
-            <div class="rating-card__item">
-                <div class="rating-card__tate-title">کلاس داری مناسب</div>
-                <v-rating density="comfortable" :readonly="!isRating" size="small"
-                    color="var(--color-background-yellow)" dir="ltr"></v-rating>
-            </div>
-            <div class="rating-card__item">
-                <div class="rating-card__tate-title">سختی تکالیف</div>
-                <v-rating density="comfortable" :readonly="!isRating" size="small"
-                    color="var(--color-background-yellow)" dir="ltr"></v-rating>
             </div>
             <div class="d-flex justify-center align-center pt-4 px-2" v-if="isRating">
-                <div class="complete-comment-button" @click="acceptRate">
+                <div class="complete-comment-button" @click="evalTeacher">
                     <img src="../../assets/icons/tik_icon__ratingCard.png" class="tik-img-black" alt="">
                 </div>
             </div>
