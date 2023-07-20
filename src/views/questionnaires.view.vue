@@ -4,6 +4,20 @@ import Background from '@/components/background/Background.vue';
 import QuestionnaireInfoBox from '@/components/questionnaire/QuestionnairesInfoBox.vue';
 import QuestionnaireCard from '@/components/questionnaire/QuestionnaireCard.vue';
 import questionnaireImage from '@/assets/images/questionnaire.png';
+import Loading from '@/components/loadingDots.vue';
+import { useQuestionnaireStore } from '@/stores/questionnaire';
+import { onMounted, computed, ref } from 'vue';
+
+const questionnaireStore = useQuestionnaireStore();
+
+const questionnairesComputed = computed(() => questionnaireStore.questionnaires?.data?.data?.questionnaires);
+const loading = ref(false);
+
+onMounted(async () => {
+    loading.value = true;
+    await questionnaireStore.getQuestionnaires();
+    loading.value = false;
+})
 
 </script>
 
@@ -11,13 +25,14 @@ import questionnaireImage from '@/assets/images/questionnaire.png';
     <div class="questionnaires">
         <Background />
         <HeaderPage :image="questionnaireImage" text="پرسشنامه‌یار" />
-        <QuestionnaireInfoBox class="questionnaires__info-box" />
+        <QuestionnaireInfoBox :completedQuestionnaireCount="3" :activeQuestionnaireCount="4" class="questionnaires__info-box" />
         <div class="questionnaires__title">پرسشنامه‌ها</div>
         <div class="questionnaires__wrapper">
-            <QuestionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش" link="2"/>
-            <QuestionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش" link="3"/>
-            <QuestionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش" link="4"/>
-            <QuestionnaireCard title="اثر انعطاف‌پذیری راهبردی بر پایداری شرکت با نقش میانجی نوآوری مدل کسب و کار و پایداری محیطی" date="۲ روز پیش" link="5" :isComplete="true" />
+            <Loading v-if="loading" class="questionnaires__wrapper-loading"/>
+            <QuestionnaireCard v-else-if="questionnairesComputed?.length" v-for="questionnaire in questionnairesComputed" :title="questionnaire.title" date="۲ روز پیش" link="2"/>
+            <div class="text-center" v-else>
+                پرسشنامه‌ای برای نمایش وجود ندارد
+            </div>
         </div>
     </div>
 </template>
@@ -42,6 +57,10 @@ import questionnaireImage from '@/assets/images/questionnaire.png';
         display: flex;
         flex-direction: column;
         row-gap: 10px;
+
+        &-loading {
+            margin: auto;
+        }
     }
 }
 </style>
