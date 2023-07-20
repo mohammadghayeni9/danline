@@ -13,8 +13,7 @@ const props = defineProps({
         default: false
     },
     link: {
-        type: String,
-        default: 'questionnaires/1'
+        type: String
     }
 })
 
@@ -24,7 +23,7 @@ const { title, date, isComplete, link } = toRefs(props)
 <template>
     <router-link :to="link" class="questionnaire-card" :class="{ completed: isComplete }">
         <div class="questionnaire-card__title">
-            {{ title }}
+            {{ title }} 
         </div>
         <div class="questionnaire-card__date">
             {{ date }}

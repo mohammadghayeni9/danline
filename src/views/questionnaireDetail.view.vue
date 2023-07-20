@@ -5,14 +5,23 @@ import questionnaireImage from '@/assets/images/questionnaire.png';
 import mainLogoSMSVG from '@/components/icons/main-logo-sm.vue';
 import PersonalInfo from '@/components/profile/PersonalInfo.vue';
 import QuestionnaireSimilarCard from '@/components/questionnaire/QuestionnaireSimilarCard.vue';
-import { ref } from 'vue';
+import { useQuestionnaireStore } from '@/stores/questionnaire';
+import { ref, computed, onMounted } from 'vue';
+import { useRoute } from 'vue-router'
+
+const questionnaireStore = useQuestionnaireStore();
+const route = useRoute();
+
+const questionnaireDetail = computed(() => questionnaireStore.questionnaireDetail?.data?.data?.questionnaire);
+const questionnaireQuestions = computed(() => questionnaireStore.questionnaireDetail?.data?.data?.questions);
 
 const dialog = ref(false);
-
 const closeDialog = () => dialog.value = false;
-
 const openDialog = () => dialog.value = true;
 
+onMounted(() => {
+    questionnaireStore.getQuestionnaireDetail(route.params.id);
+})
 
 </script>
 
@@ -22,7 +31,7 @@ const openDialog = () => dialog.value = true;
         <HeaderPage :image="questionnaireImage" text="پرسشنامه‌یار" />
         <mainLogoSMSVG class="questionnaire-detail__logo-svg" />
         <div class="questionnaire-detail__title">
-            نظرسنجی ساعات کاری کتابخانه مرکزی و شیوه امانت‌دهی کتاب‌ها
+            {{ questionnaireDetail?.title }}
         </div>
         <PersonalInfo :information="{}" title="توضیحات" />
         <button class="questionnaire-detail__complete-btn" @click="openDialog">تکمیل پرسشنامه</button>

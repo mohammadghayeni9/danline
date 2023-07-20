@@ -29,7 +29,7 @@ onMounted(async () => {
         <div class="questionnaires__title">پرسشنامه‌ها</div>
         <div class="questionnaires__wrapper">
             <Loading v-if="loading" class="questionnaires__wrapper-loading"/>
-            <QuestionnaireCard v-else-if="questionnairesComputed?.length" v-for="questionnaire in questionnairesComputed" :title="questionnaire.title" date="۲ روز پیش" link="2"/>
+            <QuestionnaireCard v-else-if="questionnairesComputed?.length" v-for="questionnaire in questionnairesComputed" :title="questionnaire.title" date="۲ روز پیش" :link="'questionnaires/' + questionnaire.id"/>
             <div class="text-center" v-else>
                 پرسشنامه‌ای برای نمایش وجود ندارد
             </div>
