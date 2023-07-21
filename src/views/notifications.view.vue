@@ -2,6 +2,29 @@
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
 import Notification from '@/components/notification/Notification.vue';
+import loadingDots from '@/components/loadingDots.vue';
+import { useNewsStore } from '@/stores/news';
+import { computed, onMounted, ref } from 'vue';
+
+const newsStore = useNewsStore();
+
+const loading = ref(false);
+const notificationsComputed = computed(() => newsStore.news?.data?.data?.notifications.filter((notif) => notif.type === 'I'))
+
+const getNewsData = () => {
+    try {
+        loading.value = true;
+        newsStore.getNews().
+            then(() => loading.value = false).
+            catch(() => loading.value = false)
+    } catch (error) {
+        loading.value = false;
+    }
+}
+
+onMounted(() => {
+    getNewsData();
+})
 
 </script>
 
@@ -15,10 +38,9 @@ import Notification from '@/components/notification/Notification.vue';
         </div>
 
         <div class="notifications-wrapper">
-            <Notification />
-            <Notification />
-            <Notification />
-            <Notification />
+            <loadingDots v-if="loading" class="mx-auto" />
+            <Notification v-else-if="notificationsComputed?.length" v-for="notification in notificationsComputed" :notificationCardData="notification" />
+            <div class="text-center" v-else>اطلاعیه‌ای برای نمایش وجود ندارد</div>
         </div>
     </div>
 </template>
@@ -34,8 +56,8 @@ import Notification from '@/components/notification/Notification.vue';
     &__header {
         display: flex;
         justify-content: space-between;
-        padding-top: 10rem;
-        padding-bottom: 0.5rem;
+        margin-top: 9rem;
+        padding-bottom: 1rem;
 
         &-title {
             font-size: 1.1rem;

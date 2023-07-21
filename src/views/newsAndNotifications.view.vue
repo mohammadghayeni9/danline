@@ -7,16 +7,17 @@ import loadingDots from '@/components/loadingDots.vue';
 import { useNewsStore } from '@/stores/news';
 import { computed, onMounted, ref } from 'vue';
 
-const { news,  getNews } = useNewsStore();
+const newsStore = useNewsStore();
 
 const loading = ref(false);
 
-const newsComputed = computed(() => news?.data?.data?.notifications)
+const newsComputed = computed(() => newsStore.news?.data?.data?.notifications.filter((notif) => notif.type === 'N'))
+const notificationsComputed = computed(() => newsStore.news?.data?.data?.notifications.filter((notif) => notif.type === 'I'))
 
 const getNewsData = () => {
     try {
         loading.value = true;
-        getNews().
+        newsStore.getNews().
             then(() => loading.value = false).
             catch(() => loading.value = false)
     } catch (error) {
@@ -51,7 +52,7 @@ onMounted(() => {
 
         <div class="notifications-wrapper">
             <loadingDots v-if="loading" class="notifications-wrapper__loading" />
-            <Notification v-else v-for="notification in newsComputed" />
+            <Notification v-else v-for="notification in notificationsComputed" :notificationCardData="notification" />
         </div>
     </div>
 </template>

@@ -11,7 +11,7 @@ const props = defineProps({
 
 const { newsCardData } = toRefs(props);
 
-const imageComputed = computed(() => newsCardData.value || placeholder)
+const imageComputed = computed(() => newsCardData.value.picture?.[0] || placeholder)
 
 </script>
 
@@ -30,7 +30,6 @@ const imageComputed = computed(() => newsCardData.value || placeholder)
     flex-direction: column;
     padding: 10px;
     border-radius: var(--border-radius-secondary);
-    width: 100%;
     color: var(--color-text-primary);
     min-width: 300px;
 
@@ -40,11 +39,13 @@ const imageComputed = computed(() => newsCardData.value || placeholder)
         margin: auto;
         object-fit: cover;
         max-width: 100%;
-        min-height: 170px;
+        min-height: 240px;
+        max-height: 240px;
+
     }
 
     &__title {
-        padding: 5px;
+        padding: 10px 5px;
         font-size: 0.8rem;
     }
 
