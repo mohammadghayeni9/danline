@@ -13,6 +13,7 @@ import newsAndNotificationsDetailView from '@/views/newsAndNotificationsDetail.v
 import questionnairesView from '@/views/questionnaires.view.vue'
 import questionnaireDetailView from '@/views/questionnaireDetail.view.vue'
 import profileView from '@/views/profile.view.vue'
+import paymentView from '@/views/payment.view.vue'
 
 const router = createRouter({
 	history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -91,6 +92,11 @@ const router = createRouter({
 			path: '/profile',
 			name: 'profile',
 			component: profileView
+		},
+		{
+			path: '/payment',
+			name: 'payment',
+			component: paymentView
 		},
 	]
 })

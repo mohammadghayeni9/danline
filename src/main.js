@@ -27,7 +27,7 @@ const toastOptions = {
 	pauseOnHover: true,
 	draggable: true,
 	draggablePercent: 0.6,
-	showCloseButtonOnHover: true,
+	showCloseButtonOnHover: false,
 	hideProgressBar: true,
 	closeButton: "button",
 	icon: true,
@@ -35,6 +35,7 @@ const toastOptions = {
 	transition: "Vue-Toastification__bounce",
 	maxToasts: 20,
 	newestOnTop: true,
+	timeout: 4000,
 	filterBeforeCreate: (toast, toasts) => {
 		if (toasts.filter(
 		  t => t.type === toast.type

@@ -6,7 +6,7 @@ import { computed, ref } from 'vue';
 
 const bookStore = useBookStore();
 
-const bookListComputed = computed(() => JSON.parse(localStorage.getItem('basket')))
+const bookListComputed = computed(() => bookStore.basket)
 // const sumPayment = computed(() => {
 //     let sum = 0;
 //     if (bookListComputed.value?.length) {
@@ -20,12 +20,17 @@ const bookListComputed = computed(() => JSON.parse(localStorage.getItem('basket'
 const buyBook = () => {
     try {
         loading.value = true;
-        bookStore.buyBook(bookListComputed.value.id).
+        bookStore.buyBook(bookStore.basket[0].id).
             then(() => {
                 loading.value = false
-                window.location.href = bookStore.paymentLink?.data?.data?.url;
+                if (bookStore.paymentLink?.status === 200) {
+                    localStorage.setItem('basket', []);
+                    window.location.href = bookStore.paymentLink?.data?.data?.url;
+                } 
             }).
-            catch(() => loading.value = false)
+            catch((error) => {
+                loading.value = false
+            })
     } catch (error) {
         loading.value = false
     }
@@ -38,30 +43,30 @@ const loading = ref(false);
 <template>
     <div class="basket" :class="{ 'active': bookStore.basketIsVisible }">
         <closeSVG class="basket__close-svg" @click="bookStore.basketIsVisible = false" />
-        <div class="basket__list">
+        <div class="basket__empty" v-if="!bookListComputed?.length">کتابی در سبد خرید موجود نیست</div>
+        <div class="basket__list" v-else v-for="book in bookListComputed">
             <div class="basket__list-book">
-                <!-- <span>{{ index + 1 }}</span> -->
-                <span>{{ bookListComputed?.name }}</span>
-                <span>{{ bookListComputed?.price }} ریال</span>
+                <span>{{ book?.name }}</span>
+                <span>{{ book?.price }} ریال</span>
             </div>
         </div>
         <hr>
-        <div class="basket__sum">
+        <div class="basket__sum" v-if="bookListComputed?.length">
             <span>مجموع پرداختی</span>
-            <span>{{ bookListComputed?.price }} ریال</span>
+            <span>{{ bookListComputed?.[0]?.price }} ریال</span>
         </div>
-        <BaseButton class="basket__payment-btn" title="ادامه و پرداخت" height="40px" background-color="var(--color-background-yellow)" :isLoading="loading" @click="buyBook" />
+        <BaseButton v-if="bookListComputed?.length" class="basket__payment-btn" title="ادامه و پرداخت" height="40px" background-color="var(--color-background-yellow)" :isLoading="loading" @click="buyBook" />
     </div>
 </template>
 
 <style lang="scss" scoped>
 .basket {
     position: absolute;
-    left: 0;
     transform: translateX(-320px);
+    left: 0;
     top: 0;
-    min-height: 200vh;
-    z-index: 10000000;
+    height: 100%;
+    z-index: 1000;
     max-width: 320px;
     min-width: 320px;
     background-color: var(--color-background-main);
@@ -83,6 +88,12 @@ const loading = ref(false);
         :deep(path) {
             stroke: var(--color-text-white);
         }
+    }
+
+    &__empty {
+        margin-top: 5rem;
+        margin-bottom: 2rem;
+        color: var(--color-text-white);
     }
 
     &__list {

@@ -1,5 +1,8 @@
 import { defineStore } from 'pinia'
 import axios from '../axios'
+import { useToast } from 'vue-toastification'
+
+const toast = useToast();
 
 export const useBookStore = defineStore({
 	id: 'book',
@@ -10,6 +13,7 @@ export const useBookStore = defineStore({
 		subjectDetail: null,
 		basketIsVisible: false,
 		paymentLink: null,
+		basket: [],
 	}),
 
 	actions: {
@@ -55,12 +59,17 @@ export const useBookStore = defineStore({
 			try {
 				const response = await axios.post('/book/buy/', {
 					book: pk,
-					back_url: 'https://danline.ir'
+					back_url: '/#/payment'
 				})
 				this.paymentLink = response;
 			} catch (error) {
-				console.log(error.response);
+				toast.error(error.response.data.error.msg)
 			}
+		},
+		addBookToBasket(book) {
+			this.basket = [];
+			this.basket.push(book);
+			localStorage.setItem('basket', JSON.stringify(this.basket))
 		}
 	}
 })

@@ -9,11 +9,10 @@ import SearchTypes from '@/components/tab/SearchTypes.vue';
 import ResultSearchCard from '@/components/book/ResultSearchCard.vue';
 import loadingDots from '@/components/loadingDots.vue';
 import { computed, ref } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
+import { useRouter } from 'vue-router';
 import { useBookStore } from '@/stores/book'
 
 const router = useRouter();
-const route = useRoute();
 const bookStore = useBookStore();
 
 const searchInputValue = ref(null);
@@ -50,10 +49,6 @@ const searchingType = ref('all')
 
 const searchBooksResultFilteredComputed = computed(() => searchBooksResultComputed.value?.filter((book) => searchingType.value === book.kind || searchingType.value === 'all' ))
 
-const changeSearchingType = (value) => {
-    searchingType.value = value
-}
-
 const computeBookTypeByKey = (key) => {
     switch (key) {
         case 'B':
@@ -77,18 +72,16 @@ const computeBookTypeByKey = (key) => {
         <HeaderPage />
         <div class="book-search__header" :class="{ 'active': activeSearch }">
             <mainLogoSVG class="book-search__header-logo" />
-            <SearchBook class="book-search__header-tab" @select-search-type="changeStrategy" v-if="!activeSearch" />
+            <SearchBook class="book-search__header-tab" v-if="!activeSearch" />
             <BaseSearch class="book-search__header-search mt-5"
-                :placeholder="isBuyStrategy ? 'عنوان کتاب، نام نویسنده...' : 'مثال: 9786006227085'"
+                placeholder="عنوان کتاب، نام نویسنده..."
                 v-model="searchInputValue" />
-            <!-- <router-link to="/what-is-shabak" class="what-is-shabak" v-if="!isBuyStrategy && !activeSearch">شابک
-                چیست؟</router-link> -->
             <BaseButton color="var(--color-text-white)" background-color="var(--color-background-main)" radius="15px"
                 class="book-search_btn" title="جستجو" @click="searchBooks" height="40px" v-if="!activeSearch" />
         </div>
         <div class="book-search__content" v-if="activeSearch">
             <div class="book-search__content_types">
-                <SearchTypes @book-search-type="changeSearchingType" />
+                <SearchTypes />
             </div>
             <loadingDots v-if="loading" class="book-search__content-loading" />
             <div class="book-search__content_body" v-else-if="searchBooksResultFilteredComputed?.length">

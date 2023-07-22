@@ -41,7 +41,7 @@ const route = useRoute();
     right: 0;
     padding-top: 8px;
     margin: auto;
-    z-index: 10000;
+    z-index: 100;
 
     &-user {
         display: flex;

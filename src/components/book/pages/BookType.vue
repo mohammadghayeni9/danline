@@ -5,9 +5,11 @@ import BookList from "@/components/book/BookList.vue";
 import apiConstants from '@/constants/api';
 import basketIcon from '@/assets/icons/basket-header.png'
 import { useBookStore } from '@/stores/book.js'
-import { computed } from 'vue';
+import { computed, onMounted } from 'vue';
+import { useToast } from 'vue-toastification'
 
 const bookStore = useBookStore();
+const toast = useToast();
 
 const bookDetailComputed = computed(() => bookStore.bookDetail?.data?.data?.book)
 const writerBooksComputed = computed(() => bookStore.writerDetail?.data?.data?.books)
@@ -15,14 +17,23 @@ const subjectBooksComputed = computed(() => bookStore.subjectDetail?.data?.data?
 const bookImageComputed = computed(() => apiConstants.baseURL + bookDetailComputed.value?.pictures[0])
 
 const addBookToBuyBasket = () => {
-    let basket = [];
-    if (localStorage.getItem('basket')) {
-        basket = JSON.parse(localStorage.getItem('basket'))
+    if (bookStore.basket?.length) {
+        if (bookStore.basket[0].id === bookDetailComputed.value.id) {
+            toast.info('محصول قبلا به سبد خرید اضافه شده‌است')
+        } else {
+            toast.info('در حال حاضر فقط امکان خرید یک محصول وجود دارد، لذا محصول فعلی جایگزین محصول قبلی می شود ')
+        }
+    } else {
+        toast.success('محصول با موفقیت به سبد خرید اضافه شد')
     }
-    basket = bookDetailComputed.value;
-    localStorage.setItem('basket', JSON.stringify(basket))
+    bookStore.addBookToBasket(bookDetailComputed.value);
 }
 
+const basketTextComputed = computed(() => bookStore.basket?.[0]?.id === bookDetailComputed.value?.id ? 'اضافه‌شده به سبد خرید' : 'افزودن به سبد خرید')
+
+onMounted(() => {
+    bookStore.basket = JSON.parse(localStorage.getItem('basket'))
+})
 </script>
 
 <template>
@@ -39,7 +50,7 @@ const addBookToBuyBasket = () => {
                 ریال
             </div>
             <div class="author-type_shop_add-to-shop" @click="addBookToBuyBasket">
-                افزودن به سبد خرید
+                <span>{{ basketTextComputed }}</span>
                 <img :src="basketIcon" alt="">
             </div>
         </div>
