@@ -45,20 +45,27 @@ const getTeacherComments = () => {
 }
 
 const sendComment = () => {
-    try {
+    if (newCommentText.value) {
+        try {
         commentLoading.value = true;
         teacherStore.sendComment(route.params.id, newCommentText.value).
             then(() => {
-                teacherStore.getTeacherComments(route.params.id)
-                commentLoading.value = false
-                newCommentText.value = ""
-                toast.success('دیدگاه شما با موفقیت ثبت شد')
+                console.log(teacherStore.teacherComments);
+                if (teacherStore.teacherComment?.status == 200) {
+                    teacherStore.getTeacherComments(route.params.id)
+                    commentLoading.value = false
+                    newCommentText.value = ""
+                    toast.success('دیدگاه شما با موفقیت ثبت شد')
+                }
             }).
             catch(() => commentLoading.value = false)
     } catch (error) {
         commentLoading.value = false
         newCommentText.value = ""
         console.log(error.response);
+    }
+    } else {
+        toast.error('دیدگاهی وارد نشده')
     }
 }
 
@@ -167,7 +174,7 @@ onMounted(() => {
             color: var(--color-text-white);
             border-radius: var(--border-radius-primary);
             font-size: 0.7rem;
-            padding: 0.3rem 0.9rem;
+            padding: 0.6rem 1.2rem;
             display: block;
             margin-right: auto;
             margin-top: 10px;
