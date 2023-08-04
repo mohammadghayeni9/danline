@@ -21,6 +21,9 @@ const profileImageComputed = computed(() => apiConstants.baseURL + profileData.v
     <div class="profile">
         <div class="profile__image">
             <img :src="profileImageComputed">
+            <div class="profile__score">
+                {{ profileData.score }}
+            </div>
         </div>
         <div class="profile__name">{{ profileData.fullname }}</div>
         <div class="profile__info">
@@ -38,16 +41,38 @@ const profileImageComputed = computed(() => apiConstants.baseURL + profileData.v
     align-items: center;
     &__image {
         border-radius: 50%;
-        overflow: hidden;
         border: 5px solid var(--color-background-secondary);
+        position: relative;
+        min-width: 120px;
+        min-height: 120px;
+        max-width: 120px;
+        max-height: 120px;
 
         img {
             min-width: 110px;
-            min-height: 100px;
+            min-height: 110px;
             max-width: 110px;
-            max-height: 100px;
+            max-height: 110px;
             object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
         }
+    }
+
+    &__score {
+        position: absolute;
+        bottom: -8px;
+        left: -8px;
+        border-radius: 50%;
+        background-color: var(--color-primary-main);
+        min-width: 35px;
+        min-height: 35px;
+        max-width: 35px;
+        max-height: 35px;
+        color: var(--color-background-primary);
+        padding-top: 5px;
+        text-align: center;
+        margin: auto;
     }
 
     &__name {
