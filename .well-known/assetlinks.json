@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "ir.danline.twa",
+    "sha256_cert_fingerprints": [
+      "03:CF:20:F5:2F:7E:2C:39:B2:04:34:0D:06:63:6F:AE:F3:DE:BB:6B:B0:37:A1:3C:0A:2E:ED:60:DC:F2:3F:27"
+    ]
+  }
+}]
