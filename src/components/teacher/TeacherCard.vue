@@ -1,5 +1,6 @@
 <script setup>
 import { toRefs } from 'vue';
+import apiConstants from '@/constants/api';
 
 const props = defineProps({
     teacherCardData: {
@@ -9,13 +10,15 @@ const props = defineProps({
 })
 
 const { teacherCardData } = toRefs(props)
+
+const pictureComputed = computed(() => apiConstants.baseURL + teacherCardData.value?.picture)
 </script>
 
 <template>
     <div class="teacher-card">
         <div class="teacher-card__info">
             <div class="teacher-card__info-image">
-                <img :src="teacherCardData.picture" alt="">
+                <img :src="pictureComputed" alt="">
             </div>
             <div class="teacher-card__info-wrapper">
                 <div class="teacher-card__info-wrapper__name">{{ teacherCardData.fullname }}</div>
