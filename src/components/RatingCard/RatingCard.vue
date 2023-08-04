@@ -68,10 +68,13 @@ onMounted(() => {
 <template>
     <div class="rating-card">
         <div :class="[isRating ? 'rating-card__is-rating' : 'rating-card__not-rating']">
-            <div class="rating-card__item" v-for="item in evalItemsComputed">
+            <div class="rating-card__item" v-if="isRating" v-for="item in evalItemsComputed">
                 <div class="rating-card__tate-title">{{ item.name }}</div>
-                <v-rating density="comfortable" value="3" v-model="scores[item.id]" :readonly="!isRating" size="small" color="var(--color-background-yellow)"
-                    dir="ltr"></v-rating>
+                <v-rating density="comfortable" value="3" v-model="scores[item.id]" :readonly="!isRating" size="small" color="var(--color-background-yellow)" dir="ltr" />
+            </div>
+            <div class="rating-card__item" v-else v-for="item in teacherCardData.items_eval">
+                <div class="rating-card__tate-title">{{ item.name }}</div>
+                <v-rating density="comfortable" v-model="item.score" :readonly="!isRating" size="small" color="var(--color-background-yellow)" dir="ltr" />
             </div>
             <div class="d-flex justify-center align-center pt-4 px-2" v-if="isRating">
                 <div class="complete-comment-button" @click="evalTeacher">
