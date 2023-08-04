@@ -71,7 +71,7 @@ onMounted(() => {
         <Profile class="teacher-evaluation__profile" :profileData="teacherDetailComputed" :icon="universitySVG" />
         <PersonalInfo :information="teacherDetailComputed" title="اطلاعات فردی" />
         <div class="mt-3">
-            <RatingCard />
+            <RatingCard :teacherCardData="teacherDetailComputed" />
         </div>
         <div class="teacher-evaluation__comments">
             <div class="teacher-evaluation__comments-title">

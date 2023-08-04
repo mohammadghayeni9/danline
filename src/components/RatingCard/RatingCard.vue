@@ -7,11 +7,13 @@ const teacherStore = useTeacherStore();
 const route = useRoute();
 
 const props = defineProps({
-    comments: {
-        default: 25
+    teacherCardData: {
+        type: Object,
+        default: {}
     }
 })
-const { comments } = toRefs(props)
+const { teacherCardData } = toRefs(props)
+
 const isRating = ref(false)
 
 const evalTeacher = () => {
@@ -72,7 +74,7 @@ onMounted(() => {
             </div>
             <div class="d-flex justify-space-between align-center pt-4 px-2" v-else>
                 <div class="number-comments">
-                    تعداد نظرات ثبت شده: {{ comments }}
+                    تعداد نظرات ثبت شده: {{ teacherCardData.num_eval }}
                 </div>
                 <div class="comment-button-dark" @click="() => { isRating = true }">
                     ثبت نظر
