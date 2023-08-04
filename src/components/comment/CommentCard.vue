@@ -1,7 +1,8 @@
 <script setup>
-import { computed, toRefs } from 'vue';
+import { computed, toRefs, ref, onMounted } from 'vue';
 import apiConstants from '@/constants/api';
 import placeholder from '@/assets/images/placeholder.png'
+import computeRelativeDate from '@/utils/dateUtils';
 
 const props = defineProps({
     commentCardData: {
@@ -11,7 +12,12 @@ const props = defineProps({
 })
 
 const { commentCardData } = toRefs(props)
-const profileImageComputed = computed(() => commentCardData.value?.picture ? apiConstants.baseURL + commentCardData.value?.picture : placeholder)
+const profileImageComputed = computed(() => commentCardData.value?.user_picture ? apiConstants.baseURL + commentCardData.value?.user_picture : placeholder)
+const relativeDateRef = ref('')
+
+onMounted(() => {
+    relativeDateRef.value = computeRelativeDate(commentCardData.value.created)
+})
 </script>
 
 <template>
@@ -23,7 +29,7 @@ const profileImageComputed = computed(() => commentCardData.value?.picture ? api
                 </div>
                 <div class="comment-card__header-info__name">{{ commentCardData.user }}</div>
             </div>
-            <div class="comment-card__header-date">۲ روز پیش</div>
+            <div class="comment-card__header-date">{{ relativeDateRef }}</div>
         </div>
         <div class="comment-card__content">{{ commentCardData.body }}</div>
         <div class="comment-card__actions"></div>
@@ -34,9 +40,8 @@ const profileImageComputed = computed(() => commentCardData.value?.picture ? api
 .comment-card {
     display: flex;
     flex-direction: column;
-    background-color: var(--color-background-primary);
-    box-shadow: var(--box-shadow-primary);
-    border: 1px solid var(--color-text-primary);
+    background-color: var(--color-background-lighter);
+    box-shadow: var(--box-shadow-secondary);
     border-radius: var(--border-radius-primary);
     padding: 1rem;
     row-gap: 10px;

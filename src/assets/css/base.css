@@ -22,6 +22,7 @@
   --border-radius-secondary: 0.5rem;
 
   --box-shadow-primary: 0px 4px 10px 0px rgba(0, 0, 0, 0.25);
+  --box-shadow-secondary: 0px 5px 10px rgba(0, 0, 0, 0.25);
 
   --width-max-size: 420px;
 }
