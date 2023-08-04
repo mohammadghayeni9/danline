@@ -1,5 +1,5 @@
 <script setup>
-import { toRefs } from 'vue';
+import { toRefs, computed } from 'vue';
 import apiConstants from '@/constants/api';
 
 const props = defineProps({
@@ -26,7 +26,7 @@ const pictureComputed = computed(() => apiConstants.baseURL + teacherCardData.va
             </div>
         </div>
         <div class="teacher-card__counter">
-            ۳
+            {{ teacherCardData.score }}
         </div>
     </div>
 </template>
