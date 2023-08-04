@@ -58,6 +58,7 @@ const panel = ref([]);
     border-radius: var(--border-radius-primary);
     background-color: var(--color-background-lighter);
     text-align: start;
+    box-shadow: var(--box-shadow-secondary);
 
     &-text__wrapper {
         padding-bottom: 10px;
