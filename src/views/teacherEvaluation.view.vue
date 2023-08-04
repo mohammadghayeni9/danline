@@ -50,7 +50,6 @@ const sendComment = () => {
         commentLoading.value = true;
         teacherStore.sendComment(route.params.id, newCommentText.value).
             then(() => {
-                console.log(teacherStore.teacherComments);
                 if (teacherStore.teacherComment?.status == 200) {
                     teacherStore.getTeacherComments(route.params.id)
                     commentLoading.value = false
@@ -104,7 +103,10 @@ onMounted(() => {
         <div class="teacher-evaluation__input-wrapper">
             <textarea class="teacher-evaluation__input-wrapper__textarea" v-model="newCommentText" name="comment"
                 placeholder="ارسال دیدگاه ..."></textarea>
-            <button class="teacher-evaluation__input-wrapper__button" @click="sendComment">ثبت دیدگاه</button>
+            <button class="teacher-evaluation__input-wrapper__button" @click="sendComment">
+                <loadingDots class="mx-auto" v-if="commentLoading" />
+                <span v-else>ثبت دیدگاه</span>
+            </button>
         </div>
     </div>
 </template>
@@ -174,7 +176,9 @@ onMounted(() => {
             color: var(--color-text-white);
             border-radius: var(--border-radius-primary);
             font-size: 0.7rem;
-            padding: 0.6rem 1.2rem;
+            padding: 0.65rem 1.2rem;
+            min-width: 100px;
+            min-height: 45px;
             display: block;
             margin-right: auto;
             margin-top: 10px;

@@ -9,6 +9,7 @@ export const useTeacherStore = defineStore({
 		teacherComments: null,
 		teacherComment: null,
 		evalItems: [],
+		teacherEval: null
 	}),
 
 	actions: {
@@ -65,6 +66,7 @@ export const useTeacherStore = defineStore({
 					master: teacherId,
 					eval: scores
 				})
+				this.teacherEval = response;
 			} catch (error) {
 				console.log(error.response);
 			}

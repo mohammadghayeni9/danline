@@ -1,4 +1,5 @@
 <script setup>
+import loadingDots from '@/components/loadingDots.vue'
 import { useTeacherStore } from '@/stores/teacher'
 import { ref, toRefs, onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router'
@@ -20,13 +21,15 @@ const isRating = ref(false)
 
 const evalTeacher = () => {
     try {
-        isRating.value = false;
         loading.value = true;
         teacherStore.evalTeacher(route.params.id, scoresComputed.value).
             then(() => {
-                loading.value = false
-                teacherStore.getTeacherDetail(route.params.id);
-                toast.success('ارزیابی شما با موفقیت ثبت شد')
+                if (teacherStore.teacherEval?.status == 200) {
+                    loading.value = false
+                    isRating.value = false
+                    teacherStore.getTeacherDetail(route.params.id)
+                    toast.success('ارزیابی شما با موفقیت ثبت شد')
+                }
             }).
             catch(() => loading.value = false)
     } catch (error) {
@@ -78,7 +81,8 @@ onMounted(() => {
             </div>
             <div class="d-flex justify-center align-center pt-4 px-2" v-if="isRating">
                 <div class="complete-comment-button" @click="evalTeacher">
-                    <img src="../../assets/icons/tik_icon__ratingCard.png" class="tik-img-black" alt="">
+                    <loadingDots v-if="loading" />
+                    <img src="../../assets/icons/tik_icon__ratingCard.png" v-else class="tik-img-black" alt="" >
                 </div>
             </div>
             <div class="d-flex justify-space-between align-center pt-4 px-2" v-else>
@@ -149,7 +153,10 @@ onMounted(() => {
         background-color: var(--color-background-green);
         border-radius: 15px;
         box-shadow: var(--box-shadow-primary);
-        padding: 1rem 2.25rem;
+        padding: 0.5rem 2.25rem;
+        max-height: 40px;
+        min-height: 40px;
+        min-width: 85px;
         font-size: .7rem;
         cursor: pointer;
         position: relative;
