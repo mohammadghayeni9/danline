@@ -82,12 +82,13 @@ onMounted(() => {
             <div class="teacher-evaluation__comments-title">
                 <img :src="commentIcon">
                 <span>دیدگاه‌ها</span>
+                <router-link class="teacher-evaluation__comments__link" :to="route.params.id + '/comments'">همه
+                    دیدگاه‌ها
+                </router-link>
             </div>
             <loadingDots class="mx-auto" v-if="commentsLoading" />
             <div class="teacher-evaluation__comments-comment" v-else-if="teacherCommentsComputed?.length">
                 <CommentCard v-for="comment in teacherCommentsComputed" :commentCardData="comment" />
-                <router-link class="teacher-evaluation__comments-comment__link" :to="route.params.id + '/comments'">همه
-                    دیدگاه‌ها</router-link>
             </div>
             <div v-else class="teacher-evaluation__comments-no-comment">
                 در رابطه با این استاد دیدگاهی ثبت نشده‌ است
@@ -127,17 +128,19 @@ onMounted(() => {
             }
         }
 
+        &__link {
+                color: var(--colo-text-primary);
+                font-size: 0.8rem;
+                display: flex;
+                justify-content: flex-end;
+                margin-right: auto;
+                padding-left: 5px;
+            }
+
         &-comment {
             display: flex;
             flex-direction: column;
             row-gap: 1.25rem;
-
-            &__link {
-                color: var(--colo-text-primary);
-                font-size: 0.8rem;
-                text-align: center;
-                margin-top: 10px;
-            }
         }
 
         &-no-comment {
