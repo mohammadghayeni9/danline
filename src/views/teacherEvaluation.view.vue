@@ -11,9 +11,11 @@ import commentIcon from '@/assets/icons/comment.png'
 import loadingDots from '@/components/loadingDots.vue'
 import { useTeacherStore } from '@/stores/teacher'
 import { useRoute } from 'vue-router';
+import { useToast } from 'vue-toastification'
 
 const teacherStore = useTeacherStore();
 const route = useRoute();
+const toast = useToast();
 
 const teacherDetailComputed = computed(() => teacherStore.teacherDetail?.data?.data?.master)
 const teacherCommentsComputed = computed(() => teacherStore.teacherComments?.data?.data?.comments)
@@ -49,10 +51,13 @@ const sendComment = () => {
             then(() => {
                 teacherStore.getTeacherComments(route.params.id)
                 commentLoading.value = false
+                newCommentText.value = ""
+                toast.success('دیدگاه شما با موفقیت ثبت شد')
             }).
             catch(() => commentLoading.value = false)
     } catch (error) {
         commentLoading.value = false
+        newCommentText.value = ""
         console.log(error.response);
     }
 }
