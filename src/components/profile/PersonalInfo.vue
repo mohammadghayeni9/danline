@@ -24,11 +24,20 @@ const panel = ref([]);
         <v-expansion-panels v-model="panel">
             <v-expansion-panel elevation="0" v-if="type === 'teacher'">
                 <v-expansion-panel-title class="expansion-panel__title">{{ title }}</v-expansion-panel-title>
-                <v-expansion-panel-text class="expansion-panel__text">
-                    رشته {{ information.major }}
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.group">
+                    استاد گروه: {{ information.group }}
                 </v-expansion-panel-text>
-                <v-expansion-panel-text class="expansion-panel__text">
-                    استاد گروه {{ information.group }}
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.phone_number">
+                    شماره دفتر: {{ information.phone_number }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.email">
+                    ایمیل: {{ information.email }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.page_address">
+                    آدرس صفحه شخصی: {{ information.page_address }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text"  v-if="information?.description">
+                    سایر: {{ information.description }}
                 </v-expansion-panel-text>
             </v-expansion-panel>
             <v-expansion-panel elevation="0" v-if="type === 'book'">
@@ -50,6 +59,11 @@ const panel = ref([]);
     background-color: var(--color-background-lighter);
     text-align: start;
 
+    &-text__wrapper {
+        padding-bottom: 10px;
+
+    }
+    
     .expansion-panel {
         &__title {
             font-size: 0.9rem;
