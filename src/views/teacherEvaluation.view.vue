@@ -75,7 +75,7 @@ onMounted(() => {
         <HeaderPage :searchInput="true" />
         <Profile class="teacher-evaluation__profile" :profileData="teacherDetailComputed" :icon="universitySVG" />
         <PersonalInfo :information="teacherDetailComputed" title="اطلاعات فردی" />
-        <div class="mt-3" v-if="teacherDetailComputed && teacherDetailComputed.items_eval?.length">
+        <div class="mt-4" v-if="teacherDetailComputed && teacherDetailComputed.items_eval?.length">
             <RatingCard :teacherCardData="teacherDetailComputed" />
         </div>
         <div class="teacher-evaluation__comments">

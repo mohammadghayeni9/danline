@@ -15,6 +15,7 @@ const props = defineProps({
 const { profileData, icon } = toRefs(props);
 
 const profileImageComputed = computed(() => apiConstants.baseURL + profileData.value?.picture)
+const averageScoreComputed = computed(() => profileData.value?.score)
 </script>
 
 <template>
@@ -22,7 +23,7 @@ const profileImageComputed = computed(() => apiConstants.baseURL + profileData.v
         <div class="profile__image">
             <img :src="profileImageComputed">
             <div class="profile__score">
-                {{ profileData.score }}
+                {{ averageScoreComputed }}
             </div>
         </div>
         <div class="profile__name">{{ profileData.fullname }}</div>

@@ -2,9 +2,11 @@
 import { useTeacherStore } from '@/stores/teacher'
 import { ref, toRefs, onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router'
+import { useToast } from 'vue-toastification'
 
 const teacherStore = useTeacherStore();
 const route = useRoute();
+const toast = useToast();
 
 const props = defineProps({
     teacherCardData: {
@@ -21,7 +23,11 @@ const evalTeacher = () => {
         isRating.value = false;
         loading.value = true;
         teacherStore.evalTeacher(route.params.id, scoresComputed.value).
-            then(() => loading.value = false).
+            then(() => {
+                loading.value = false
+                teacherStore.getTeacherDetail(route.params.id);
+                toast.success('ارزیابی شما با موفقیت ثبت شد')
+            }).
             catch(() => loading.value = false)
     } catch (error) {
         loading.value = false;
@@ -84,8 +90,16 @@ onMounted(() => {
     </div>
 </template>
 
+<style lang="scss">
+.v-rating__wrapper {
+    transform: scale(1.35);
+}
+</style>
+
 <style lang="scss" scoped>
 .rating-card {
+    box-shadow: var(--box-shadow-secondary);
+    border-radius: var(--border-radius-primary);
 
     &__is-rating {
         padding: 18px 14px;
@@ -123,7 +137,7 @@ onMounted(() => {
         color: var(--color-text-white);
         border-radius: 15px;
         box-shadow: var(--box-shadow-primary);
-        padding: .2rem .5rem;
+        padding: 0.6rem 1.25rem;
         font-size: .7rem;
         cursor: pointer;
     }
@@ -132,7 +146,7 @@ onMounted(() => {
         background-color: var(--color-background-green);
         border-radius: 15px;
         box-shadow: var(--box-shadow-primary);
-        padding: .75rem 1.5rem;
+        padding: 1rem 2.25rem;
         font-size: .7rem;
         cursor: pointer;
         position: relative;
