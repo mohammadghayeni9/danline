@@ -44,7 +44,7 @@ const searchTeachers = async () => {
         <div class="teacher-search__header" :class="{ 'active': activeSearch }">
             <mainLogoSVG class="teacher-search__header-logo" />
             <BaseSearch @keyup.enter="searchTeachers" class="teacher-search__header-search"
-                :placeholder="'نام استاد، دانشگاه ...'" v-model="searchInputValue" />
+                :placeholder="'نام استاد، دانشگاه ...'" v-model="searchInputValue" :buttonSearchIsVisible="activeSearch" :searchHandler="searchTeachers" />
             <BaseButton color="white" background-color="#006790" radius="15px" class="teacher-search__header-btn"
                 title="جستجو" height="40px" v-if="!activeSearch" @click="searchTeachers" />
             <loadingDots v-else-if="loading" class="teacher-search__header-loading" />
