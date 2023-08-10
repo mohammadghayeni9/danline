@@ -4,12 +4,14 @@ import BaseButton from '@/components/Base/BaseButton.vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth.js';
 import { computed } from 'vue';
+import { useToast } from 'vue-toastification';
 
 const router = useRouter();
 const authStore = useAuthStore();
+const toast = useToast()
 
-const data = computed(() => authStore.loginData);
-const error = computed(() => authStore.loginError);
+const loginData = computed(() => authStore.loginData);
+const loginError = computed(() => authStore.loginError);
 const loading = ref(false);
 
 const username = ref(null);
@@ -24,20 +26,34 @@ const updateQueryRoute = (queryString) => {
 }
 
 const login = async () => {
-    try {
+    if (!username.value) {
+        toast.error('نام کاربری نمی‌تواند خالی باشد');
+    } else if (!password.value) {
+        toast.error('کلمه عبور نمی‌تواند خالی باشد');
+    } else {
+        try {
         loading.value = true;
         authStore.login(username.value, password.value).
             then(() => {
-                localStorage.setItem('token', data.value.data.access);
-                localStorage.setItem('username', username.value);
-                router.push('/');
+                console.log('data', loginData.value);
+                console.log('error', loginError.value);
+
+                if (loginData.value?.status == 200) {
+                    localStorage.setItem('token', loginData.value.data.access);
+                    localStorage.setItem('username', username.value);
+                    router.push('/');
+                    toast.success('با موفقیت وارد شدید')
+                } else if (loginError.value?.status == 401) {
+                    toast.error('نام کاربری یا کلمه عبور اشتباه است')
+                }
                 loading.value = false;
             }).catch(() => {
                 loading.value = false;
             })
-    } catch (error) {
-        console.log(error);       
-        loading.value = false;
+        } catch (error) {      
+            console.log(error); 
+            loading.value = false;
+        }
     }
 }
 </script>
