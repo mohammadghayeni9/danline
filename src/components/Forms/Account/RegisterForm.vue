@@ -3,9 +3,11 @@ import { reactive, ref } from 'vue';
 import BaseButton from '@/components/Base/BaseButton.vue';
 import { useAuthStore } from '@/stores/auth.js';
 import { useRouter } from 'vue-router';
+import { useToast } from 'vue-toastification';
 
 const authStore = useAuthStore();
 const router = useRouter();
+const toast = useToast();
 
 const registerForm = reactive({
     username: '',
@@ -18,22 +20,36 @@ const registerForm = reactive({
 const loading = ref(false);
 
 const completeProfile = () => {
-    try {
+    if (!registerForm.username) {
+        toast.error("وارد کردن نام کاربری الزامی‌ست");
+    } else if (!registerForm.password) {
+        toast.error("وارد کردن کلمه عبور الزامی‌ست");
+    } else {
+        try {
         loading.value = true;
         authStore.completeProfile(registerForm).
             then(() => {
                 loading.value = false;
-                if (authStore.completionProfileData.status === 200) {
-                    localStorage.setItem('username', username.value);
-                    router.push('/');
+                if (authStore.completionProfileData?.status == 200) {
+                    toast.success("ثبت‌نام شما با موفقیت انجام شد\n با نام کاربری و کلمه عبور انتخابی وارد شوید")
+                    localStorage.removeItem("token");
+                    localStorage.setItem('username', registerForm.username);
+                    router.push({
+                        query: {
+                            form: 'login'
+                        }
+                    })
+                } else if (authStore.completionProfileError?.status == 400) {
+                    toast.error("این نام کاربری قبلا توسط دانلاینی دیگری انتخاب شده است")
+                } else {
+                    toast.error('مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید')
                 }
             }).catch((error) => {
                 loading.value = false;
-                console.log(error.response);
             })
-    } catch (error) {
-        console.log(error.response);
-        loading.value = false;
+        } catch (error) {
+            loading.value = false;
+        }
     }
 }
 
