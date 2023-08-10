@@ -45,6 +45,8 @@ const login = async () => {
                     toast.success('با موفقیت وارد شدید')
                 } else if (loginError.value?.status == 401) {
                     toast.error('نام کاربری یا کلمه عبور اشتباه است')
+                } else {
+                    toast.error('مشکلی رخ داده است لطفا دقایقی بعد تلاش کنید')
                 }
                 loading.value = false;
             }).catch(() => {
