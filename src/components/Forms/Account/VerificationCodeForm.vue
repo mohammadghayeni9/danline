@@ -3,14 +3,15 @@ import { onMounted, onUnmounted, ref } from 'vue';
 import BaseButton from '@/components/Base/BaseButton.vue';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '@/stores/auth.js';
-
+import { useToast } from 'vue-toastification';
 
 const router = useRouter();
 const authStore = useAuthStore();
+const toast = useToast();
 
 const verificationCode = ref(null);
 const timer = ref(120);
-const loading = ref(false)
+const loading = ref(false);
 
 const decreaseTimer = () => {
     if (timer.value > 0) {
@@ -22,7 +23,12 @@ const resendCode = async () => {
     try {
         authStore.getVerifyCode().
             then(() => {
-                timer.value = 120;
+                if (authStore.otpCodeData?.status == 200) {
+                    toast.success('کد تایید با موفقیت برای شما ارسال شد');
+                    timer.value = 120;
+                } else {
+                    toast.error('مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید')
+                }
             })
     } catch (error) {
         console.log(error.response);
@@ -38,24 +44,32 @@ const editPhoneNumber = () => {
 }
 
 const createUser = async () => {
-    try {
+    if (!verificationCode.value) {
+        toast.error('کد تایید نمی‌تواند خالی باشد')
+    } else {
+        try {
         loading.value = true;
         authStore.createUser(verificationCode.value).
             then(() => {
-                if (authStore.creationUserData.status === 200) {
+                if (authStore.creationUserData?.status == 200) {
                     localStorage.setItem('token', authStore.creationUserData.data.token)
                     router.push({
                         query: {
                             form: 'register'
                         }
                     })
+                } else if (authStore.creationUserError?.status == 400) {
+                    toast.error('کد تایید وارد شده صحیح نمی‌باشد')
+                } else {
+                    toast.error('مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید')
                 }
                 loading.value = false;
             }).catch(() => {
                 loading.value = false
             })
-    } catch (error) {
-        loading.value = false
+        } catch (error) {
+            loading.value = false
+        }
     }
 }
 
@@ -73,7 +87,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="verification-code-form">
+    <div class="verification-code-form" @keyup.enter="createUser">
         <p class="mx-auto">کد تایید ثبت نام</p>
         <v-text-field v-model="verificationCode" :autofocus="true" base-color="var(--color-primary-main)"
             color="var(--color-primary-main)" label="کد تایید" variant="underlined"></v-text-field>
