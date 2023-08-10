@@ -1,9 +1,10 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import logoHome from '@/assets/images/logo-home.png'
-import sliderImage1 from '@/assets/images/slider/1.jpeg'
-import sliderImage2 from '@/assets/images/slider/2.jpeg'
-import sliderImage3 from '@/assets/images/slider/3.jpeg'
+import sliderImage1 from '@/assets/images/slider/1.jpg'
+import sliderImage2 from '@/assets/images/slider/2.jpg'
+import sliderImage3 from '@/assets/images/slider/3.jpg'
+import sliderImage4 from '@/assets/images/slider/4.jpg'
 import teacherImage from '@/assets/images/dashboard/teacher.png'
 import newsImage from '@/assets/images/dashboard/news.png'
 import answerImage from '@/assets/images/dashboard/answer.png'
@@ -12,7 +13,7 @@ import questionnaireImage from '@/assets/images/dashboard/questionnaire.png'
 import { computed, ref } from 'vue'
 
 const router = useRouter();
-const sliderImages = ref([sliderImage1, sliderImage2, sliderImage3])
+const sliderImages = ref([sliderImage1, sliderImage2, sliderImage3, sliderImage4])
 
 const usernameComputed = computed(() => localStorage.getItem("username"))
 </script>
