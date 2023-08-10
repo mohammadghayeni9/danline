@@ -76,8 +76,19 @@ const createUser = async () => {
 const setDecreaseTimerInterval = () => setInterval(decreaseTimer, 1000);
 const clearDecreaseTimerInterval = () => clearInterval(setDecreaseTimerInterval)
 
+const checkPhoneNumber = () => {
+    if (!authStore.phoneNumber) {
+        router.push({
+            query: {
+                form: 'phone-number'
+            }
+        })
+    }
+}
+
 onMounted(() => {
     setDecreaseTimerInterval()
+    checkPhoneNumber()
 });
 
 onUnmounted(() => {
