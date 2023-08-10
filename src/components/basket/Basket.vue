@@ -23,7 +23,7 @@ const buyBook = () => {
         bookStore.buyBook(bookStore.basket[0].id).
             then(() => {
                 loading.value = false
-                if (bookStore.paymentLink?.status === 200) {
+                if (bookStore.paymentLink?.status == 200) {
                     localStorage.setItem('basket', []);
                     window.location.href = bookStore.paymentLink?.data?.data?.url;
                 } 

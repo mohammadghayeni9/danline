@@ -26,7 +26,7 @@ export const useAuthStore = defineStore({
 				})
 				this.loginData = response;
 			} catch (error) {
-				console.log(error.response);
+				this.loginError = error.response;
 			}
 		},
 		async getVerifyCodeWitPhonehNumber(phoneNumber) {
@@ -39,11 +39,10 @@ export const useAuthStore = defineStore({
 				})
 				this.otpCodeData = response;
 			} catch (error) {
-				console.log(error.response)
+				this.otpCodeError = error.response;
 			}
 		},
 		async getVerifyCode() {
-			console.log(this.phoneNumber);
 			try {
 				this.otpCodeData = null;
 				this.otpCodeError = null;
@@ -52,7 +51,7 @@ export const useAuthStore = defineStore({
 				})
 				this.otpCodeData = response;
 			} catch (error) {
-				console.log(error.response)
+				this.otpCodeError = this.error.response;
 			}
 		},
 		async createUser(otpCode) {
@@ -63,7 +62,7 @@ export const useAuthStore = defineStore({
 				})
 				this.creationUserData = response;
 			} catch (error) {
-				console.log(error);
+				this.creationUserError = error.response;
 			}
 		},
 		async completeProfile(information) {
@@ -78,7 +77,7 @@ export const useAuthStore = defineStore({
 				})
 				this.completionProfileData = response;
 			} catch (error) {
-				console.log(error);
+				this.completionProfileError = error.response;
 			}
 		}
 	}

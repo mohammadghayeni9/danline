@@ -4,33 +4,42 @@ import BaseButton from '@/components/Base/BaseButton.vue';
 import { useAuthStore } from '@/stores/auth.js';
 import { computed } from 'vue';
 import { useRouter } from 'vue-router';
+import { useToast } from 'vue-toastification';
 
 const authStore = useAuthStore()
 const router = useRouter();
+const toast = useToast();
 
-const error = computed(() => authStore.otpCodeError)
 const phoneNumber = ref(null)
 const loading = ref(false)
 
 const getVerifyCodeWitPhonehNumber = async () => {
-    try {
+    if (!phoneNumber.value) {
+        toast.error('شماره تلفن نمی‌تواند خالی باشد')
+    } else {
+        try {
         loading.value = true
         authStore.getVerifyCodeWitPhonehNumber(phoneNumber.value).
             then(() => {
-                if (authStore.otpCodeData.status === 200) {
+                if (authStore.otpCodeData?.status == 200) {
+                    toast.success("کد تایید با موفقیت برای شما ارسال شد")
                     router.push({
                         query: {
                             form: 'verify-code'
                         }
                     })
+                } else if (authStore.otpCodeError?.status == 400) {
+                    toast.error(authStore.otpCodeError.data.error.message);
+                } else {
+                    toast.error('مشکلی رخ داده‌ است لطفا دقایقی بعد تلاش کنید');
                 }
                 loading.value = false
             }).catch(() => {
                 loading.value = false;
             })
-    } catch (error) {
-        console.log(error.response);
-        loading.value = false
+        } catch (error) {
+            loading.value = false
+        }
     }
 }
 
