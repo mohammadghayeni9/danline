@@ -1,6 +1,8 @@
 <script setup>
 import placeholder from '@/assets/images/placeholder.png'
-import { computed, toRefs } from 'vue';
+import { computed, toRefs, ref, onMounted } from 'vue';
+import apiConstants from '@/constants/api';
+import computeRelativeDate from '@/utils/dateUtils';
 
 const props = defineProps({
     newsCardData: {
@@ -11,7 +13,14 @@ const props = defineProps({
 
 const { newsCardData } = toRefs(props);
 
-const imageComputed = computed(() => newsCardData.value.picture?.[0] || placeholder)
+const imageComputed = computed(() => (apiConstants.baseURL + newsCardData.value.picture) || placeholder)
+
+const relativeDateRef = ref('')
+
+onMounted(() => {
+    // TODO: fix dateTime
+    relativeDateRef.value = computeRelativeDate(newsCardData.value?.created || 1691384576)
+})
 
 </script>
 
@@ -19,7 +28,7 @@ const imageComputed = computed(() => newsCardData.value.picture?.[0] || placehol
     <router-link :to="`news/${newsCardData.id}`" class="news-detail">
         <img class="news-detail__image" :src="imageComputed">
         <div class="news-detail__title">{{ newsCardData.title }}</div>
-        <div class="news-detail__date">۲ روز پیش</div>
+        <div class="news-detail__date">{{ relativeDateRef }}</div>
     </router-link>
 </template>
 
@@ -34,11 +43,13 @@ const imageComputed = computed(() => newsCardData.value.picture?.[0] || placehol
     min-width: 300px;
 
     &__image {
+        border-radius: var(--border-radius-secondary);
         display: flex;
         justify-content: center;
-        margin: auto;
         object-fit: cover;
-        max-width: 100%;
+        margin: auto;
+        max-width: 278px;
+        min-width: 278px;
         min-height: 240px;
         max-height: 240px;
 
