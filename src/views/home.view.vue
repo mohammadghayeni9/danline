@@ -27,8 +27,8 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
             </div>
         </div>
         <div class="home-slider">
-            <v-carousel cycle height="215" min-height="215" :show-arrows="false" touch>
-                <v-carousel-item v-for="image in sliderImages" :key="image" :src="image" cover>
+            <v-carousel cycle height="200" :show-arrows="false" touch>
+                <v-carousel-item v-for="image in sliderImages" :key="image" :src="image" contain>
                 </v-carousel-item>
             </v-carousel>
         </div>
@@ -73,6 +73,13 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
         .v-carousel__controls {
             background-color: transparent;
             bottom: -10px;
+        }
+
+        .v-carousel-item {
+            .v-img__img {
+                object-position: top;
+                border-radius: var(--border-radius-primary);
+            }
         }
     }
 }
