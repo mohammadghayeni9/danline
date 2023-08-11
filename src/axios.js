@@ -1,5 +1,8 @@
 import axios from 'axios';
 import apiConstants from '@/constants/api';
+import { useToast } from 'vue-toastification'
+
+const toast = useToast();
 
 const instance = axios.create({
     baseURL: apiConstants.baseURL,
@@ -18,10 +21,13 @@ instance.interceptors.response.use((response) => {
 }, function (error) {
     if (error.response.status === 401) {
         if (error.request.responseURL.includes('account')) {
-            console.log('نام کاربری یا رمز عبور اشتباه است');
+            toast.error('نام کاربری یا کلمه عبور اشتباه است');
         } else {
+            toast.error('توکن شما منقضی شده است لطفا مجدد وارد شوید')
             localStorage.clear();
-            location.reload();
+            setTimeout(() => {
+                location.reload();
+            }, 2000)
         }
     }
     return Promise.reject(error);
