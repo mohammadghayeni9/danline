@@ -1,5 +1,6 @@
 <script setup>
-import { toRefs } from 'vue';
+import { toRefs, ref, onMounted } from 'vue';
+import computeRelativeDate from '@/utils/dateUtils';
 
 const props = defineProps({
     notificationCardData: {
@@ -9,12 +10,19 @@ const props = defineProps({
 })
 
 const { notificationCardData } = toRefs(props);
+
+const relativeDateRef = ref('')
+
+onMounted(() => {
+    // TODO: fix dateTime
+    relativeDateRef.value = computeRelativeDate(notificationCardData.value?.created || 1691384576)
+})
 </script>
 
 <template>
     <router-link :to="`notifications/${notificationCardData.id}`" class="notification">
         <div class="notification__title">{{ notificationCardData.title }}</div>
-        <div class="notification__date">۲ روز پیش</div>
+        <div class="notification__date">{{ relativeDateRef }}</div>
     </router-link>
 </template>
 
@@ -24,9 +32,10 @@ const { notificationCardData } = toRefs(props);
     flex-direction: column;
     padding: 10px;
     border-radius: var(--border-radius-secondary);
-    background-color: var(--color-background-light);
+    background-color: var(--color-background-lighter);
     color: var(--color-text-primary);
     width: 100%;
+    box-shadow: var(--box-shadow-secondary);
 
     &__title {
         padding: 5px;

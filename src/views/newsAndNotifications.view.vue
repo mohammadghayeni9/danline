@@ -83,7 +83,7 @@ onMounted(() => {
         }
 
         &-wrapper {
-            overflow-x: scroll;
+            overflow-x: auto;
             display: flex;
             column-gap: 25px;
             padding-bottom: 12px;
