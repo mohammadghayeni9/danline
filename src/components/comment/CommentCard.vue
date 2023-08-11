@@ -3,6 +3,8 @@ import { computed, toRefs, ref, onMounted } from 'vue';
 import apiConstants from '@/constants/api';
 import placeholder from '@/assets/images/placeholder.png'
 import computeRelativeDate from '@/utils/dateUtils';
+import SVGLike from '@/components/svgs/like.svg'
+import SVGDislike from '@/components/svgs/dislike.svg'
 
 const props = defineProps({
     commentCardData: {
@@ -32,7 +34,12 @@ onMounted(() => {
             <div class="comment-card__header-date">{{ relativeDateRef }}</div>
         </div>
         <div class="comment-card__content">{{ commentCardData.body }}</div>
-        <div class="comment-card__actions"></div>
+        <div class="comment-card__actions">
+            <span class="comment-card__actions__like-count">{{ commentCardData?.feedback?.like }}</span>
+            <SVGLike class="like-svg comment-card__actions__like" />
+            <span class="comment-card__actions__dislike-count">{{ commentCardData?.feedback?.dislike }}</span>
+            <SVGDislike class="dislike-svg comment-card__actions__dislike" />
+        </div>
     </div>
 </template>
 
@@ -88,6 +95,33 @@ onMounted(() => {
     &__content {
         padding: 2px;
         font-size: 0.8rem;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+
+        &__like-count {
+            font-size: 0.8rem;
+        }
+
+        &__like {
+            stroke: var(--color-background-green);
+            stroke-width: 4;
+            cursor: pointer;
+        }
+
+        &__dislike-count {
+            font-size: 0.8rem;
+        }
+
+        &__dislike {
+            stroke: var(--color-background-red);
+            stroke-width: 4;
+            cursor: pointer;
+        }  
     }
 }
 </style>
