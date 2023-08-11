@@ -9,6 +9,7 @@ import Background from '@/components/background/Background.vue';
 import RatingCard from '@/components/RatingCard/RatingCard.vue';
 import commentIcon from '@/assets/icons/comment.png'
 import loadingDots from '@/components/loadingDots.vue'
+import SimilarTeacherCard from '@/components/teacher/SimilarTeacherCard.vue'
 import { useTeacherStore } from '@/stores/teacher'
 import { useRoute } from 'vue-router';
 import { useToast } from 'vue-toastification'
@@ -108,6 +109,9 @@ onMounted(() => {
                 <span v-else>ثبت دیدگاه</span>
             </button>
         </div>
+        <div class="teacher-evaluation__similar-teachers" v-if="teacherDetailComputed?.lngth">
+            <SimilarTeacherCard v-for="teacher in teacherDetailComputed.similar_master" :teacherCardData="teacher" />
+        </div>
     </div>
 </template>
 
@@ -185,5 +189,12 @@ onMounted(() => {
         }
     }
 
+    &__similar-teachers {
+        margin-top: 25px;
+        padding: 30px 0;
+        overflow-x: auto;
+        display: flex;
+        gap: 25px;
+    }
 }
 </style>

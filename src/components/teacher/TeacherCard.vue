@@ -42,6 +42,7 @@ const pictureComputed = computed(() => apiConstants.baseURL + teacherCardData.va
     min-height: 65px;
     padding: 0 6px 0 10px;
     cursor: pointer;
+    box-shadow: var(--box-shadow-secondary);
 
     &__info {
         display: flex;
