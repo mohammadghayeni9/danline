@@ -30,18 +30,18 @@ const route = useRoute();
     justify-content: space-evenly;
     align-items: center;
     background-color: var(--color-background-light);
-    height: 70px;
-    width: 100%;
-    border-top-right-radius: 1.75rem;
-    border-top-left-radius: 1.75rem;
+    height: 60px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: var(--border-radius-primary);
     position: fixed;
-    bottom: 0;
-    max-width: var(--width-max-size);
+    bottom: 16px;
     left: 0;
     right: 0;
     padding-top: 8px;
     margin: auto;
     z-index: 100;
+    box-shadow: var(--box-shadow-secondary);
 
     &-user {
         display: flex;
