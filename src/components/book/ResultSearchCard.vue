@@ -51,6 +51,7 @@ const bookCardIconComputed = computed(() => {
     gap: 10px;
     padding-left: 10px;
     cursor: pointer;
+    box-shadow: var(--box-shadow-secondary);
 
     img {
         min-width: 45px;

@@ -32,7 +32,9 @@ const addBookToBuyBasket = () => {
 const basketTextComputed = computed(() => bookStore.basket?.[0]?.id === bookDetailComputed.value?.id ? 'اضافه‌شده به سبد خرید' : 'افزودن به سبد خرید')
 
 onMounted(() => {
-    bookStore.basket = JSON.parse(localStorage.getItem('basket'))
+    if (localStorage.getItem('basket')) {
+        bookStore.basket = JSON.parse(localStorage.getItem('basket'))
+    }
 })
 </script>
 
@@ -84,6 +86,7 @@ onMounted(() => {
         border-radius: var(--border-radius-primary);
         background-color: var(--color-background-lighter);
         font-size: 0.9rem;
+        box-shadow: var(--box-shadow-secondary);
 
         &_price {}
 

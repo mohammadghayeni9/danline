@@ -6,13 +6,10 @@ const props = defineProps({
     profileData: {
         type: Object,
         default: {}
-    },
-    icon: {
-        type: String
     }
 });
 
-const { profileData, icon } = toRefs(props);
+const { profileData } = toRefs(props);
 
 const profileImageComputed = computed(() => apiConstants.baseURL + profileData.value?.picture)
 const averageScoreComputed = computed(() => profileData.value?.score)
