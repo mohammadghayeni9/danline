@@ -4,6 +4,8 @@ workflow:
       when: never
     - when: always
 
+variables:
+  SERVER_HOST: 185.4.30.102
 
 stages:          # List of stages for jobs, and their order of execution  
   - build
@@ -54,11 +56,16 @@ deploy-job:      # This job runs in the deploy stage.
     - me
     - mikrotik
   environment: production
+  before_script:
+    - tar -czvf dist.tar.gz dist/*
+    - scp -P 3031 -o StrictHostKeyChecking=no dist.tar.gz danline@$SERVER_HOST:/home/danline/domains/stage.danline.ir/public_html/
   script:
     - echo "Deploying application..."
-    - ls -lah
+    - ssh -o StrictHostKeyChecking=no -i deploy-key.pem danline@$SERVER_HOST "
+        cd /home/danline/domains/stage.danline.ir/public_html/ &&
+        tar -xzvf dist.tar.gz &&
+        rm -f dist.tar.gz"
     - echo "Application successfully deployed."
-  
 
 include:
   - template: Jobs/SAST.gitlab-ci.yml
