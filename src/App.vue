@@ -20,9 +20,8 @@ const isAccountView = computed(() => route.name == 'account')
 	margin: auto;
 	max-width: var(--width-max-size);
 
-	@media screen and (min-width: 420px) {
-		border-radius: var(--border-radius-primary);
-		box-shadow: var(--box-shadow-primary);
+	@media screen and (min-width: --width-max-size) {
+		box-shadow: var(--box-shadow-secondary);
 	}
 }
 </style>
