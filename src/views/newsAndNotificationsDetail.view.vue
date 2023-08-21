@@ -7,6 +7,8 @@ import { useRoute } from 'vue-router';
 import apiConstants from '@/constants/api';
 import computeRelativeDate from '@/utils/dateUtils';
 import Tag from '@/components/tag/Tag.vue';
+import SVGLike from '@/components/svgs/like.svg'
+import SVGDislike from '@/components/svgs/dislike.svg'
 
 const newsStore = useNewsStore();
 const route = useRoute();
@@ -19,7 +21,10 @@ const getNewsDetail = () => {
     try {
         loading.value = true;
         newsStore.getNewsDetail(route.params.id)
-            .then(() => loading.value = false)
+            .then(() => {
+                loading.value = false
+                relativeDateRef.value = computeRelativeDate(newsDetailComputed.value?.date_create)
+            })
             .catch(() => loading.value = false)
     } catch (error) {
         loading.value = false;
@@ -27,10 +32,31 @@ const getNewsDetail = () => {
 }
 
 const pictureComputed = computed(() => apiConstants.baseURL + newsDetailComputed.value?.picture)
+const isLikedComputed = computed(() => newsDetailComputed.value?.feedback?.me == "L"); 
+const isDislikedComputed = computed(() => newsDetailComputed.value?.feedback?.me == "D"); 
 
-onMounted(async () => {
-    await getNewsDetail();
-    relativeDateRef.value = computeRelativeDate(newsDetailComputed.value?.date_create)
+const feedbackNews = (feedbackType) => {
+    if (feedbackType == 'L') {
+        if (isLikedComputed.value) {
+            newsStore.feedbackNews(newsDetailComputed.value.id, 'N').
+                then(() => getNewsDetail(route.params.id))
+        } else {
+            newsStore.feedbackNews(newsDetailComputed.value.id, 'L').
+                then(() => getNewsDetail(route.params.id))
+        }
+    } else if (feedbackType == 'D') {
+        if (isDislikedComputed.value) {
+            newsStore.feedbackNews(newsDetailComputed.value.id, 'N').
+                then(() => getNewsDetail(route.params.id))
+        } else {
+            newsStore.feedbackNews(newsDetailComputed.value.id, 'D').
+                then(() => getNewsDetail(route.params.id))
+        }
+    }
+}
+
+onMounted(() => {
+    getNewsDetail();
 })
 
 </script>
@@ -46,6 +72,12 @@ onMounted(async () => {
                 <img class="news-notifications-detail__content__image-wrapper--image" :src="pictureComputed">
             </div>
             <div class="news-notifications-detail__content--description">{{ newsDetailComputed?.description }}</div>
+            <div class="news-notifications-detail__content__actions">
+                <span class="news-notifications-detail__content__actions__like-count">{{ newsDetailComputed?.feedback?.like }}</span>
+                <SVGLike class="like-svg news-notifications-detail__content__actions__like" :class="{ 'liked': isLikedComputed }" @click="feedbackNews('L')" />
+                <span class="news-notifications-detail__content__actions__dislike-count">{{ newsDetailComputed?.feedback?.dislike }}</span>
+                <SVGDislike class="dislike-svg news-notifications-detail__content__actions__dislike" :class="{ 'disliked': isDislikedComputed }" @click="feedbackNews('D')" />
+            </div>
             <div class="news-notifications-detail__content__tags-wrapper">
                 <div class="news-notifications-detail__content__tags-wrapper--title">تگ‌ها</div>
                 <div class="news-notifications-detail__content__tags-wrapper__tags">
@@ -107,7 +139,8 @@ onMounted(async () => {
         }
 
         &__tags-wrapper {
-            margin-top: 15px;
+            margin-top: 12px;
+            margin-bottom: 15px;
             display: flex;
             flex-direction: column;
 
@@ -122,6 +155,42 @@ onMounted(async () => {
                 flex-wrap: wrap;
                 gap: 14px;
             }
+        }
+
+        &__actions {
+            margin-top: 12px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+
+            &__like-count {
+                font-size: 0.8rem;
+            }
+
+            &__like {
+                stroke: var(--color-background-green);
+                stroke-width: 2;
+                cursor: pointer;
+
+                &.liked {
+                    fill: var(--color-background-green);
+                }
+            }
+
+            &__dislike-count {
+                font-size: 0.8rem;
+            }
+
+            &__dislike {
+                stroke: var(--color-background-red);
+                stroke-width: 2;
+                cursor: pointer;
+
+                &.disliked {
+                    fill: var(--color-background-red);
+                }
+            } 
         }
     }
 }

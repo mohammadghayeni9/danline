@@ -5,7 +5,8 @@ export const useNewsStore = defineStore({
 	id: 'news',
 	state: () => ({
 		news: null,
-        newsDetail: null
+        newsDetail: null,
+		newsFeedback: null
 	}),
 
 	actions: {
@@ -23,6 +24,17 @@ export const useNewsStore = defineStore({
                     pk
                 })
 				this.newsDetail = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async feedbackNews(newsId, feedbackType) {
+			try {
+				const response = await axios.post('/connection/like-dislike/', {
+					notifications: newsId,
+					feedback: feedbackType
+				})
+				this.newsFeedback = response;
 			} catch (error) {
 				console.log(error.response);
 			}
