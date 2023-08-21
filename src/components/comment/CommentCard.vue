@@ -5,6 +5,11 @@ import placeholder from '@/assets/images/placeholder.png'
 import computeRelativeDate from '@/utils/dateUtils';
 import SVGLike from '@/components/svgs/like.svg'
 import SVGDislike from '@/components/svgs/dislike.svg'
+import { useTeacherStore } from '@/stores/teacher'
+import { useRoute } from 'vue-router';
+
+const teacherStore = useTeacherStore();
+const route = useRoute();
 
 const props = defineProps({
     commentCardData: {
@@ -16,6 +21,29 @@ const props = defineProps({
 const { commentCardData } = toRefs(props)
 const profileImageComputed = computed(() => commentCardData.value?.user_picture ? apiConstants.baseURL + commentCardData.value?.user_picture : placeholder)
 const relativeDateRef = ref('')
+
+const isLikedComputed = computed(() => commentCardData.value?.feedback?.me == "L"); 
+const isDislikedComputed = computed(() => commentCardData.value?.feedback?.me == "D"); 
+
+const feedbackComment = (feedbackType) => {
+    if (feedbackType == 'L') {
+        if (isLikedComputed.value) {
+            teacherStore.feedbackComment(commentCardData.value.id, 'N').
+                then(() => teacherStore.getTeacherComments(route.params.id))
+        } else {
+            teacherStore.feedbackComment(commentCardData.value.id, 'L').
+                then(() => teacherStore.getTeacherComments(route.params.id))
+        }
+    } else if (feedbackType == 'D') {
+        if (isDislikedComputed.value) {
+            teacherStore.feedbackComment(commentCardData.value.id, 'N').
+                then(() => teacherStore.getTeacherComments(route.params.id))
+        } else {
+            teacherStore.feedbackComment(commentCardData.value.id, 'D').
+                then(() => teacherStore.getTeacherComments(route.params.id))
+        }
+    }
+}
 
 onMounted(() => {
     relativeDateRef.value = computeRelativeDate(commentCardData.value.created)
@@ -36,9 +64,9 @@ onMounted(() => {
         <div class="comment-card__content">{{ commentCardData.body }}</div>
         <div class="comment-card__actions">
             <span class="comment-card__actions__like-count">{{ commentCardData?.feedback?.like }}</span>
-            <SVGLike class="like-svg comment-card__actions__like" />
+            <SVGLike class="like-svg comment-card__actions__like" :class="{ 'liked': isLikedComputed }" @click="feedbackComment('L')" />
             <span class="comment-card__actions__dislike-count">{{ commentCardData?.feedback?.dislike }}</span>
-            <SVGDislike class="dislike-svg comment-card__actions__dislike" />
+            <SVGDislike class="dislike-svg comment-card__actions__dislike" :class="{ 'disliked': isDislikedComputed }" @click="feedbackComment('D')" />
         </div>
     </div>
 </template>
@@ -109,8 +137,12 @@ onMounted(() => {
 
         &__like {
             stroke: var(--color-background-green);
-            stroke-width: 4;
+            stroke-width: 2;
             cursor: pointer;
+
+            &.liked {
+                fill: var(--color-background-green);
+            }
         }
 
         &__dislike-count {
@@ -119,8 +151,12 @@ onMounted(() => {
 
         &__dislike {
             stroke: var(--color-background-red);
-            stroke-width: 4;
+            stroke-width: 2;
             cursor: pointer;
+
+            &.disliked {
+                fill: var(--color-background-red);
+            }
         }  
     }
 }

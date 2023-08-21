@@ -9,7 +9,8 @@ export const useTeacherStore = defineStore({
 		teacherComments: null,
 		teacherComment: null,
 		evalItems: [],
-		teacherEval: null
+		teacherEval: null,
+		commentFeedback: null
 	}),
 
 	actions: {
@@ -70,6 +71,17 @@ export const useTeacherStore = defineStore({
 			} catch (error) {
 				console.log(error.response);
 			}
-		}
+		},
+		async feedbackComment(commentId, feedbackType) {
+			try {
+				const response = await axios.post('/master/like-dislike/', {
+					comment: commentId,
+					feedback: feedbackType
+				})
+				this.commentFeedback = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
 	}
 })
