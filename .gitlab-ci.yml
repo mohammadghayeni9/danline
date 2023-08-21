@@ -26,6 +26,10 @@ build-job:       # This job runs in the build stage, which runs first.
     - echo "Compiling the code..."
     - npm run build
     - echo "Compile complete."
+  artifacts:
+    paths:
+      - dist
+
 
 sast:
   stage: test
@@ -43,6 +47,8 @@ unit-test-job:   # This job runs in the test stage.
 
 deploy-job:      # This job runs in the deploy stage.
   stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
+  needs: 
+    - build-job
   tags:
     - ir
     - me
@@ -50,8 +56,8 @@ deploy-job:      # This job runs in the deploy stage.
   environment: production
   script:
     - echo "Deploying application..."
+    - ls -lah
     - echo "Application successfully deployed."
-    - pwd
   
 
 include:
