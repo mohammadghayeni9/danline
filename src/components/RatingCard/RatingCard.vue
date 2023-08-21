@@ -13,9 +13,12 @@ const props = defineProps({
     teacherCardData: {
         type: Object,
         default: {}
+    },
+    isTeacherEvaluated: {
+        type: Boolean
     }
 })
-const { teacherCardData } = toRefs(props)
+const { teacherCardData, isTeacherEvaluated } = toRefs(props)
 
 const isRating = ref(false)
 
@@ -28,7 +31,11 @@ const evalTeacher = () => {
                     loading.value = false
                     isRating.value = false
                     teacherStore.getTeacherDetail(route.params.id)
-                    toast.success('ارزیابی شما با موفقیت ثبت شد')
+                    if (isTeacherEvaluated.value) {
+                        toast.success('ارزیابی شما با موفقیت ویرایش شد')
+                    } else {
+                        toast.success('ارزیابی شما با موفقیت ثبت شد')
+                    }
                 }
             }).
             catch(() => loading.value = false)
@@ -90,7 +97,9 @@ onMounted(() => {
                     تعداد نظرات ثبت شده: {{ teacherCardData.num_eval }}
                 </div>
                 <div class="comment-button-dark" @click="() => { isRating = true }">
-                    ثبت نظر
+                    <span v-if="isTeacherEvaluated">ویرایش</span>
+                    <span v-else>ثبت</span>
+                    نظر
                 </div>
             </div>
         </div>

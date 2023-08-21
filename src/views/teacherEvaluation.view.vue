@@ -19,6 +19,7 @@ const route = useRoute();
 const toast = useToast();
 
 const teacherDetailComputed = computed(() => teacherStore.teacherDetail?.data?.data?.master)
+const isTeacherEvaluatedComputed = computed(() => teacherStore.teacherDetail?.data?.data?.evaluated)
 const teacherCommentsComputed = computed(() => teacherStore.teacherComments?.data?.data?.comments)
 
 const commentsLoading = ref(false)
@@ -83,7 +84,7 @@ onMounted(() => {
         <Profile class="teacher-evaluation__profile" :profileData="teacherDetailComputed" :icon="universitySVG" />
         <PersonalInfo :information="teacherDetailComputed" title="اطلاعات فردی" />
         <div class="mt-4" v-if="teacherDetailComputed && teacherDetailComputed.items_eval?.length">
-            <RatingCard :teacherCardData="teacherDetailComputed" />
+            <RatingCard :teacherCardData="teacherDetailComputed" :isTeacherEvaluated="isTeacherEvaluatedComputed" />
         </div>
         <div class="teacher-evaluation__comments">
             <div class="teacher-evaluation__comments-title">
