@@ -40,7 +40,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                         ارزشیابی اساتید
                     </span>
                 </router-link>
-                <router-link to="/questionnaires" class="home-tiles__wrapper__tile item2">
+                <router-link to="/" class="home-tiles__wrapper__tile item2">
                     <span>پرسشنامه</span>
                     <img :src="questionnaireImage">
                 </router-link>
@@ -51,7 +51,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     </div>
                     <img :src="newsImage">
                 </router-link>
-                <router-link to="/book-search" class="home-tiles__wrapper__tile item4">
+                <router-link to="/" class="home-tiles__wrapper__tile item4">
                     <span>کتاب و جزوه</span>
                     <img :src="bookImage">
                 </router-link>
@@ -176,6 +176,8 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     align-items: center;
                     justify-content: space-between;
                     font-size: 1rem;
+                    filter: grayscale(100%);
+                    pointer-events: none;
 
                     img {
                         max-width: 46px;
@@ -221,6 +223,8 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     color: var(--color-text-white);
                     display: flex;
                     align-items: center;
+                    filter: grayscale(100%);
+                    pointer-events: none;
 
                     img {
                         max-width: 150px;
@@ -243,8 +247,9 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     display: flex;
                     flex-direction: column;
                     justify-content: space-evenly;
-                    filter: grayscale(100%);
                     align-items: center;
+                    filter: grayscale(100%);
+                    pointer-events: none;
 
                     img {
                         margin-top: -12px;

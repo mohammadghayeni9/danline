@@ -138,25 +138,6 @@ onMounted(() => {
             font-size: 0.9rem;
         }
 
-        &__tags-wrapper {
-            margin-top: 12px;
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
-
-            &--title {
-                font-size: 0.95rem;
-                font-weight: bold;
-                margin-bottom: 10px;
-            }
-
-            &__tags {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 14px;
-            }
-        }
-
         &__actions {
             margin-top: 12px;
             display: flex;
@@ -191,6 +172,25 @@ onMounted(() => {
                     fill: var(--color-background-red);
                 }
             } 
+        }
+        
+        &__tags-wrapper {
+            margin-top: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+
+            &--title {
+                font-size: 0.95rem;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            &__tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 14px;
+            }
         }
     }
 }
