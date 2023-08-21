@@ -16,7 +16,7 @@ const isAccountView = computed(() => route.name == 'account')
 
 <style lang="scss" scoped>
 .router-view {
-	padding: 1.5rem 1rem 6.25rem 1rem;
+	padding: 1.5rem 1rem 7.5rem 1rem;
 	margin: auto;
 	max-width: var(--width-max-size);
 

@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 import BaseButton from '@/components/Base/BaseButton.vue';
 import { useAuthStore } from '@/stores/auth.js';
 import { useRouter } from 'vue-router';
@@ -14,10 +14,12 @@ const registerForm = reactive({
     password: '',
     firstName: '',
     lastName: '',
-    university: '',
-    college: '',
+    university: null,
+    faculty: null,
 });
 const loading = ref(false);
+const universityList = computed(() => authStore.universityList?.data?.data?.universities);
+const facultyList = computed(() => authStore.facultyList?.data?.data?.university?.faculty);
 
 const completeProfile = () => {
     if (!registerForm.username) {
@@ -53,6 +55,14 @@ const completeProfile = () => {
     }
 }
 
+const getFacultyList = () => {
+    authStore.getFacultyList(registerForm.university);
+}
+
+onMounted(() => {
+    authStore.getUniversityList();
+})
+
 </script>
 
 <template>
@@ -66,10 +76,10 @@ const completeProfile = () => {
             color="var(--color-primary-main)" label="نام" variant="underlined"></v-text-field>
         <v-text-field v-model="registerForm.lastName" base-color="var(--color-primary-main)"
             color="var(--color-primary-main)" label="نام خانوادگی" variant="underlined"></v-text-field>
-        <v-text-field v-model="registerForm.university" base-color="var(--color-primary-main)"
-            color="var(--color-primary-main)" label="دانشگاه" variant="underlined"></v-text-field>
-        <v-text-field v-model="registerForm.college" base-color="var(--color-primary-main)"
-            color="var(--color-primary-main)" label="دانشکده" variant="underlined"></v-text-field>
+        <v-select v-model="registerForm.university" :items="universityList" item-value="id" item-title="name" base-color="var(--color-primary-main)"
+            color="var(--color-primary-main)" label="دانشگاه" variant="underlined" dir="rtl" @update:modelValue="getFacultyList"></v-select>
+        <v-select v-model="registerForm.faculty" :items="facultyList" item-value="id" item-title="name" base-color="var(--color-primary-main)"
+            color="var(--color-primary-main)" label="دانشکده" variant="underlined" dir="rtl"></v-select>
         <BaseButton class="mt-4" title="ثبت‌ نام" backgroundColor="var(--color-background-secondary)"
             color="var(--color-text-primary)" radius="var(--border-radius-primary)" :isLoading="loading"
             @click="completeProfile" />

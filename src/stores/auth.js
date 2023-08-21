@@ -12,6 +12,8 @@ export const useAuthStore = defineStore({
 		creationUserError: null,
 		completionProfileData: null,
 		completionProfileError: null,
+		universityList: null,
+		facultyList: null,
 		phoneNumber: null,
 	}),
 
@@ -73,11 +75,29 @@ export const useAuthStore = defineStore({
 					first_name: information.firstName,
 					last_name: information.lastName,
 					university: information.university,
-					collage: information.collage,
+					collage: information.faculty,
 				})
 				this.completionProfileData = response;
 			} catch (error) {
 				this.completionProfileError = error.response;
+			}
+		},
+		async getUniversityList() {
+			try {
+				const response = await axios.post('/accounts/universities-list/')
+				this.universityList = response;
+			} catch (error) {
+				console.log(error?.response);
+			}
+		},
+		async getFacultyList(pk) {
+			try {
+				const response = await axios.post('/accounts/detail-universities/', {
+					pk
+				})
+				this.facultyList = response;
+			} catch (error) {
+				console.log(error?.response);
 			}
 		}
 	}
