@@ -23,6 +23,7 @@ build-job:       # This job runs in the build stage, which runs first.
     paths:
       - node_modules
   before_script:
+    - echo "this is a test command"
     - npm install
   script:
     - echo "Compiling the code..."
