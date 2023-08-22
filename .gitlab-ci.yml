@@ -64,8 +64,10 @@ deploy-job:      # This job runs in the deploy stage.
     - echo "Deploying application..."
     - ssh -p 3031 -o StrictHostKeyChecking=no  danline@$SERVER_HOST "
         cd /home/danline/domains/stage.danline.ir/public_html/ &&
+        rm -rf ./* &&
         tar -xzvf dist.tar.gz &&
         rm -f dist.tar.gz"
+        mv dist
     - echo "Application successfully deployed."
 
 include:
