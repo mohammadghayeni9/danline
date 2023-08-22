@@ -68,8 +68,8 @@ deploy-job:      # This job runs in the deploy stage.
         rm -rf ./* &&
         mv ../dist.tar.gz . &&
         tar -xzvf dist.tar.gz &&
-        rm -f dist.tar.gz"
-        mv dist
+        rm -f dist.tar.gz &&
+        mv dist/* ."
     - echo "Application successfully deployed."
 
 include:
