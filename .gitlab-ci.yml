@@ -62,7 +62,7 @@ deploy-job:      # This job runs in the deploy stage.
     - scp -P 3031 -o StrictHostKeyChecking=no dist.tar.gz danline@$SERVER_HOST:/home/danline/domains/stage.danline.ir/public_html/
   script:
     - echo "Deploying application..."
-    - ssh -o StrictHostKeyChecking=no -i deploy-key.pem danline@$SERVER_HOST "
+    - ssh -o StrictHostKeyChecking=no  danline@$SERVER_HOST "
         cd /home/danline/domains/stage.danline.ir/public_html/ &&
         tar -xzvf dist.tar.gz &&
         rm -f dist.tar.gz"
