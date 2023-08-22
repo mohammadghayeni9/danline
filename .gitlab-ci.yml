@@ -7,7 +7,7 @@ workflow:
 variables:
   SERVER_HOST: 185.4.30.102
 
-stages:          # List of stages for jobs, and their order of execution
+stages:          # List of stages for jobs, and their order of execution 
   - build
   - test
   - deploy
