@@ -1,0 +1,8 @@
+{
+  "appId": "com.danline.app",
+  "appName": "Danline",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
