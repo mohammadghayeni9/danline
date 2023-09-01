@@ -4,8 +4,11 @@ import Background from '@/components/background/Background.vue';
 import placeholderImage from "@/assets/images/placeholder.png"
 import logoutIcon from "@/assets/images/logout.png"
 import BaseButton from "@/components/Base/BaseButton.vue"
+import MenuCardSetting from "@/components/settingCards/MenuCardSetting.vue";
+import AccountMenu from '@/components/settingCards/account/AccountMenu.vue';
 
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 
 const username = ref(localStorage.getItem('username'));
 const temp = ref(null)
@@ -17,6 +20,42 @@ const contactUsPanel = ref(false);
 const currentPassword = ref(null);
 const newPassword = ref(null);
 const newPasswordRepetition = ref(null);
+
+const router = useRouter();
+const route = useRoute();
+
+const activeComponent = computed(() => {
+    switch (route.query.setting) {
+        case 'menu':
+            return MenuCardSetting;
+
+        case 'account-menu':
+            return AccountMenu;
+
+        case 'account-profile':
+            return RegisterForm;
+
+        case 'account-change-password':
+            return PhoneNumberForm;
+
+        case 'app-setting':
+            return VerificationCodeForm;
+
+        case 'contact-us':
+            return SendCode;
+
+        case 'help':
+            return ForgetPassword;
+
+        default:
+            router.push({
+                query: {
+                    setting: 'menu'
+                }
+            });
+            return MenuCardSetting;
+    }
+});
 
 
 const logout = () => {
@@ -41,33 +80,41 @@ const logout = () => {
                         color="var(--color-primary-main)" variant="underlined" readonly></v-text-field>
                 </div>
                 <div class="profile__personal-info__info-bio">
-                    {{temp}}
+                    {{ temp }}
                     <div class="profile__personal-info__info-bio__title">بیوگرافی</div>
                     <div class="profile__personal-info__info-bio__text">استاد هیئت علمی دانشگاه فردوسی</div>
                 </div>
             </div>
         </div>
-        <div class="profile__account">
+        <div class="profile__card">
+            <component :is="activeComponent" />
+        </div>
+        <!-- <div class="profile__account">
             <v-expansion-panels v-model="accountPanel">
                 <v-expansion-panel elevation="0">
                     <v-expansion-panel-title class="expansion-panel__title">حساب کاربری</v-expansion-panel-title>
                     <v-expansion-panel-text class="expansion-panel__text">
                         اطلاعات مربوط به حساب کاربری در اینجا قرار خواهد گرفت
                     </v-expansion-panel-text>
-                    
+
                     <v-expansion-panel-text class="expansion-panel__text">
-                        <v-expansion-panels  v-model="passwordPanel">
+                        <v-expansion-panels v-model="passwordPanel">
                             <v-expansion-panel>
-                                    <v-expansion-panel-title class="expansion-panel__title">تغییر کلمه عبور </v-expansion-panel-title>
-                                    <v-expansion-panel-text class="expansion-panel__text">
-                                        <v-text-field label="کلمه عبور فعلی" v-model="currentPassword" base-color="var(--color-primary-main)"
-                        color="var(--color-primary-main)" variant="underlined" ></v-text-field>
-                        <v-text-field label="کلمه عبور جدید" v-model="newPassword" base-color="var(--color-primary-main)"
-                        color="var(--color-primary-main)" variant="underlined" ></v-text-field>
-                        <v-text-field label="تکرار کلمه عبور" v-model="newPasswordRepetition" base-color="var(--color-primary-main)"
-                        color="var(--color-primary-main)" variant="underlined" ></v-text-field>
-                        <BaseButton height="40px" background-color="var(--color-background-yellow)" title="تغییر کلمه عبور" class="mt-2" ></BaseButton>
-                                    </v-expansion-panel-text>
+                                <v-expansion-panel-title class="expansion-panel__title">تغییر کلمه عبور
+                                </v-expansion-panel-title>
+                                <v-expansion-panel-text class="expansion-panel__text">
+                                    <v-text-field label="کلمه عبور فعلی" v-model="currentPassword"
+                                        base-color="var(--color-primary-main)" color="var(--color-primary-main)"
+                                        variant="underlined"></v-text-field>
+                                    <v-text-field label="کلمه عبور جدید" v-model="newPassword"
+                                        base-color="var(--color-primary-main)" color="var(--color-primary-main)"
+                                        variant="underlined"></v-text-field>
+                                    <v-text-field label="تکرار کلمه عبور" v-model="newPasswordRepetition"
+                                        base-color="var(--color-primary-main)" color="var(--color-primary-main)"
+                                        variant="underlined"></v-text-field>
+                                    <BaseButton height="40px" background-color="var(--color-background-yellow)"
+                                        title="تغییر کلمه عبور" class="mt-2"></BaseButton>
+                                </v-expansion-panel-text>
                             </v-expansion-panel>
                         </v-expansion-panels>
                     </v-expansion-panel-text>
@@ -93,7 +140,7 @@ const logout = () => {
                     </v-expansion-panel-text>
                 </v-expansion-panel>
             </v-expansion-panels>
-        </div>
+        </div> -->
         <div class="profile__logout" @click="logout">
             <span>خروج از حساب کاربری</span>
             <img :src="logoutIcon">
@@ -111,6 +158,15 @@ const logout = () => {
     display: flex;
     flex-direction: column;
     gap: 20px;
+
+    &__card {
+        padding: 14px;
+        border-radius: var(--border-radius-primary);
+        background-color: var(--color-background-lighter);
+        border: 2px solid var(--color-background-lighter);
+        transition: all 2.4s ease;
+        font-size: .9rem;
+    }
 
     &__personal-info {
         margin-top: 2rem;
