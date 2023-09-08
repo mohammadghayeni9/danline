@@ -112,7 +112,7 @@ const goBack = () => router.back();
         <div class="profile__card">
             <backSVG class="back-svg" v-if="route.query.setting !== 'menu'" @click="goBack" />
             <component :is="activeComponent" />
-        </div>
+        </div> 
         <!-- <div class="profile__account">
             <v-expansion-panels v-model="accountPanel">
                 <v-expansion-panel elevation="0">
