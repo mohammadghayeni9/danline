@@ -6,9 +6,14 @@ import logoutIcon from "@/assets/images/logout.png"
 import BaseButton from "@/components/Base/BaseButton.vue"
 import MenuCardSetting from "@/components/settingCards/MenuCardSetting.vue";
 import AccountMenu from '@/components/settingCards/account/AccountMenu.vue';
+import ContactusCard from '@/components/settingCards/ContactusCard.vue'
 
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import AppSettingCard from '@/components/settingCards/AppSettingCard.vue';
+
+import backSVG from '@/components/svgs/back.svg';
+
 
 const username = ref(localStorage.getItem('username'));
 const temp = ref(null)
@@ -39,13 +44,13 @@ const activeComponent = computed(() => {
             return PhoneNumberForm;
 
         case 'app-setting':
-            return VerificationCodeForm;
+            return AppSettingCard;
 
         case 'contact-us':
-            return SendCode;
+            return ContactusCard;
 
         case 'help':
-            return ForgetPassword;
+            return ContactusCard;
 
         default:
             router.push({
@@ -63,6 +68,7 @@ const logout = () => {
     location.reload();
 }
 
+const goBack = () => router.back();
 </script>
 
 <template>
@@ -87,6 +93,7 @@ const logout = () => {
             </div>
         </div>
         <div class="profile__card">
+            <backSVG class="back-svg" v-if="route.query.setting !== 'menu'" @click="goBack" />
             <component :is="activeComponent" />
         </div>
         <!-- <div class="profile__account">
@@ -161,6 +168,7 @@ const logout = () => {
 
     &__card {
         padding: 14px;
+        position: relative;
         border-radius: var(--border-radius-primary);
         background-color: var(--color-background-lighter);
         border: 2px solid var(--color-background-lighter);
@@ -230,6 +238,16 @@ const logout = () => {
         img {
             max-width: 30px;
         }
+    }
+
+    .back-svg {
+        cursor: pointer;
+        margin-right: auto;
+        position: absolute;
+        left: 1rem;
+        top: 1rem;
+        scale: .8;
+        z-index: 20;
     }
 }
 </style>

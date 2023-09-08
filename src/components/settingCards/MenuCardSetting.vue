@@ -3,7 +3,6 @@ import { useRouter } from 'vue-router';
 
 const router = useRouter()
 const setQuery = (link) => {
-    console.log('kk');
     router.push({
         query: {
             setting: link

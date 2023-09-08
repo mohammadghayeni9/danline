@@ -1,6 +1,5 @@
 <script setup>
 import { useRouter } from 'vue-router'
-import backSVG from '@/components/svgs/back.svg';
 
 const router = useRouter();
 
@@ -13,12 +12,10 @@ const setQuery = (link) => {
     })
 }
 
-const goBack = () => router.back();
 </script>
 
 <template>
     <div class="account-menu">
-        <backSVG class="back-svg" @click="goBack" />
         <p class="account-menu__title">
             حساب کاربری
         </p>
@@ -62,15 +59,6 @@ const goBack = () => router.back();
             width: 100%;
             border-top: 1px solid var(--color-border-primary);
         }
-    }
-
-    .back-svg {
-        cursor: pointer;
-        margin-right: auto;
-        position: absolute;
-        left: 0;
-        scale: .8;
-        z-index: 20;
     }
 }
 </style>
