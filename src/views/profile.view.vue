@@ -2,6 +2,7 @@
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
 import placeholderImage from "@/assets/images/placeholder.png"
+import cameraImage from "@/assets/images/camera.png"
 import logoutIcon from "@/assets/images/logout.png"
 import BaseButton from "@/components/Base/BaseButton.vue"
 import MenuCardSetting from "@/components/settingCards/MenuCardSetting.vue";
@@ -62,6 +63,19 @@ const activeComponent = computed(() => {
     }
 });
 
+const imageFile = ref(null);
+const profileImageComputed = computed(() => imageFile.value || placeholderImage)
+
+const uploadImage = (e) => {
+    const file = e.target?.files?.[0]; 
+    if (file) {
+        const fileReader = new FileReader();
+        fileReader.readAsDataURL(file);
+        fileReader.addEventListener("load", function () {
+            imageFile.value = this.result;
+        }); 
+    }
+}
 
 const logout = () => {
     localStorage.clear();
@@ -77,7 +91,11 @@ const goBack = () => router.back();
         <HeaderPage />
         ‌<div class="profile__personal-info">
             <div class="profile__personal-info__image">
-                <img :src="placeholderImage" alt="">
+                <img :src="profileImageComputed" class="profile__personal-info__image--profile" alt="">
+                <label for="upload-image" class="profile__personal-info__image--upload">
+                    <img :src="cameraImage" alt="">
+                </label>
+                <input type="file" @change="uploadImage" hidden id="upload-image">
             </div>
             <div class="profile__personal-info__info">
                 <div class="profile__personal-info__info-name">محمد قاینی</div>
@@ -86,7 +104,6 @@ const goBack = () => router.back();
                         color="var(--color-primary-main)" variant="underlined" readonly></v-text-field>
                 </div>
                 <div class="profile__personal-info__info-bio">
-                    {{ temp }}
                     <div class="profile__personal-info__info-bio__title">بیوگرافی</div>
                     <div class="profile__personal-info__info-bio__text">استاد هیئت علمی دانشگاه فردوسی</div>
                 </div>
@@ -186,14 +203,23 @@ const goBack = () => router.back();
         &__image {
             border-radius: 50%;
             border: 8px solid var(--color-background-primary);
-            overflow: hidden;
+            position: relative;
 
-            img {
+            &--profile {
                 max-width: 125px;
                 max-height: 125px;
                 min-width: 125px;
                 min-height: 125px;
                 object-fit: cover;
+                border-radius: 50%;
+            }
+
+            &--upload {
+                position: absolute;
+                bottom: 8px;
+                right: 2px;
+                transform: scale(1.25);
+                cursor: pointer;
             }
         }
 
