@@ -16,14 +16,14 @@ const setQuery = (link) => {
         <button class="menu-card__link" @click="setQuery('account-menu')">
             حساب کاربری
         </button>
-        <div class="menu-card__line"></div>
+        <!-- <div class="menu-card__line"></div>
         <button class="menu-card__link" @click="setQuery('app-setting')">
             تنظیمات نرم‌افزار
-        </button>
-        <div class="menu-card__line"></div>
+        </button> -->
+        <!-- <div class="menu-card__line"></div>
         <button class="menu-card__link" @click="setQuery('help')">
             راهنما
-        </button>
+        </button> -->
         <div class="menu-card__line"></div>
         <button class="menu-card__link" @click="setQuery('contact-us')">
             ارتباط با ما
@@ -40,13 +40,14 @@ const setQuery = (link) => {
     &__link {
         width: 100%;
         text-align: start;
-        padding: 8px;
+        padding: 5px 10px;
         font-size: .9rem;
     }
 
     &__line {
         width: 100%;
         border-top: 1px solid var(--color-border-primary);
+        margin: 5px auto;
     }
 }
 </style>
