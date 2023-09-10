@@ -15,6 +15,8 @@ export const useAuthStore = defineStore({
 		universityList: null,
 		facultyList: null,
 		phoneNumber: null,
+		changePasswordData: null,
+		changePasswordError: null,
 	}),
 
 	actions: {
@@ -99,6 +101,16 @@ export const useAuthStore = defineStore({
 			} catch (error) {
 				console.log(error?.response);
 			}
-		}
+		},
+		async changePassword(password) {
+			try {
+				const response = await axios.post('/accounts/register/', {
+					password,
+				})
+				this.changePasswordData = response;
+			} catch (error) {
+				this.changePasswordError = error.response;
+			}
+		},
 	}
 })

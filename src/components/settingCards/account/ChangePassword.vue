@@ -1,16 +1,44 @@
 <script setup>
 import BaseButton from '@/components/Base/BaseButton.vue'
+import { ref } from "vue"
+import { useAuthStore } from '@/stores/auth.js';
+import { useToast } from 'vue-toastification';
 
-import { reactive, ref } from "vue"
-
-const appSetting = reactive({
-    notification: false,
-    darkMode: false,
-})
+const authStore = useAuthStore();
+const toast = useToast();
 
 const currentPassword = ref(null)
 const newPassword = ref(null)
 const newPasswordRepetition = ref(null)
+const loading = ref(false)
+
+const changePassword = () => {
+    if (!newPassword.value || !newPasswordRepetition.value) {
+        toast.error("کلمه عبور نمی‌تواند خالی باشد")
+        return;
+    }
+    if (newPassword.value == newPasswordRepetition.value) {
+        loading.value = true
+        authStore.changePassword(newPassword.value)
+            .then(() => {
+                console.log(authStore.changePasswordData, authStore.changePasswordError)
+                if (authStore.changePasswordData?.status == 200) {
+                    toast.success("کلمه عبور با موفقیت تغییر کرد")
+                    currentPassword.value = ""
+                    newPassword.value = ""
+                    newPasswordRepetition.value = ""
+                } else {
+                    toast.error("مشکلی رخ داده‌است لطفا دقایقی بعد مجدد تلاش نمایید")
+                }
+                loading.value = false;
+            })
+            .catch(() => {
+                loading.value = false;
+            })
+    } else {
+        toast.error("کلمات عبور وارد شده یکسان نیستند")
+    }
+}
 
 </script>
 
@@ -29,8 +57,8 @@ const newPasswordRepetition = ref(null)
             <v-text-field label="تکرار کلمه عبور جدید *" v-model="newPasswordRepetition"
                 base-color="var(--color-primary-main)" color="var(--color-primary-main)"
                 variant="underlined" type="password"></v-text-field>
-            <BaseButton class="change-password__form--btn" height="40px" background-color="var(--color-background-main)" color="var(--color-text-white)"
-                title="تغییر کلمه عبور"></BaseButton>
+            <BaseButton class="change-password__form--btn" height="40px" background-color="var(--color-background-secondary)" color="var(--color-text-primary)"
+                title="تغییر کلمه عبور" :isLoading="loading" @click="changePassword"></BaseButton>
         </div>
     </div>
 </template>
