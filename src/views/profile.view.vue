@@ -4,28 +4,20 @@ import Background from '@/components/background/Background.vue';
 import placeholderImage from "@/assets/images/placeholder.png"
 import cameraImage from "@/assets/images/camera.png"
 import logoutIcon from "@/assets/images/logout.png"
-import BaseButton from "@/components/Base/BaseButton.vue"
 import MenuCardSetting from "@/components/settingCards/MenuCardSetting.vue";
 import AccountMenu from '@/components/settingCards/account/AccountMenu.vue';
+import ProfileForm from '@/components/settingCards/account/ProfileForm.vue';
+import ChangePassword from '@/components/settingCards/account/ChangePassword.vue';
 import ContactusCard from '@/components/settingCards/ContactusCard.vue'
+import AppSettingCard from '@/components/settingCards/AppSettingCard.vue';
 
 import { computed, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import AppSettingCard from '@/components/settingCards/AppSettingCard.vue';
 
 import backSVG from '@/components/svgs/back.svg';
 
 
 const username = ref(localStorage.getItem('username'));
-const temp = ref(null)
-const accountPanel = ref(false);
-const passwordPanel = ref(false);
-const settingPanel = ref(false);
-const contactUsPanel = ref(false);
-
-const currentPassword = ref(null);
-const newPassword = ref(null);
-const newPasswordRepetition = ref(null);
 
 const router = useRouter();
 const route = useRoute();
@@ -39,19 +31,19 @@ const activeComponent = computed(() => {
             return AccountMenu;
 
         case 'account-profile':
-            return RegisterForm;
+            return ProfileForm;
 
         case 'account-change-password':
-            return PhoneNumberForm;
+            return ChangePassword;
 
-        case 'app-setting':
-            return AppSettingCard;
+        // case 'app-setting':
+        //     return AppSettingCard;
 
         case 'contact-us':
             return ContactusCard;
 
-        case 'help':
-            return ContactusCard;
+        // case 'help':
+        //     return ContactusCard;
 
         default:
             router.push({
@@ -98,73 +90,21 @@ const goBack = () => router.back();
                 <input type="file" @change="uploadImage" hidden id="upload-image">
             </div>
             <div class="profile__personal-info__info">
-                <div class="profile__personal-info__info-name">محمد قاینی</div>
-                <div class="profile__personal-info__info-id">
+                <div class="profile__personal-info__info--name">محمد قاینی</div>
+                <div class="profile__personal-info__info--id">
                     <v-text-field v-model="username" base-color="var(--color-primary-main)"
-                        color="var(--color-primary-main)" variant="underlined" readonly></v-text-field>
+                        color="var(--color-primary-main)" label="نام کاربری" variant="underlined" ></v-text-field>
                 </div>
-                <div class="profile__personal-info__info-bio">
+                <!-- <div class="profile__personal-info__info-bio">
                     <div class="profile__personal-info__info-bio__title">بیوگرافی</div>
                     <div class="profile__personal-info__info-bio__text">استاد هیئت علمی دانشگاه فردوسی</div>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="profile__card">
             <backSVG class="back-svg" v-if="route.query.setting !== 'menu'" @click="goBack" />
             <component :is="activeComponent" />
         </div> 
-        <!-- <div class="profile__account">
-            <v-expansion-panels v-model="accountPanel">
-                <v-expansion-panel elevation="0">
-                    <v-expansion-panel-title class="expansion-panel__title">حساب کاربری</v-expansion-panel-title>
-                    <v-expansion-panel-text class="expansion-panel__text">
-                        اطلاعات مربوط به حساب کاربری در اینجا قرار خواهد گرفت
-                    </v-expansion-panel-text>
-
-                    <v-expansion-panel-text class="expansion-panel__text">
-                        <v-expansion-panels v-model="passwordPanel">
-                            <v-expansion-panel>
-                                <v-expansion-panel-title class="expansion-panel__title">تغییر کلمه عبور
-                                </v-expansion-panel-title>
-                                <v-expansion-panel-text class="expansion-panel__text">
-                                    <v-text-field label="کلمه عبور فعلی" v-model="currentPassword"
-                                        base-color="var(--color-primary-main)" color="var(--color-primary-main)"
-                                        variant="underlined"></v-text-field>
-                                    <v-text-field label="کلمه عبور جدید" v-model="newPassword"
-                                        base-color="var(--color-primary-main)" color="var(--color-primary-main)"
-                                        variant="underlined"></v-text-field>
-                                    <v-text-field label="تکرار کلمه عبور" v-model="newPasswordRepetition"
-                                        base-color="var(--color-primary-main)" color="var(--color-primary-main)"
-                                        variant="underlined"></v-text-field>
-                                    <BaseButton height="40px" background-color="var(--color-background-yellow)"
-                                        title="تغییر کلمه عبور" class="mt-2"></BaseButton>
-                                </v-expansion-panel-text>
-                            </v-expansion-panel>
-                        </v-expansion-panels>
-                    </v-expansion-panel-text>
-                </v-expansion-panel>
-            </v-expansion-panels>
-        </div>
-        <div class="profile__setting">
-            <v-expansion-panels v-model="settingPanel">
-                <v-expansion-panel elevation="0">
-                    <v-expansion-panel-title class="expansion-panel__title">تنظیمات نرم‌افزار</v-expansion-panel-title>
-                    <v-expansion-panel-text class="expansion-panel__text">
-                        اطلاعات مربوط به تنظیمات نرم‌افزار در اینجا قرار خواهد گرفت
-                    </v-expansion-panel-text>
-                </v-expansion-panel>
-            </v-expansion-panels>
-        </div>
-        <div class="profile__contact-us">
-            <v-expansion-panels v-model="contactUsPanel">
-                <v-expansion-panel elevation="0">
-                    <v-expansion-panel-title class="expansion-panel__title">ارتباط با ما</v-expansion-panel-title>
-                    <v-expansion-panel-text class="expansion-panel__text">
-                        لطفا هرگونه نظر، انتقاد و پیشنهاد خود را برای ما به آدرس ایمیل danline@gmail.com ارسال نمایید.
-                    </v-expansion-panel-text>
-                </v-expansion-panel>
-            </v-expansion-panels>
-        </div> -->
         <div class="profile__logout" @click="logout">
             <span>خروج از حساب کاربری</span>
             <img :src="logoutIcon">
@@ -224,13 +164,17 @@ const goBack = () => router.back();
         }
 
         &__info {
+            flex-grow: 1;
+            padding: 0 20px 0 10px;
 
-            &-name {
-                margin-top: 1.5rem;
-                margin-bottom: -0.25rem;
+            &--name {
+                margin-top: 1.75rem;
+                margin-bottom: 0.75rem;
             }
 
-            &-id {}
+            &--id {
+                font-size: 0.85rem;
+            }
 
             &-bio {
                 margin-top: -0.75rem;

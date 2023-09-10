@@ -4,7 +4,6 @@ import { useRouter } from 'vue-router'
 const router = useRouter();
 
 const setQuery = (link) => {
-    console.log('kk');
     router.push({
         query: {
             setting: link
@@ -26,7 +25,7 @@ const setQuery = (link) => {
             </button>
             <div class="account-menu__links__line"></div>
             <button class="account-menu__links__link" @click="setQuery('account-change-password')">
-                تغییر رمز عبور
+                تغییر کلمه عبور
             </button>
         </div>
     </div>
@@ -58,6 +57,7 @@ const setQuery = (link) => {
         &__line {
             width: 100%;
             border-top: 1px solid var(--color-border-primary);
+            margin: 5px auto;
         }
     }
 }
