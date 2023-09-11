@@ -21,13 +21,15 @@ export const useAuthStore = defineStore({
 		uploadProfilePictureError: null,
 		userProfileData: null,
 		userProfileError: null,
+		forgetPasswordData: null,
+		forgetPasswordError: null
 	}),
 
 	actions: {
 		async login(username, password) {
+			this.loginData = null;
+			this.loginError = null;
 			try {
-				this.loginData = null;
-				this.loginError = null;
 				const response = await axios.post('/accounts/login/', {
 					username,
 					password
@@ -38,9 +40,9 @@ export const useAuthStore = defineStore({
 			}
 		},
 		async getVerifyCodeWitPhonehNumber(phoneNumber) {
+			this.otpCodeData = null;
+			this.otpCodeError = null;
 			try {
-				this.otpCodeData = null;
-				this.otpCodeError = null;
 				this.phoneNumber = phoneNumber;
 				const response = await axios.post('/accounts/otp/', {
 					receiver: phoneNumber,
@@ -51,9 +53,9 @@ export const useAuthStore = defineStore({
 			}
 		},
 		async getVerifyCode() {
+			this.otpCodeData = null;
+			this.otpCodeError = null;
 			try {
-				this.otpCodeData = null;
-				this.otpCodeError = null;
 				const response = await axios.post('/accounts/otp/', {
 					receiver: this.phoneNumber,
 				})
@@ -63,6 +65,8 @@ export const useAuthStore = defineStore({
 			}
 		},
 		async createUser(otpCode) {
+			this.creationUserData = null;
+			this.creationUserError = null;
 			try {
 				const response = await axios.post('/accounts/otp-create/', {
 					request_id: this.otpCodeData.data.data.request_id,
@@ -74,6 +78,8 @@ export const useAuthStore = defineStore({
 			}
 		},
 		async completeProfile(information) {
+			this.completionProfileData = null;
+			this.completionProfileError = null;
 			try {
 				const response = await axios.post('/accounts/register/', {
 					username: information.username,
@@ -107,6 +113,8 @@ export const useAuthStore = defineStore({
 			}
 		},
 		async changePassword(password) {
+			this.changePasswordData = null;
+			this.changePasswordError = null;
 			try {
 				const response = await axios.post('/accounts/register/', {
 					password,
@@ -117,6 +125,8 @@ export const useAuthStore = defineStore({
 			}
 		},
 		async uploadProfilePicture(picture) {
+			this.uploadProfilePictureData = null;
+			this.uploadProfilePictureError = null;
 			try {
 				const response = await axios.post('/accounts/register/', picture)
 				this.uploadProfilePictureData = response;
@@ -125,6 +135,8 @@ export const useAuthStore = defineStore({
 			}
 		},
 		async editProfile(information) {
+			this.completionProfileData = null;
+			this.completionProfileError = null;
 			try {
 				const response = await axios.post('/accounts/register/', {
 					first_name: information.firstName,
@@ -145,6 +157,18 @@ export const useAuthStore = defineStore({
 				this.userProfileData = response;
 			} catch (error) {
 				this.userProfileError = error.response;
+			}
+		},
+		async recoveryPassword(phoneNumber) {
+			this.forgetPasswordData = null;
+			this.forgetPasswordError = null;
+			try {
+				const response = await axios.post('/accounts/forget-password/', {
+					receiver: phoneNumber
+				})
+				this.forgetPasswordData = response;
+			} catch (error) {
+				this.forgetPasswordError = error.response;
 			}
 		},
 	}
