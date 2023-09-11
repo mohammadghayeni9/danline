@@ -1,7 +1,10 @@
 <script setup>
 import { toRefs, computed } from 'vue';
+import { useRouter } from 'vue-router';
 import apiConstants from '@/constants/api';
 import placeholderImage from "@/assets/images/placeholder.png"
+
+const router = useRouter()
 
 const props = defineProps({
     teacherCardData: {
@@ -13,10 +16,14 @@ const props = defineProps({
 const { teacherCardData } = toRefs(props)
 
 const pictureComputed = computed(() => (apiConstants.baseURL + teacherCardData.value?.picture) || placeholderImage)
+
+const goToTeacherPage = () => {
+    router.push("/teacher-evaluation/" + teacherCardData.value.id)
+}
 </script>
 
 <template>
-    <div class="similar-teacher-card">
+    <div class="similar-teacher-card" @click="goToTeacherPage">
         <div class="similar-teacher-card__image">
             <img :src="pictureComputed" alt="">
             <div class="similar-teacher-card__image--score">

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Profile from '@/components/profile/Profile.vue';
 import universitySVG from '@/components/svgs/university.svg';
@@ -71,8 +71,10 @@ const sendComment = () => {
 }
 
 onMounted(() => {
-    getTeacherDetail()
-    getTeacherComments()
+    watch(route, () => {
+        getTeacherDetail()
+        getTeacherComments()
+    }, { immediate: true })
 })
 
 </script>
