@@ -25,7 +25,10 @@ const panel = ref([]);
             <v-expansion-panel elevation="0" v-if="type === 'teacher'">
                 <v-expansion-panel-title class="expansion-panel__title">{{ title }}</v-expansion-panel-title>
                 <v-expansion-panel-text class="expansion-panel__text" v-if="information?.group">
-                    استاد گروه: {{ information.group }}
+                    دانشکده: {{ information.collage }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.group">
+                    گروه: {{ information.group }}
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="expansion-panel__text" v-if="information?.phone_number">
                     شماره دفتر: {{ information.phone_number }}

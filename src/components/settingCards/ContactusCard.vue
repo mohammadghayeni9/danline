@@ -1,9 +1,4 @@
 <script setup>
-import { reactive } from "vue"
-const appSetting = reactive({
-    notification: false,
-    darkMode: false,
-})
 </script>
 
 <template>
@@ -12,7 +7,7 @@ const appSetting = reactive({
             ارتباط با ما
         </p>
         <div class="contant-us__content">
-            لطفا هر گونه نظر، انتقاد و پیشنهاد خود را برای ما به آدرس ایمیل danline@gmail.com ارسال نمایید.
+            لطفا هر گونه نظر، انتقاد و پیشنهاد خود را برای ما به آدرس ایمیل danline.help@gmail.com ارسال نمایید.
         </div>
     </div>
 </template>

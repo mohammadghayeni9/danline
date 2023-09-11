@@ -1,6 +1,7 @@
 <script setup>
 import { toRefs, computed } from 'vue';
 import apiConstants from '@/constants/api';
+import placeholderImage from "@/assets/images/placeholder.png"
 
 const props = defineProps({
     teacherCardData: {
@@ -11,7 +12,7 @@ const props = defineProps({
 
 const { teacherCardData } = toRefs(props)
 
-const pictureComputed = computed(() => apiConstants.baseURL + teacherCardData.value?.picture)
+const pictureComputed = computed(() => (apiConstants.baseURL + teacherCardData.value?.picture) || placeholderImage)
 </script>
 
 <template>
@@ -19,7 +20,7 @@ const pictureComputed = computed(() => apiConstants.baseURL + teacherCardData.va
         <div class="similar-teacher-card__image">
             <img :src="pictureComputed" alt="">
             <div class="similar-teacher-card__image--score">
-                12
+                {{ teacherCardData.score }}
             </div>
         </div>
         <div class="similar-teacher-card__info-wrapper">

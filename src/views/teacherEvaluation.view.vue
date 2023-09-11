@@ -110,7 +110,7 @@ onMounted(() => {
                 <span v-else>ثبت دیدگاه</span>
             </button>
         </div>
-        <div class="teacher-evaluation__similar-teachers" v-if="teacherDetailComputed?.lngth">
+        <div class="teacher-evaluation__similar-teachers" v-if="teacherDetailComputed">
             <SimilarTeacherCard v-for="teacher in teacherDetailComputed.similar_master" :teacherCardData="teacher" />
         </div>
     </div>
