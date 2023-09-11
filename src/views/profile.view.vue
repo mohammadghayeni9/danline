@@ -9,16 +9,18 @@ import AccountMenu from '@/components/settingCards/account/AccountMenu.vue';
 import ProfileForm from '@/components/settingCards/account/ProfileForm.vue';
 import ChangePassword from '@/components/settingCards/account/ChangePassword.vue';
 import ContactusCard from '@/components/settingCards/ContactusCard.vue'
+import backSVG from '@/components/svgs/back.svg';
 import AppSettingCard from '@/components/settingCards/AppSettingCard.vue';
 
-import { computed, ref } from 'vue';
+import { useAuthStore } from '@/stores/auth.js';
+import { computed, ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-
-import backSVG from '@/components/svgs/back.svg';
-
+import { useToast } from 'vue-toastification';
 
 const username = ref(localStorage.getItem('username'));
 
+const authStore = useAuthStore();
+const toast = useToast();
 const router = useRouter();
 const route = useRoute();
 
@@ -57,15 +59,26 @@ const activeComponent = computed(() => {
 
 const imageFile = ref(null);
 const profileImageComputed = computed(() => imageFile.value || placeholderImage)
+const userProfile = computed(() => authStore.userProfileData?.data?.data?.information_of_user);
 
 const uploadImage = (e) => {
     const file = e.target?.files?.[0]; 
     if (file) {
-        const fileReader = new FileReader();
-        fileReader.readAsDataURL(file);
+        const fileReader = new FileReader()
+        const formData = new FormData()
+        formData.append(file.name, file)
+        fileReader.readAsDataURL(file)
         fileReader.addEventListener("load", function () {
-            imageFile.value = this.result;
-        }); 
+            imageFile.value = this.result
+            authStore.uploadProfilePicture(this.result)
+        })
+        // authStore.uploadProfilePicture(imageFile.value)
+        //     .then(() => {
+        //         toast.success("picture ok")
+        //     })
+        //     .catch(() => {
+        //         toast.error("picture nok")
+        //     })
     }
 }
 
@@ -75,6 +88,18 @@ const logout = () => {
 }
 
 const goBack = () => router.back();
+
+const fullnameComputed = computed(() => {
+    if (!userProfile.value?.first_name && !userProfile.value?.last_name) {
+        return 'بدون نام';
+    } else {
+        return (userProfile.value?.first_name ?? '') + " " + (userProfile.value?.last_name ?? ''); 
+    }
+})
+ 
+onMounted(() => {
+    authStore.getUserProfile();
+})
 </script>
 
 <template>
@@ -90,7 +115,7 @@ const goBack = () => router.back();
                 <input type="file" @change="uploadImage" hidden id="upload-image">
             </div>
             <div class="profile__personal-info__info">
-                <div class="profile__personal-info__info--name">محمد قاینی</div>
+                <div class="profile__personal-info__info--name">{{ fullnameComputed }}</div>
                 <div class="profile__personal-info__info--id">
                     <v-text-field v-model="username" base-color="var(--color-primary-main)"
                         color="var(--color-primary-main)" label="نام کاربری" variant="underlined" ></v-text-field>
@@ -156,10 +181,11 @@ const goBack = () => router.back();
 
             &--upload {
                 position: absolute;
-                bottom: 8px;
-                right: 2px;
+                bottom: -2px;
+                right: -8px;
                 transform: scale(1.25);
                 cursor: pointer;
+                padding: 10px;
             }
         }
 

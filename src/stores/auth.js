@@ -17,6 +17,10 @@ export const useAuthStore = defineStore({
 		phoneNumber: null,
 		changePasswordData: null,
 		changePasswordError: null,
+		uploadProfilePictureData: null,
+		uploadProfilePictureError: null,
+		userProfileData: null,
+		userProfileError: null,
 	}),
 
 	actions: {
@@ -110,6 +114,39 @@ export const useAuthStore = defineStore({
 				this.changePasswordData = response;
 			} catch (error) {
 				this.changePasswordError = error.response;
+			}
+		},
+		async uploadProfilePicture(picture) {
+			try {
+				const response = await axios.post('/accounts/register/', {
+					picture
+				}) 
+				this.uploadProfilePictureData = response;
+			} catch (error) {
+				this.uploadProfilePictureError = error.response;
+			}
+		},
+		async editProfile(information) {
+			try {
+				const response = await axios.post('/accounts/register/', {
+					first_name: information.firstName,
+					last_name: information.lastName,
+					gender: information.gender,
+					birthday: information.birthdate,
+					university: information.university,
+					collage: information.faculty,
+				})
+				this.completionProfileData = response;
+			} catch (error) {
+				this.completionProfileError = error.response;
+			}
+		},
+		async getUserProfile() {
+			try {
+				const response = await axios.post('/accounts/user-profile/')
+				this.userProfileData = response;
+			} catch (error) {
+				this.userProfileError = error.response;
 			}
 		},
 	}
