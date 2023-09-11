@@ -118,9 +118,7 @@ export const useAuthStore = defineStore({
 		},
 		async uploadProfilePicture(picture) {
 			try {
-				const response = await axios.post('/accounts/register/', {
-					picture
-				}) 
+				const response = await axios.post('/accounts/register/', picture)
 				this.uploadProfilePictureData = response;
 			} catch (error) {
 				this.uploadProfilePictureError = error.response;

@@ -58,27 +58,31 @@ const activeComponent = computed(() => {
 });
 
 const imageFile = ref(null);
-const profileImageComputed = computed(() => imageFile.value || placeholderImage)
+const profileImageComputed = computed(() => imageFile.value || localStorage.getItem("image") || placeholderImage)
 const userProfile = computed(() => authStore.userProfileData?.data?.data?.information_of_user);
 
 const uploadImage = (e) => {
     const file = e.target?.files?.[0]; 
     if (file) {
-        const fileReader = new FileReader()
         const formData = new FormData()
         formData.append(file.name, file)
+        authStore.uploadProfilePicture(formData)
+        .then(() => {
+            if (authStore.uploadProfilePictureData?.status == 200) {
+                toast.success("عکس با موفقیت بارگذاری شد")
+            } else {
+                toast.error("مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید")
+            }
+        })
+        .catch(() => {
+            toast.error("مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید")
+        })
+        const fileReader = new FileReader()
         fileReader.readAsDataURL(file)
         fileReader.addEventListener("load", function () {
             imageFile.value = this.result
-            authStore.uploadProfilePicture(this.result)
+            localStorage.setItem("image", this.result)
         })
-        // authStore.uploadProfilePicture(imageFile.value)
-        //     .then(() => {
-        //         toast.success("picture ok")
-        //     })
-        //     .catch(() => {
-        //         toast.error("picture nok")
-        //     })
     }
 }
 
@@ -118,7 +122,7 @@ onMounted(() => {
                 <div class="profile__personal-info__info--name">{{ fullnameComputed }}</div>
                 <div class="profile__personal-info__info--id">
                     <v-text-field v-model="username" base-color="var(--color-primary-main)"
-                        color="var(--color-primary-main)" label="نام کاربری" variant="underlined" ></v-text-field>
+                        color="var(--color-primary-main)" label="نام کاربری" variant="underlined" readonly ></v-text-field>
                 </div>
                 <!-- <div class="profile__personal-info__info-bio">
                     <div class="profile__personal-info__info-bio__title">بیوگرافی</div>
