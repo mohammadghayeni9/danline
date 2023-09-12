@@ -39,5 +39,15 @@ export const useNewsStore = defineStore({
 				console.log(error.response);
 			}
 		},
+		async removeFeedbackNews(newsId) {
+			try {
+				const response = await axios.post('/connection/like-dislike/', {
+					notifications: newsId
+				})
+				this.newsFeedback = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
 	}
 })

@@ -28,7 +28,7 @@ const isDislikedComputed = computed(() => commentCardData.value?.feedback?.me ==
 const feedbackComment = (feedbackType) => {
     if (feedbackType == 'L') {
         if (isLikedComputed.value) {
-            teacherStore.feedbackComment(commentCardData.value.id, 'N').
+            teacherStore.removeFeedbackComment(commentCardData.value.id).
                 then(() => teacherStore.getTeacherComments(route.params.id))
         } else {
             teacherStore.feedbackComment(commentCardData.value.id, 'L').
@@ -36,7 +36,7 @@ const feedbackComment = (feedbackType) => {
         }
     } else if (feedbackType == 'D') {
         if (isDislikedComputed.value) {
-            teacherStore.feedbackComment(commentCardData.value.id, 'N').
+            teacherStore.removeFeedbackComment(commentCardData.value.id).
                 then(() => teacherStore.getTeacherComments(route.params.id))
         } else {
             teacherStore.feedbackComment(commentCardData.value.id, 'D').

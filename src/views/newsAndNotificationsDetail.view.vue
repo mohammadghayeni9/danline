@@ -38,7 +38,7 @@ const isDislikedComputed = computed(() => newsDetailComputed.value?.feedback?.me
 const feedbackNews = (feedbackType) => {
     if (feedbackType == 'L') {
         if (isLikedComputed.value) {
-            newsStore.feedbackNews(newsDetailComputed.value.id, 'N').
+            newsStore.removeFeedbackNews(newsDetailComputed.value.id).
                 then(() => getNewsDetail(route.params.id))
         } else {
             newsStore.feedbackNews(newsDetailComputed.value.id, 'L').
@@ -46,7 +46,7 @@ const feedbackNews = (feedbackType) => {
         }
     } else if (feedbackType == 'D') {
         if (isDislikedComputed.value) {
-            newsStore.feedbackNews(newsDetailComputed.value.id, 'N').
+            newsStore.removeFeedbackNews(newsDetailComputed.value.id).
                 then(() => getNewsDetail(route.params.id))
         } else {
             newsStore.feedbackNews(newsDetailComputed.value.id, 'D').

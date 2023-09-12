@@ -83,5 +83,15 @@ export const useTeacherStore = defineStore({
 				console.log(error.response);
 			}
 		},
+		async removeFeedbackComment(commentId) {
+			try {
+				const response = await axios.post('/master/like-dislike/', {
+					comment: commentId
+				})
+				this.commentFeedback = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
 	}
 })
