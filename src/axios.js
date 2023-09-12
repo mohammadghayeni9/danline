@@ -20,7 +20,7 @@ instance.interceptors.response.use((response) => {
     return response;
 }, function (error) {
     if (error.response.status === 401) {
-        if (!error.request.responseURL.includes('account')) {
+        if (!error.request.responseURL.includes('login')) {
             toast.error('توکن شما منقضی شده است لطفا مجدد وارد شوید')
             localStorage.clear();
             setTimeout(() => {
