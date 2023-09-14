@@ -64,7 +64,7 @@ onMounted(() => {
 <template>
     <div class="books">
         <Background />
-        <HeaderPage :searchInput="true" :image="basketIcon" :action="() => bookStore.basketIsVisible = true" />
+        <HeaderPage :searchInput="false" :image="basketIcon" :action="() => bookStore.basketIsVisible = true" />
         <div class="books_wrapper">
             <component :is="activePageType"></component>
         </div>

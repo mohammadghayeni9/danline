@@ -36,7 +36,7 @@ onMounted(() => {
 <template>
     <div class="teacher-evaluation-comments">
         <Background />
-        <HeaderPage :searchInput="true" />
+        <HeaderPage :searchInput="false" />
         <div class="teacher-evaluation-comments__comments">
             <div class="teacher-evaluation-comments__comments-title">
                 <img :src="commentIcon">
