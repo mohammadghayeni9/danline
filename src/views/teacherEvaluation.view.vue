@@ -36,35 +36,34 @@ const getTeacherDetail = () => {
 
 const getTeacherComments = () => {
     try {
-        commentsLoading.value = true;
+        commentsLoading.value = true
         teacherStore.getTeacherComments(route.params.id).
             then(() => commentsLoading.value = false).
-            catch(() => commentsLoading.value = false);
+            catch(() => commentsLoading.value = false)
     } catch (error) {
         commentsLoading.value = false
-        console.log(error.response);
+        console.log(error.response)
     }
 }
 
 const sendComment = () => {
     if (newCommentText.value) {
         try {
-        commentLoading.value = true;
-        teacherStore.sendComment(route.params.id, newCommentText.value).
-            then(() => {
-                if (teacherStore.teacherComment?.status == 200) {
-                    teacherStore.getTeacherComments(route.params.id)
-                    commentLoading.value = false
-                    newCommentText.value = ""
-                    toast.success('دیدگاه شما با موفقیت ثبت شد')
-                }
-            }).
-            catch(() => commentLoading.value = false)
-    } catch (error) {
-        commentLoading.value = false
-        newCommentText.value = ""
-        console.log(error.response);
-    }
+            commentLoading.value = true;
+            teacherStore.sendComment(route.params.id, newCommentText.value).
+                then(() => {
+                    if (teacherStore.teacherComment?.status == 200) {
+                        teacherStore.getTeacherComments(route.params.id)
+                        commentLoading.value = false
+                        newCommentText.value = ""
+                        toast.success('دیدگاه شما با موفقیت ثبت شد')
+                    }
+                }).
+                catch(() => commentLoading.value = false)
+        } catch (error) {
+            commentLoading.value = false
+            console.log(error.response);
+        }
     } else {
         toast.error('دیدگاهی وارد نشده')
     }

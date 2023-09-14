@@ -22,12 +22,22 @@ const props = defineProps({
     action: {
         type: Function
     },
+    backUrl: {
+        type: String,
+        default: null
+    }
 });
 
-const { backBtn, searchInput, image, text, action } = toRefs(props);
+const { backBtn, searchInput, image, text, action, backUrl } = toRefs(props);
 
 const router = useRouter();
-const goBack = () => router.back();
+const goBack = () => {
+    if (backUrl.value) {
+        router.push(backUrl.value)
+    } else {
+        router.back()
+    }
+}
 </script>
 
 <template>

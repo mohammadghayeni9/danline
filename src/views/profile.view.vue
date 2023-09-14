@@ -109,7 +109,7 @@ onMounted(() => {
 <template>
     <div class="profile">
         <Background />
-        <HeaderPage />
+        <HeaderPage back-url="/" />
         ‌<div class="profile__personal-info">
             <div class="profile__personal-info__image">
                 <img :src="profileImageComputed" class="profile__personal-info__image--profile" alt="">
