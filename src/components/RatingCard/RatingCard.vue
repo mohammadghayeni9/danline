@@ -86,10 +86,13 @@ onMounted(() => {
                 <div class="rating-card__tate-title">{{ item.name }}</div>
                 <v-rating half-increments density="comfortable" v-model="item.score" :readonly="!isRating" size="small" color="var(--color-background-yellow)" dir="ltr" />
             </div>
-            <div class="d-flex justify-center align-center pt-4 px-2" v-if="isRating">
+            <div class="d-flex justify-end align-center pt-4 px-1" v-if="isRating">
+                <div class="cancel-comment-button" @click="() => { isRating = false }">
+                    <span>لغو</span>
+                </div>
                 <div class="complete-comment-button" @click="evalTeacher">
                     <loadingDots v-if="loading" />
-                    <img src="../../assets/icons/tik_icon__ratingCard.png" v-else class="tik-img-black" alt="" >
+                    <span v-else>تایید</span>
                 </div>
             </div>
             <div class="d-flex justify-space-between align-center pt-4 px-2" v-else>
@@ -160,24 +163,37 @@ onMounted(() => {
 
     .complete-comment-button {
         background-color: var(--color-background-green);
+        color: var(--color-text-white);
         border-radius: 15px;
         box-shadow: var(--box-shadow-primary);
-        padding: 0.5rem 2.25rem;
-        max-height: 40px;
-        min-height: 40px;
-        min-width: 85px;
-        font-size: .7rem;
+        font-size: .75rem;
         cursor: pointer;
-        position: relative;
-
-        .tik-img-black {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            margin: auto;
-        }
+        min-width: 70px;
+        max-width: 70px;
+        min-height: 36px;
+        max-height: 36px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .cancel-comment-button {
+        background-color: var(--color-background-primary);
+        color: var(--color-background-red);
+        border: 1px solid var(--color-background-red);
+        border-radius: 15px;
+        box-shadow: var(--box-shadow-primary);
+        font-size: .75rem;
+        cursor: pointer;
+        min-width: 70px;
+        max-width: 70px;
+        min-height: 36px;
+        max-height: 36px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-left: 12px;
     }
 }
 </style>
