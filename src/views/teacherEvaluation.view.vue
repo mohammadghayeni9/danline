@@ -72,8 +72,15 @@ const sendComment = () => {
 
 onMounted(() => {
     watch(route, () => {
-        getTeacherDetail()
-        getTeacherComments()
+        if (route.name == "teacher-evaluation") {
+            getTeacherDetail()
+            getTeacherComments()
+        }
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'smooth'
+        })
     }, { immediate: true })
 })
 
