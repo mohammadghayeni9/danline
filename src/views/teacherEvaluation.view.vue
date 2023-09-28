@@ -88,7 +88,7 @@ onMounted(() => {
 <template>
     <div class="teacher-evaluation">
         <Background />
-        <HeaderPage :searchInput="false" />
+        <HeaderPage :searchInput="false" back-url="/teacher-search" />
         <Profile class="teacher-evaluation__profile" :profileData="teacherDetailComputed" :icon="universitySVG" />
         <PersonalInfo :information="teacherDetailComputed" title="اطلاعات فردی" />
         <div class="mt-4" v-if="teacherDetailComputed && teacherDetailComputed.items_eval?.length">
