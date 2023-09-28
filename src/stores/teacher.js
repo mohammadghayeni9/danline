@@ -10,7 +10,8 @@ export const useTeacherStore = defineStore({
 		teacherComment: null,
 		evalItems: [],
 		teacherEval: null,
-		commentFeedback: null
+		commentFeedback: null,
+		searchInputValue: null,
 	}),
 
 	actions: {

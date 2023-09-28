@@ -8,7 +8,7 @@ import BaseButton from '@/components/Base/BaseButton.vue';
 import loadingDots from '@/components/loadingDots.vue';
 import { useRouter } from 'vue-router';
 import { useTeacherStore } from '@/stores/teacher'
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const router = useRouter();
 const teacherStore = useTeacherStore();
@@ -25,6 +25,7 @@ const searchTeachers = async () => {
     try {
         loading.value = true
         activeSearch.value = true
+        teacherStore.searchInputValue = searchInputValue.value;
         teacherStore.searchTeachers(searchInputValue.value).
             then(() => {
                 loading.value = false
@@ -34,6 +35,13 @@ const searchTeachers = async () => {
         loading.value = false
     }
 }
+
+onMounted(() => {
+    if (teacherStore.searchInputValue) {
+        activeSearch.value = true
+        searchInputValue.value = teacherStore.searchInputValue
+    }
+})
 
 </script>
 
