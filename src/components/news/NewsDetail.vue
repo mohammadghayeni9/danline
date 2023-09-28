@@ -13,7 +13,7 @@ const props = defineProps({
 
 const { newsCardData } = toRefs(props);
 
-const imageComputed = computed(() => (apiConstants.baseURL + newsCardData.value.picture) || placeholder)
+const imageComputed = computed(() => (newsCardData.value?.picture ? apiConstants.baseURL + newsCardData.value.picture : placeholder))
 
 const relativeDateRef = ref('')
 
