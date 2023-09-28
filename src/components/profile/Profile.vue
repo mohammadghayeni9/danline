@@ -1,6 +1,7 @@
 <script setup>
 import { computed, toRefs } from 'vue';
 import apiConstants from '@/constants/api';
+import placeholderImage from "@/assets/images/placeholder.png"
 
 const props = defineProps({
     profileData: {
@@ -11,7 +12,13 @@ const props = defineProps({
 
 const { profileData } = toRefs(props);
 
-const profileImageComputed = computed(() => apiConstants.baseURL + profileData.value?.picture)
+const profileImageComputed = computed(() => {
+    if (profileData.value?.picture) {
+        return apiConstants.baseURL + profileData.value?.picture
+    } else {
+        return placeholderImage
+    }
+})
 const averageScoreComputed = computed(() => profileData.value?.score)
 </script>
 
@@ -45,6 +52,7 @@ const averageScoreComputed = computed(() => profileData.value?.score)
         min-height: 120px;
         max-width: 120px;
         max-height: 120px;
+        box-shadow: var(--box-shadow-secondary);
 
         img {
             min-width: 110px;

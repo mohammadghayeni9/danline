@@ -1,6 +1,7 @@
 <script setup>
 import { toRefs, computed } from 'vue';
 import apiConstants from '@/constants/api';
+import placeholderImage from "@/assets/images/placeholder.png"
 
 const props = defineProps({
     teacherCardData: {
@@ -11,7 +12,13 @@ const props = defineProps({
 
 const { teacherCardData } = toRefs(props)
 
-const pictureComputed = computed(() => apiConstants.baseURL + teacherCardData.value?.picture)
+const pictureComputed = computed(() => {
+    if (teacherCardData.value?.picture) {
+        return apiConstants.baseURL + teacherCardData.value?.picture
+    } else {
+        return placeholderImage
+    }
+})
 </script>
 
 <template>

@@ -15,7 +15,13 @@ const props = defineProps({
 
 const { teacherCardData } = toRefs(props)
 
-const pictureComputed = computed(() => (apiConstants.baseURL + teacherCardData.value?.picture) || placeholderImage)
+const pictureComputed = computed(() => {
+    if (teacherCardData.value?.picture) {
+        return apiConstants.baseURL + teacherCardData.value?.picture
+    } else {
+        return placeholderImage
+    }
+})
 
 const goToTeacherPage = () => {
     router.push("/teacher-evaluation/" + teacherCardData.value.id)
