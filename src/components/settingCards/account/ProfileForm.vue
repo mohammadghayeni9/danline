@@ -3,9 +3,11 @@ import BaseButton from '@/components/Base/BaseButton.vue'
 import { useAuthStore } from '@/stores/auth.js';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useToast } from 'vue-toastification';
+import { useRouter } from 'vue-router';
 
 const authStore = useAuthStore();
 const toast = useToast();
+const router = useRouter();
 
 const loading = ref(false);
 const universityList = computed(() => authStore.universityList?.data?.data?.universities);
@@ -41,6 +43,11 @@ const editProfile = () => {
                 if (authStore.completionProfileData?.status == 200) {
                     authStore.getUserProfile()
                     toast.success("پروفایل با موفقیت ویرایش شد")
+                    router.push({
+                        query: {
+                            setting: 'account-menu'
+                        }
+                    });
                 } else {
                     toast.error("مشکلی رخ داده است لطفا دقایقی بعد تلاش کنید")
                 }

@@ -128,7 +128,11 @@ export const useAuthStore = defineStore({
 			this.uploadProfilePictureData = null;
 			this.uploadProfilePictureError = null;
 			try {
-				const response = await axios.post('/accounts/register/', picture)
+				const response = await axios.post('/accounts/register/', picture, {
+					headers: {
+					  'Content-Type': 'multipart/form-data'
+					}
+				})
 				this.uploadProfilePictureData = response;
 			} catch (error) {
 				this.uploadProfilePictureError = error.response;
