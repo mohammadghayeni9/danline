@@ -59,7 +59,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     </div>
                     <img :src="newsImage">
                 </router-link>
-                <router-link to="/" class="home-tiles__wrapper__tile item4">
+                <router-link to="/book-search" class="home-tiles__wrapper__tile item4">
                     <span>کتاب و جزوه</span>
                     <img :src="bookImage">
                 </router-link>
@@ -234,8 +234,8 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     color: var(--color-text-white);
                     display: flex;
                     align-items: center;
-                    filter: grayscale(100%);
-                    pointer-events: none;
+                    // filter: grayscale(100%);
+                    // pointer-events: none;
 
                     img {
                         max-width: 150px;
