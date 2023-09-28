@@ -1,7 +1,10 @@
 <script setup>
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth.js';
 
 const router = useRouter();
+const authStore = useAuthStore();
 
 const setQuery = (link) => {
     router.push({
@@ -11,6 +14,19 @@ const setQuery = (link) => {
     })
 }
 
+const userProfile = computed(() => authStore.userProfileData?.data?.data?.information_of_user);
+const isProfileComplete = computed(()=> {
+    if (userProfile.value) {
+        if (userProfile.value?.birthday && userProfile.value?.collage && userProfile.value?.first_name
+            && userProfile.value?.last_name && userProfile.value?.gender && userProfile.value?.university
+        ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+})
 </script>
 
 <template>
@@ -20,7 +36,7 @@ const setQuery = (link) => {
         </p>
 
         <div class="account-menu__links">
-            <button class="account-menu__links__link" @click="setQuery('account-profile')">
+            <button class="account-menu__links__link" :class="{ 'completed': isProfileComplete }" @click="setQuery('account-profile')">
                 تکمیل پروفایل
             </button>
             <div class="account-menu__links__line"></div>
@@ -52,6 +68,11 @@ const setQuery = (link) => {
             font-size: .75rem;
             padding-top: 6px;
             padding-bottom: 6px;
+        }
+
+        .completed {
+            color: var(--color-background-green);
+            font-weight: bold;
         }
 
         &__line {
