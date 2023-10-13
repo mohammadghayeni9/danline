@@ -1,23 +1,23 @@
 <script setup>
-import HeaderPage from '@/components/header/HeaderPage.vue';
-import Background from '@/components/background/Background.vue';
-import mainLogoSVG from '@/components/svgs/main-logo.svg';
-import BaseSearch from '@/components/Base/BaseSearch.vue';
-import SearchBook from '@/components/tab/SearchBook.vue';
-import BaseButton from '@/components/Base/BaseButton.vue';
-import SearchTypes from '@/components/tab/SearchTypes.vue';
-import ResultSearchCard from '@/components/book/ResultSearchCard.vue';
-import loadingDots from '@/components/loadingDots.vue';
-import { computed, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import HeaderPage from '@/components/header/HeaderPage.vue'
+import Background from '@/components/background/Background.vue'
+import mainLogoSVG from '@/components/svgs/main-logo.svg'
+import BaseSearch from '@/components/Base/BaseSearch.vue'
+import SearchBook from '@/components/tab/SearchBook.vue'
+import BaseButton from '@/components/Base/BaseButton.vue'
+import SearchTypes from '@/components/tab/SearchTypes.vue'
+import ResultSearchCard from '@/components/book/ResultSearchCard.vue'
+import loadingDots from '@/components/loadingDots.vue'
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { useBookStore } from '@/stores/book'
 
-const router = useRouter();
-const bookStore = useBookStore();
+const router = useRouter()
+const bookStore = useBookStore()
 
-const searchInputValue = ref(null);
-const activeSearch = ref(false);
-const loading = ref(false);
+const searchInputValue = ref(null)
+const activeSearch = ref(false)
+const loading = ref(false)
 const searchBooksResultComputed = computed(() => bookStore.searchBooksResult?.data)
 
 const goToDetailPageWithIdAndType = (id, key) => {
@@ -34,7 +34,6 @@ const searchBooks = async () => {
                 loading.value = false
             }).catch(() => loading.value = false)
     } catch (error) {
-        console.log(error.response);
         loading.value = false
     }
 }
@@ -84,7 +83,7 @@ const computeBookTypeByKey = (key) => {
                 <ResultSearchCard v-for="book in searchBooksResultFilteredComputed" :bookCardData="book" class="mb-3"
                     @click="goToDetailPageWithIdAndType(book.id, book.kind)" />
             </div>
-            <div class="text-center" v-else>کتاب مورد نظر یافت نشد</div>
+            <div class="text-center" v-else>موردی یافت نشد</div>
         </div>
     </div>
 </template>
