@@ -1,5 +1,4 @@
 <script setup>
-import { useRouter } from 'vue-router'
 import logoHome from '@/assets/images/logo-home.png'
 import sliderImage1 from '@/assets/images/slider/1.jpg'
 import sliderImage2 from '@/assets/images/slider/2.jpg'
@@ -11,11 +10,15 @@ import answerImage from '@/assets/images/dashboard/answer.png'
 import bookImage from '@/assets/images/dashboard/book.png'
 import questionnaireImage from '@/assets/images/dashboard/questionnaire.png'
 import { computed, ref } from 'vue'
+import { useToast } from 'vue-toastification'
 
-const router = useRouter();
+const toast = useToast();
 const sliderImages = ref([sliderImage1, sliderImage2, sliderImage3, sliderImage4])
-
 const usernameComputed = computed(() => localStorage.getItem("username"))
+
+const showToastForDisableItems = () => {
+    toast.info("این بخش غیرفعال می‌باشد و به زودی فعال خواهد شد")
+}
 </script>
 
 <template>
@@ -48,7 +51,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                         ارزشیابی اساتید
                     </span>
                 </router-link>
-                <router-link to="/" class="home-tiles__wrapper__tile item2">
+                <router-link to="/" @click="showToastForDisableItems" class="home-tiles__wrapper__tile item2">
                     <span>پرسشنامه</span>
                     <img :src="questionnaireImage">
                 </router-link>
@@ -63,7 +66,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     <span>کتاب و جزوه</span>
                     <img :src="bookImage">
                 </router-link>
-                <router-link to="/" class="home-tiles__wrapper__tile item5">
+                <router-link to="/" @click="showToastForDisableItems" class="home-tiles__wrapper__tile item5">
                     <img :src="answerImage">
                     <div class="item5-text">
                         <span>پرسش</span>
@@ -156,6 +159,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                 box-shadow: var(--box-shadow-primary);
                 cursor: pointer;
                 font-weight: bold;
+                user-select: none;
 
                 &.item1 {
                     grid-area: teacher;
@@ -188,7 +192,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     justify-content: space-between;
                     font-size: 1rem;
                     filter: grayscale(100%);
-                    pointer-events: none;
+                    // pointer-events: none;
 
                     img {
                         max-width: 46px;
@@ -260,7 +264,7 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
                     justify-content: space-evenly;
                     align-items: center;
                     filter: grayscale(100%);
-                    pointer-events: none;
+                    // pointer-events: none;
 
                     img {
                         margin-top: -12px;
