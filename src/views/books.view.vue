@@ -52,19 +52,17 @@ const getSubjectDetail = async () => {
     }
 }
 
-
 onMounted(() => {
     getBookDetail()
     getWriterDetail()
     getSubjectDetail()
 })
-
 </script>
 
 <template>
     <div class="books">
         <Background />
-        <HeaderPage :searchInput="false" :image="basketIcon" :action="() => bookStore.basketIsVisible = true" />
+        <HeaderPage :searchInput="false" back-url="/book-search" :image="basketIcon" :action="() => bookStore.basketIsVisible = true" />
         <div class="books_wrapper">
             <component :is="activePageType"></component>
         </div>

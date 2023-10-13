@@ -1,6 +1,12 @@
 <script setup>
 import { toRefs } from 'vue';
+import { useBookStore } from '@/stores/book.js'
+import { useRouter, useRoute } from 'vue-router'
 import apiConstants from '@/constants/api';
+
+const bookStore = useBookStore();
+const router = useRouter()
+const route = useRoute()
 
 const props = defineProps({
     books: {
@@ -12,13 +18,20 @@ const props = defineProps({
 
 const { books, title } = toRefs(props)
 
+const goToBookPage = async (id) => {
+    await router.push({ name: 'book', params: { id }, query: { type: 'book' } })
+    bookStore.getBookDetail(route.params.id)
+    bookStore.getWriterDetail(route.params.id)
+    bookStore.getSubjectDetail(route.params.id)
+}
+
 </script>
 
 <template>
     <div class="book-list">
         <p class="book-list_title">{{ title }}</p>
         <div class="book-list_slider">
-            <div v-for="book in books" class="book-list_slider_item">
+            <div @click="goToBookPage(book.id)" v-for="book in books" class="book-list_slider_item">
                 <img class="book-list_slider_item_img" :src="apiConstants.baseURL + book?.pictures[0]">
             </div>
         </div>
@@ -40,7 +53,7 @@ const { books, title } = toRefs(props)
        
 
         &_item {
-
+            cursor: pointer;
 
             &_img {
                 width: 105px;

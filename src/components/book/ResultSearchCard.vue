@@ -27,8 +27,7 @@ const bookCardIconComputed = computed(() => {
         default:
             return bookIcon
     }
-});
-
+})
 
 </script>
 

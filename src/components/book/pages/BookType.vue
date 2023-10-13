@@ -14,6 +14,8 @@ const toast = useToast();
 const bookDetailComputed = computed(() => bookStore.bookDetail?.data?.data?.book)
 const writerBooksComputed = computed(() => bookStore.writerDetail?.data?.data?.books)
 const subjectBooksComputed = computed(() => bookStore.subjectDetail?.data?.data?.books)
+const writerBooksFilteredComputed = computed(() => writerBooksComputed.value?.filter((book) => book.id != bookDetailComputed.value.id))
+const subjectBooksFilteredComputed = computed(() => subjectBooksComputed.value?.filter((book) => book.id != bookDetailComputed.value.id))
 const bookImageComputed = computed(() => apiConstants.baseURL + bookDetailComputed.value?.pictures[0])
 
 const addBookToBuyBasket = () => {
@@ -56,8 +58,8 @@ onMounted(() => {
                 <img :src="basketIcon" alt="">
             </div>
         </div>
-        <BookList title="از همین نویسنده" :books="writerBooksComputed"></BookList>
-        <BookList title="با همین موضوع" :books="subjectBooksComputed"></BookList>
+        <BookList title="از همین نویسنده" v-if="writerBooksFilteredComputed?.length" :books="writerBooksFilteredComputed"></BookList>
+        <BookList title="با همین موضوع" v-if="subjectBooksFilteredComputed?.length" :books="subjectBooksFilteredComputed"></BookList>
     </div>
 </template>
 
