@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 
-const emmits = defineEmits({
+const emit = defineEmits({
     bookSearchType: String,
 })
 
@@ -9,7 +9,7 @@ const searchType = ref('all')
 
 const changeTab = (value) => {
     searchType.value = value;
-    emmits('bookSearchType', value)
+    emit('bookSearchType', value)
 }
 
 </script>
@@ -64,6 +64,7 @@ const changeTab = (value) => {
             border: 1px solid #D9D9D9;
             box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
             color: #B6B397;
+            user-select: none;
 
             &.active {
                 background: #006790;

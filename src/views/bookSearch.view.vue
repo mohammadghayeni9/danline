@@ -39,26 +39,22 @@ const searchBooks = async () => {
     }
 }
 
-// const changeStatusSearch = () => {
-//     if (isActiveSearch.value) {
-//         activeSearch.value = true;
-//     }
-// }
-
 const searchingType = ref('all')
-
+const setSearchType = (value) => {
+    searchingType.value = value
+}
 const searchBooksResultFilteredComputed = computed(() => searchBooksResultComputed.value?.filter((book) => searchingType.value === book.kind || searchingType.value === 'all' ))
 
 const computeBookTypeByKey = (key) => {
     switch (key) {
         case 'B':
-            return 'book';
+            return 'book'
         case 'H':
-            return 'handout';
+            return 'handout'
         case 'S':
-            return 'subject';
+            return 'subject'
         case 'A':
-            return 'author';
+            return 'author'
         default:
             return 'notFound'
     }
@@ -81,7 +77,7 @@ const computeBookTypeByKey = (key) => {
         </div>
         <div class="book-search__content" v-if="activeSearch">
             <div class="book-search__content_types">
-                <SearchTypes />
+                <SearchTypes @bookSearchType="setSearchType" />
             </div>
             <loadingDots v-if="loading" class="book-search__content-loading" />
             <div class="book-search__content_body" v-else-if="searchBooksResultFilteredComputed?.length">
