@@ -42,13 +42,11 @@ const basketCountComputed = computed(() => bookStore.basket?.length)
 const addBookToBasket = () => {
 	isBookInBasket.value = true;
 	bookStore.addBookToBasket(bookDetailComputed.value);
-	toast.success("کتاب با موفقیت به سبد خرید اضافه شد");
 };
 
 const removeBookFromBasket = () => {
 	isBookInBasket.value = false;
 	bookStore.removeBookFromBasket(bookDetailComputed.value);
-	toast.success("کتاب با موفقیت از سبد خرید حذف شد");
 };
 
 const showToastForDisableItems = () => {
@@ -92,7 +90,6 @@ onMounted(() => {
 					title="افزودن به سبد"
 					height="38px"
 					background-color="var(--color-background-yellow)"
-					:isLoading="loading"
 					@click="addBookToBasket"
 				/>
 				<div v-else class="book-type__shop__basket__status">

@@ -13,22 +13,16 @@ const props = defineProps({
         type: Boolean,
         default: false
     },
-    image: {
-        type: String,
-    },
-    text: {
-        type: String,
-    },
-    action: {
-        type: Function
-    },
     backUrl: {
         type: String,
+        default: null
+    },
+    rightSectionHeader: {
         default: null
     }
 });
 
-const { backBtn, searchInput, image, text, action, backUrl } = toRefs(props);
+const { backBtn, searchInput, backUrl } = toRefs(props);
 
 const router = useRouter();
 const goBack = () => {
@@ -42,10 +36,7 @@ const goBack = () => {
 
 <template>
     <div class="header-page">
-        <div class="header-page__right-icon" v-show="image || text" @click="action">
-            <img v-if="image" :src="image">
-            <span v-if="text">{{ text }}</span>
-        </div>
+        <component :is="rightSectionHeader"></component>
         <BaseSearch v-show="searchInput" class="header-page__search" />
         <backSVG v-if="backBtn" class="back-svg" :class="{ 'mr-auto': !searchInput }" @click="goBack" />
     </div>
@@ -63,6 +54,19 @@ const goBack = () => {
         display: flex;
         align-items: center;
         column-gap: 4px;
+        position: relative;
+
+        &--counter {
+            position: absolute;
+            right: -6px;
+            bottom: 4px;
+            color: var(--color-text-white);
+            background-color: var(--color-background-red);
+            display: block;
+            width: 18px;
+            height: 18px;
+            border-radius: var(--border-radius-secondary);
+        }
 
         img {
             max-width: 40px;
