@@ -70,7 +70,10 @@ const computeBookTypeByKey = (key) => {
             <SearchBook class="book-search__header-tab" v-if="!activeSearch" />
             <BaseSearch class="book-search__header-search mt-5"
                 placeholder="عنوان کتاب، نام نویسنده..."
-                v-model="searchInputValue" />
+                v-model="searchInputValue"
+                :buttonSearchIsVisible="activeSearch" 
+                :searchHandler="searchBooks"
+            />
             <BaseButton color="var(--color-text-white)" background-color="var(--color-background-main)" radius="15px"
                 class="book-search_btn" title="جستجو" @click="searchBooks" height="40px" v-if="!activeSearch" />
         </div>
