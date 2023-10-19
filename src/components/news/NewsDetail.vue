@@ -18,8 +18,7 @@ const imageComputed = computed(() => (newsCardData.value?.picture ? apiConstants
 const relativeDateRef = ref('')
 
 onMounted(() => {
-    // TODO: fix dateTime
-    relativeDateRef.value = computeRelativeDate(newsCardData.value?.created || 1691384576)
+    relativeDateRef.value = computeRelativeDate(newsCardData.value?.date_create)
 })
 
 </script>

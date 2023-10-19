@@ -14,8 +14,7 @@ const { notificationCardData } = toRefs(props);
 const relativeDateRef = ref('')
 
 onMounted(() => {
-    // TODO: fix dateTime
-    relativeDateRef.value = computeRelativeDate(notificationCardData.value?.created || 1691384576)
+    relativeDateRef.value = computeRelativeDate(notificationCardData.value?.date_create)
 })
 </script>
 
