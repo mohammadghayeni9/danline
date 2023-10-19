@@ -139,8 +139,6 @@ onMounted(() => {
 						</svg>
 					</span>
 				</div>
-				<!-- <span>{{ basketTextComputed }}</span>
-				<img :src="basketIcon" alt="" /> -->
 			</div>
 		</div>
 		<BookList
@@ -186,8 +184,6 @@ onMounted(() => {
 			&__status {
 				display: flex;
 				align-items: center;
-				// background-color: white;
-				// box-shadow: var(--box-shadow-secondary);
 				border: 1px solid var(--color-text-secondary);
 				border-radius: var(--border-radius-primary);
 				padding: 8px 16px;
