@@ -1,14 +1,14 @@
 <script setup>
-import { computed, toRefs, ref, onMounted } from 'vue';
-import apiConstants from '@/constants/api';
+import { computed, toRefs, ref, onMounted } from 'vue'
+import apiConstants from '@/constants/api'
 import placeholder from '@/assets/images/placeholder.png'
-import computeRelativeDate from '@/utils/dateUtils';
+import computeRelativeDate from '@/utils/dateUtils'
 import SVGLike from '@/components/svgs/like.svg'
 import SVGDislike from '@/components/svgs/dislike.svg'
 import { useTeacherStore } from '@/stores/teacher'
-import { useRoute } from 'vue-router';
+import { useRoute } from 'vue-router'
 
-const teacherStore = useTeacherStore();
+const teacherStore = useTeacherStore()
 const route = useRoute();
 
 const props = defineProps({
@@ -22,8 +22,8 @@ const { commentCardData } = toRefs(props)
 const profileImageComputed = computed(() => commentCardData.value?.user_picture ? apiConstants.baseURL + commentCardData.value?.user_picture : placeholder)
 const relativeDateRef = ref('')
 
-const isLikedComputed = computed(() => commentCardData.value?.feedback?.me == "L"); 
-const isDislikedComputed = computed(() => commentCardData.value?.feedback?.me == "D"); 
+const isLikedComputed = computed(() => commentCardData.value?.feedback?.me == "L")
+const isDislikedComputed = computed(() => commentCardData.value?.feedback?.me == "D");
 
 const feedbackComment = (feedbackType) => {
     if (feedbackType == 'L') {

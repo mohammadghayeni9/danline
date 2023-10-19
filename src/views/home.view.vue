@@ -9,6 +9,7 @@ import newsImage from '@/assets/images/dashboard/news.png'
 import answerImage from '@/assets/images/dashboard/answer.png'
 import bookImage from '@/assets/images/dashboard/book.png'
 import questionnaireImage from '@/assets/images/dashboard/questionnaire.png'
+import placeholder from '@/assets/images/placeholder.png'
 import { computed, ref } from 'vue'
 import { useToast } from 'vue-toastification'
 
@@ -25,12 +26,9 @@ const showToastForDisableItems = () => {
     <div class="home">
         <div class="home-header">
             <div class="home-header__username">
-                <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <mask id="path-1-inside-1_689_16" fill="white">
-                    <path d="M0.414185 6.48523L6.07104 0.828375L11.7279 6.48523L6.07104 12.1421L0.414185 6.48523Z"/>
-                    </mask>
-                    <path d="M0.414185 6.48523L-1.00003 5.07102C-1.78108 5.85206 -1.78108 7.11839 -1.00003 7.89944L0.414185 6.48523ZM1.8284 7.89944L7.48525 2.24259L4.65683 -0.585838L-1.00003 5.07102L1.8284 7.89944ZM7.48525 10.7279L1.8284 5.07102L-1.00003 7.89944L4.65683 13.5563L7.48525 10.7279Z" fill="var(--color-primary-main)" mask="url(#path-1-inside-1_689_16)"/>
-                </svg>
+                <div class="home-header__username__image">
+                    <img :src="placeholder">
+                </div>
                 <span>{{ usernameComputed }}</span>
             </div>
             <div class="home-header__icon">
@@ -108,14 +106,34 @@ const showToastForDisableItems = () => {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-top: -18px;
+        margin-top: -20px;
         margin-bottom: 12px;
 
         &__username {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             font-weight: bold;
+            margin-top: -5px;
+
+            &__image {
+                border-radius: 50%;
+                border: 2px solid var(--color-primary-main);
+                overflow: hidden;
+                min-width: 39px;
+                min-height: 39px;
+                max-width: 39px;
+                max-height: 39px;
+
+
+                img {
+                    min-width: 35px;
+                    min-height: 35px;
+                    max-width: 35px;
+                    max-height: 35px;
+                    object-fit: cover;
+                }
+            }
         }
 
         &__icon {
