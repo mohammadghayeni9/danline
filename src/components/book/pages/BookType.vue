@@ -17,6 +17,7 @@ const subjectBooksComputed = computed(() => bookStore.subjectDetail?.data?.data?
 const writerBooksFilteredComputed = computed(() => writerBooksComputed.value?.filter((book) => book.id != bookDetailComputed.value.id))
 const subjectBooksFilteredComputed = computed(() => subjectBooksComputed.value?.filter((book) => book.id != bookDetailComputed.value.id))
 const bookImageComputed = computed(() => apiConstants.baseURL + bookDetailComputed.value?.pictures[0])
+const bookPriceComputed = computed(() => Number(bookDetailComputed?.value?.price)?.toLocaleString("en-US"))
 
 const addBookToBuyBasket = () => {
     if (bookStore.basket?.length) {
@@ -50,7 +51,7 @@ onMounted(() => {
         <div class="author-type_shop">
             <div class="author-type_shop_price">
                 قیمت:
-                {{ bookDetailComputed?.price }}
+                {{ bookPriceComputed }}
                 ریال
             </div>
             <div class="author-type_shop_add-to-shop" @click="addBookToBuyBasket">

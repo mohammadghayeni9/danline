@@ -1,7 +1,10 @@
 <script setup>
 import { ref } from 'vue';
+import { useToast } from 'vue-toastification'
 
-const emmits = defineEmits({
+const toast = useToast();
+
+const emits = defineEmits({
     selectSearchType: String,
 })
 
@@ -9,20 +12,21 @@ const isBuyStrategy = ref(true);
 
 const changeTab = (value) => {
     isBuyStrategy.value = value;
-    emmits('selectSearchType', value)
+    emits('selectSearchType', value)
 }
 
+const showToastForDisableItems = () => {
+    toast.info("این بخش غیرفعال می‌باشد و به زودی فعال خواهد شد")
+}
 </script>
 
 <template>
     <div class="search-tab">
         <div class="search-tab_container">
-            <div class="search-tab_container_btn buy-btn" :class="{ 'active': isBuyStrategy }"
-                >
+            <div class="search-tab_container_btn buy-btn" :class="{ 'active': isBuyStrategy }">
                 خرید کتاب
             </div>
-            <div class="search-tab_container_btn sale-btn" :class="{ 'active': !isBuyStrategy }"
-                >
+            <div class="search-tab_container_btn sale-btn" :class="{ 'active': !isBuyStrategy }" @click="showToastForDisableItems">
                 فروش کتاب
             </div>
         </div>
@@ -51,10 +55,7 @@ const changeTab = (value) => {
             justify-content: center;
             align-items: center;
             user-select: none;
-
-            &.sale-btn {
-                pointer-events: none;
-            }
+            cursor: pointer;
 
             &.active {
                 background: #FDC913;

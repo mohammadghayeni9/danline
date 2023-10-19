@@ -8,7 +8,7 @@ import BaseButton from '@/components/Base/BaseButton.vue'
 import SearchTypes from '@/components/tab/SearchTypes.vue'
 import ResultSearchCard from '@/components/book/ResultSearchCard.vue'
 import loadingDots from '@/components/loadingDots.vue'
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useBookStore } from '@/stores/book'
 
@@ -29,6 +29,7 @@ const searchBooks = async () => {
     try {
         loading.value = true
         activeSearch.value = true
+        bookStore.searchInputValue = searchInputValue.value;
         bookStore.searchBooks(searchInputValue.value).
             then(() => {
                 loading.value = false
@@ -58,6 +59,13 @@ const computeBookTypeByKey = (key) => {
             return 'notFound'
     }
 }
+
+onMounted(() => {
+    if (bookStore.searchInputValue) {
+        activeSearch.value = true
+        searchInputValue.value = bookStore.searchInputValue
+    }
+})
 
 </script>
 
