@@ -67,8 +67,12 @@ export const useBookStore = defineStore({
 			}
 		},
 		addBookToBasket(book) {
-			this.basket = [];
 			this.basket.push(book);
+			localStorage.setItem('basket', JSON.stringify(this.basket))
+		},
+		removeBookFromBasket(book) {
+			this.basket = JSON.parse(localStorage.getItem('basket'))
+			this.basket = this.basket.filter((b) => b.id != book.id)
 			localStorage.setItem('basket', JSON.stringify(this.basket))
 		}
 	}
