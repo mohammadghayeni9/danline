@@ -118,10 +118,9 @@ onMounted(() => {
 
         &__image-wrapper {
             width: 100%;
-            height: 220px;
+            max-height: 400px;
             overflow: hidden;
             border-radius: var(--border-radius-primary);
-            box-shadow: var(--box-shadow-secondary);
 
             &--image {
                 height: 100%;
