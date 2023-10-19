@@ -17,6 +17,16 @@ const imageComputed = computed(() => (newsCardData.value?.picture ? apiConstants
 
 const relativeDateRef = ref('')
 
+const isNew = computed(() => {
+	let timeSpent =
+		new Date().getTime() - (newsCardData.value?.date_create * 1000);
+	if (timeSpent <= 86400000) {
+		return true;
+	} else {
+		return false;
+	}
+});
+
 onMounted(() => {
     relativeDateRef.value = computeRelativeDate(newsCardData.value?.date_create)
 })
@@ -26,7 +36,10 @@ onMounted(() => {
 <template>
     <router-link :to="`news/${newsCardData.id}`" class="news-detail">
         <img class="news-detail__image" :src="imageComputed">
-        <div class="news-detail__title">{{ newsCardData.title }}</div>
+        <div class="news-detail__title">
+            {{ newsCardData.title }}
+            <span v-if="isNew" class="news-detail__title--alert">*</span>
+        </div>
         <div class="news-detail__date">{{ relativeDateRef }}</div>
     </router-link>
 </template>
@@ -57,6 +70,12 @@ onMounted(() => {
     &__title {
         padding: 10px 5px;
         font-size: 0.8rem;
+
+        &--alert {
+			color: var(--color-background-red);
+			display: inline-block;
+			transform: scale(1.5);
+		}
     }
 
     &__date {
