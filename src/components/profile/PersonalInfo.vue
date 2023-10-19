@@ -46,10 +46,13 @@ const panel = ref([]);
             <v-expansion-panel elevation="0" v-if="type === 'book'">
                 <v-expansion-panel-title class="expansion-panel__title">{{ title }}</v-expansion-panel-title>
                 <v-expansion-panel-text class="expansion-panel__text">
-                    انتشارات: {{ information.field }}
+                    موضوع: {{ information.field }}
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="expansion-panel__text">
-                    سایر: {{ information.description }}
+                    وضعیت: {{ information.quality }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text">
+                    توضیحات: {{ information.description }}
                 </v-expansion-panel-text>
             </v-expansion-panel>
         </v-expansion-panels>
