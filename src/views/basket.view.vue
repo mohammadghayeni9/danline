@@ -113,7 +113,7 @@ onMounted(() => {
 					v-for="book in basketBooks"
 					:bookCardData="book"
 				/>
-				<div class="basket__container__main__info" v-else>
+				<div class="basket__container__main__info" v-else-if="basketBooks?.length">
 					<v-textarea
 						base-color="var(--color-primary-main)"
 						color="var(--color-primary-main)"
