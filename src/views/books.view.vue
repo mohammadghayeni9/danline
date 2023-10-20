@@ -71,7 +71,6 @@ onMounted(() => {
 		<div class="books_wrapper">
 			<component :is="activePageType"></component>
 		</div>
-		<Basket />
 	</div>
 </template>
 

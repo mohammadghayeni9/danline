@@ -1,11 +1,8 @@
-import { defineStore } from 'pinia'
-import axios from '../axios'
-import { useToast } from 'vue-toastification'
-
-const toast = useToast();
+import { defineStore } from "pinia";
+import axios from "../axios";
 
 export const useBookStore = defineStore({
-	id: 'book',
+	id: "book",
 	state: () => ({
 		searchBooksResult: null,
 		bookDetail: null,
@@ -19,7 +16,9 @@ export const useBookStore = defineStore({
 	actions: {
 		async searchBooks(searchText) {
 			try {
-				const response = await axios.get(`/book/book-search-view/?search=${searchText}`)
+				const response = await axios.get(
+					`/book/book-search-view/?search=${searchText}`
+				);
 				this.searchBooksResult = response;
 			} catch (error) {
 				console.log(error.response);
@@ -27,9 +26,9 @@ export const useBookStore = defineStore({
 		},
 		async getBookDetail(pk) {
 			try {
-				const response = await axios.post('/book/book-detail-view/', {
-					pk
-				})
+				const response = await axios.post("/book/book-detail-view/", {
+					pk,
+				});
 				this.bookDetail = response;
 			} catch (error) {
 				console.log(error.response);
@@ -37,9 +36,9 @@ export const useBookStore = defineStore({
 		},
 		async getWriterDetail(pk) {
 			try {
-				const response = await axios.post('/book/writer-detail-view/', {
-					pk
-				})
+				const response = await axios.post("/book/writer-detail-view/", {
+					pk,
+				});
 				this.writerDetail = response;
 			} catch (error) {
 				console.log(error.response);
@@ -47,33 +46,40 @@ export const useBookStore = defineStore({
 		},
 		async getSubjectDetail(pk) {
 			try {
-				const response = await axios.post('/book/category-detail-view/', {
-					pk
-				})
+				const response = await axios.post(
+					"/book/category-detail-view/",
+					{
+						pk,
+					}
+				);
 				this.subjectDetail = response;
 			} catch (error) {
 				console.log(error.response);
 			}
 		},
-		async buyBook(pk) {
+		async finalizeOrder(bookIds) {
 			try {
-				const response = await axios.post('/book/buy/', {
-					book: pk,
-					back_url: '/#/payment'
-				})
+				const response = await axios.post("/book/buy/", {
+					book: bookIds,
+					back_url: "/#/payment",
+				});
 				this.paymentLink = response;
 			} catch (error) {
-				toast.error(error.response.data.error.msg)
+				console.log(error.response);
 			}
 		},
 		addBookToBasket(book) {
 			this.basket.push(book);
-			localStorage.setItem('basket', JSON.stringify(this.basket))
+			localStorage.setItem("basket", JSON.stringify(this.basket));
 		},
 		removeBookFromBasket(book) {
-			this.basket = JSON.parse(localStorage.getItem('basket'))
-			this.basket = this.basket.filter((b) => b.id != book.id)
-			localStorage.setItem('basket', JSON.stringify(this.basket))
-		}
-	}
-})
+			this.basket = JSON.parse(localStorage.getItem("basket"));
+			this.basket = this.basket.filter((b) => b.id != book.id);
+			localStorage.setItem("basket", JSON.stringify(this.basket));
+		},
+		removeAllBooks() {
+			this.basket = [];
+			localStorage.setItem("basket", JSON.stringify(this.basket));
+		},
+	},
+});

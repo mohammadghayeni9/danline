@@ -3,7 +3,6 @@ import BookProfile from "../BookProfile.vue";
 import PersonalInfo from "@/components/profile/PersonalInfo.vue";
 import BookList from "@/components/book/BookList.vue";
 import apiConstants from "@/constants/api";
-import basketIcon from "@/assets/icons/basket-header.png";
 import BaseButton from "@/components/Base/BaseButton.vue";
 import { useBookStore } from "@/stores/book.js";
 import { computed, onMounted, ref } from "vue";
@@ -37,7 +36,6 @@ const bookImageComputed = computed(
 const bookPriceComputed = computed(() =>
 	Number(bookDetailComputed?.value?.price)?.toLocaleString("en-US")
 );
-const basketCountComputed = computed(() => bookStore.basket?.length)
 
 const addBookToBasket = () => {
 	isBookInBasket.value = true;
@@ -81,7 +79,7 @@ onMounted(() => {
 			<div class="book-type__shop--price">
 				قیمت:
 				{{ bookPriceComputed }}
-				ریال
+				تومان
 			</div>
 			<div class="book-type__shop__basket">
 				<BaseButton

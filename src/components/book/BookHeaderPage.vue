@@ -1,18 +1,23 @@
 <script setup>
-import { useRoute } from "vue-router";
+import { useRouter } from "vue-router";
 import { useBookStore } from "@/stores/book.js";
 import { computed } from "vue";
 import basketIcon from "@/assets/icons/basket-header.png";
 
+const router = useRouter();
 const bookStore = useBookStore();
 
-const basketListCountComputed = computed(() => bookStore.basket?.length)
+const basketListCountComputed = computed(() => bookStore.basket?.length);
+
+const goToBasket = () => router.push("/basket");
 </script>
 
 <template>
-	<div class="book-header-page">
+	<div class="book-header-page" @click="goToBasket">
 		<img :src="basketIcon" />
-		<div class="book-header-page--counter">{{ basketListCountComputed }}</div>
+		<div class="book-header-page--counter">
+			{{ basketListCountComputed }}
+		</div>
 	</div>
 </template>
 
@@ -27,12 +32,12 @@ const basketListCountComputed = computed(() => bookStore.basket?.length)
 		color: var(--color-text-white);
 		background-color: var(--color-background-red);
 		display: flex;
-        align-items: center;
-        justify-content: center;
+		align-items: center;
+		justify-content: center;
 		width: 18.5px;
 		height: 18.5px;
-        font-size: 0.85rem;
-        padding-top: 2px;
+		font-size: 0.85rem;
+		padding-top: 2px;
 		border-radius: 50%;
 	}
 

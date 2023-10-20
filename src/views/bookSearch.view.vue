@@ -72,7 +72,7 @@ onMounted(() => {
 <template>
     <div class="book-search" @keyup.enter="searchBooks">
         <Background />
-        <HeaderPage />
+        <HeaderPage back-url="/" />
         <div class="book-search__header" :class="{ 'active': activeSearch }">
             <mainLogoSVG class="book-search__header-logo" />
             <SearchBook class="book-search__header-tab" v-if="!activeSearch" />

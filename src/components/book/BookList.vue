@@ -59,7 +59,7 @@ const goToBookPage = async (id) => {
                 width: 105px;
                 height: 137px;
                 border-radius: 5px;
-                border: 2px solid #FDC913;
+                border: 2px solid var(--color-background-yellow);
             }
         }
 

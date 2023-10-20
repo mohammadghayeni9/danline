@@ -58,7 +58,7 @@ const showToastForDisableItems = () => {
             cursor: pointer;
 
             &.active {
-                background: #FDC913;
+                background: var(--color-background-yellow);
             }
         }
     }

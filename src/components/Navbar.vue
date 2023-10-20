@@ -63,7 +63,7 @@
             }
         }
         &-center {
-            background-color: #FDC913;
+            background-color: var(--color-background-yellow);
             width: 50px;
             height: 50px;
             border-radius: 50%;
