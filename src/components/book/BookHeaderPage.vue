@@ -15,7 +15,7 @@ const goToBasket = () => router.push("/basket");
 <template>
 	<div class="book-header-page" @click="goToBasket">
 		<img :src="basketIcon" />
-		<div class="book-header-page--counter">
+		<div class="book-header-page--counter" v-if="basketListCountComputed > 0">
 			{{ basketListCountComputed }}
 		</div>
 	</div>

@@ -191,8 +191,10 @@ onMounted(() => {
 			content: "";
 			width: 100%;
 			height: 100%;
-			background-color: var(--color-background-light);
-			opacity: 0.6;
+			background: linear-gradient(
+				var(--color-background-lighter-50),
+				var(--color-background-light)
+			);
 		}
 	}
 
@@ -247,13 +249,12 @@ onMounted(() => {
 		margin: auto;
 		left: 0;
 		right: 0;
-		top: 0;
-		bottom: 0;
-        display: flex;
-        flex-direction: column-reverse;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
+		bottom: 6px;
+		display: flex;
+		flex-direction: column-reverse;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
 
 		.number-comments {
 			font-size: 0.7rem;

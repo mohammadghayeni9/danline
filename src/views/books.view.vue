@@ -66,7 +66,6 @@ onMounted(() => {
 			:searchInput="false"
 			back-url="/book-search"
 			:rightSectionHeader="BookHeaderPage"
-			:action="() => (bookStore.basketIsVisible = true)"
 		/>
 		<div class="books_wrapper">
 			<component :is="activePageType"></component>

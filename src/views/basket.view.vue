@@ -117,6 +117,9 @@ onMounted(() => {
 					class="basket__container__main__info"
 					v-else-if="basketBooks?.length"
 				>
+					<div class="basket__container__main__info--alert">
+						در حال حاضر فقط امکان ارسال سفارش در شهر مشهد وجود دارد
+					</div>
 					<v-textarea
 						base-color="var(--color-primary-main)"
 						color="var(--color-primary-main)"
@@ -210,7 +213,15 @@ onMounted(() => {
 			gap: 12px;
 
 			&__info {
-				margin: 16px 0 0 0;
+				margin: 2px 0 0 0;
+
+				&--alert {
+					margin-bottom: 12px;
+					color: var(--color-background-red);
+					text-align: center;
+					font-size: 0.8rem;
+					font-weight: 600;
+				}
 			}
 
 			&--divider {
