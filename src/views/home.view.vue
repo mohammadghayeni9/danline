@@ -182,6 +182,7 @@ const showToastForDisableItems = () => {
                 &.item1 {
                     grid-area: teacher;
                     height: 105px;
+                    min-width: 230px;
                     background-color: var(--color-background-green-light);
                     color: var(--color-primary-main);
                     display: flex;
@@ -204,7 +205,8 @@ const showToastForDisableItems = () => {
                 &.item2 {
                     grid-area: questionnaire;
                     background-color: var(--color-background-red);
-                    min-width: 110px;
+                    min-width: 117px;
+                    min-height: 213px;
                     display: flex;
                     align-items: center;
                     justify-content: space-between;
@@ -226,6 +228,7 @@ const showToastForDisableItems = () => {
                 &.item3 {
                     grid-area: news;
                     height: 100px;
+                    min-width: 134px;
                     background-color: var(--color-background-secondary);
                     display: flex;
                     align-items: center;
@@ -252,6 +255,7 @@ const showToastForDisableItems = () => {
                 &.item4 {
                     grid-area: book;
                     height: 85px;
+                    min-width: 259px;
                     background-image: linear-gradient(90deg, var(--color-primary-main), var(--color-text-primary));
                     color: var(--color-text-white);
                     display: flex;
@@ -276,6 +280,8 @@ const showToastForDisableItems = () => {
                 &.item5 {
                     grid-area: answer;
                     background-color: var(--color-background-light);
+                    height: 193px;
+                    min-width: 89px;
                     opacity: 0.5;
                     display: flex;
                     flex-direction: column;
