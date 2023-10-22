@@ -94,12 +94,12 @@ onMounted(() => {
 		<div class="basket__container">
 			<div class="basket__container__header">
 				<div class="basket__container__header--title">سبد خرید شما</div>
-				<div
+				<router-link
+					to="/orders-history"
 					class="basket__container__header--options"
-					@click="removeAllBooks"
 				>
-					حذف همه
-				</div>
+					سفارشات پیشین
+				</router-link>
 			</div>
 			<div class="basket__container__main">
 				<div
@@ -113,7 +113,10 @@ onMounted(() => {
 					v-for="book in basketBooks"
 					:bookCardData="book"
 				/>
-				<div class="basket__container__main__info" v-else-if="basketBooks?.length">
+				<div
+					class="basket__container__main__info"
+					v-else-if="basketBooks?.length"
+				>
 					<v-textarea
 						base-color="var(--color-primary-main)"
 						color="var(--color-primary-main)"
@@ -183,13 +186,18 @@ onMounted(() => {
 			width: 100%;
 			display: flex;
 			justify-content: space-between;
+			align-items: center;
 
 			&--title {
 				font-weight: 700;
 			}
 
 			&--options {
-				color: var(--color-background-red);
+				font-size: 0.8rem;
+				padding: 5px 10px;
+				color: var(--color-primary-main);
+				border: 1px solid var(--color-background-yellow);
+				border-radius: var(--border-radius-secondary);
 				cursor: pointer;
 			}
 		}

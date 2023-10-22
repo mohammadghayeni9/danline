@@ -10,6 +10,10 @@ const props = defineProps({
 		type: Object,
 		default: {},
 	},
+	isCounterVisible: {
+		type: Boolean,
+		default: true
+	}
 });
 const { bookCardData } = toRefs(props);
 const bookStore = useBookStore();
@@ -26,7 +30,6 @@ const removeBookFromBasket = () => {
 const showToastForDisableItems = () => {
 	toast.info("در حال حاضر فقط امکان خرید یک نسخه از هر کتاب وجود دارد");
 };
-
 </script>
 
 <template>
@@ -52,6 +55,7 @@ const showToastForDisableItems = () => {
 						تومان
 					</div>
 					<div
+						v-if="isCounterVisible"
 						class="basket-book-card__info__container__counter-price__basket"
 					>
 						<div
@@ -126,7 +130,7 @@ const showToastForDisableItems = () => {
 		display: flex;
 		flex-direction: row;
 		align-items: end;
-        gap: 12px;
+		gap: 12px;
 
 		&--image {
 			min-width: 70px;
@@ -138,7 +142,7 @@ const showToastForDisableItems = () => {
 		}
 
 		&__container {
-            width: 100%;
+			width: 100%;
 			display: flex;
 			flex-direction: column;
 			align-items: start;
@@ -146,7 +150,7 @@ const showToastForDisableItems = () => {
 			&--name {
 				font-size: 0.9rem;
 				font-weight: bold;
-                margin-bottom: 2px;
+				margin-bottom: 2px;
 			}
 
 			&--author {
@@ -154,15 +158,16 @@ const showToastForDisableItems = () => {
 			}
 
 			&__counter-price {
-                width: 100%;
-                display: flex;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: baseline;
+				width: 100%;
+				display: flex;
+				flex-direction: row;
+				justify-content: space-between;
+				align-items: baseline;
 
-                &--price {
-                    font-size: 0.8rem;
-                }
+				&--price {
+					font-size: 0.8rem;
+					margin: 12px 0 6px 0;
+				}
 
 				&__basket {
 					max-height: 40px;
