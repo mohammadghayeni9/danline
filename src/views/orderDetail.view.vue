@@ -8,6 +8,7 @@ const orderDetailComputed = {
 	id: 1,
 	name: "سفارش اول",
 	status: "تحویل‌شده",
+    address: "مشهد - دانشگاه فردوسی - خوابگاه فجر",
 	books: [
 		{
 			id: 6,
@@ -61,12 +62,17 @@ const route = useRoute();
 				</div>
 			</div>
 			<div class="order-detail__container__basket">
+                <div class="order-detail__container__basket--title">محصولات</div>
 				<BasketBookCard
 					v-for="book in orderDetailComputed?.books"
 					:bookCardData="book"
 					:isCounterVisible="false"
 				/>
 			</div>
+            <div class="order-detail__container__address">
+                <div class="order-detail__container__address--header">آدرس</div>
+                <div class="order-detail__container__address--main">{{ orderDetailComputed?.address }}</div>
+            </div>
 		</div>
 	</div>
 </template>
@@ -109,7 +115,29 @@ const route = useRoute();
 			flex-direction: column;
 			margin-top: 24px;
 			gap: 12px;
+
+            &--title {
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
 		}
+
+        &__address {
+            margin-top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            &--header {
+                font-size: 0.9rem;
+                font-weight: 600;
+            }
+
+            &--main {
+                font-size: 0.8rem;
+                font-weight: 500;
+            }
+        }
 	}
 }
 </style>
