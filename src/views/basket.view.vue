@@ -47,9 +47,9 @@ const finalizeOrder = () => {
 		) {
 			try {
 				loading.value = true;
-				let basketBookIds = basketBooks.value?.map((book) => book.id);
+				let basketBookIds = basketBooks.value?.map((book) => {return {id: book.id}});
 				bookStore
-					.finalizeOrder(basketBookIds)
+					.finalizeOrder(basketBookIds, postalCode.value, address.value)
 					.then(() => {
 						loading.value = false;
 						if (bookStore.paymentLink?.status == 200) {

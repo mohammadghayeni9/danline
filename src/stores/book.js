@@ -57,11 +57,13 @@ export const useBookStore = defineStore({
 				console.log(error.response);
 			}
 		},
-		async finalizeOrder(bookIds) {
+		async finalizeOrder(bookIds, postalCode, address) {
 			try {
 				const response = await axios.post("/book/buy/", {
-					book: bookIds,
+					booklist: bookIds,
 					back_url: "/#/payment",
+					postal_code: postalCode,
+					address: address,
 				});
 				this.paymentLink = response;
 			} catch (error) {
