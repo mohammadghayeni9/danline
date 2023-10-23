@@ -22,7 +22,8 @@ export const useAuthStore = defineStore({
 		userProfileData: null,
 		userProfileError: null,
 		forgetPasswordData: null,
-		forgetPasswordError: null
+		forgetPasswordError: null,
+		versionData: null
 	}),
 
 	actions: {
@@ -173,6 +174,14 @@ export const useAuthStore = defineStore({
 				this.forgetPasswordData = response;
 			} catch (error) {
 				this.forgetPasswordError = error.response;
+			}
+		},
+		async getVersion() {
+			try {
+				const response = await axios.get('/accounts/front-version/')
+				this.versionData = response;
+			} catch (error) {
+				console.log(error.response);
 			}
 		},
 	}

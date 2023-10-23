@@ -1,314 +1,402 @@
 <script setup>
-import logoHome from '@/assets/images/logo-home.png'
-import sliderImage1 from '@/assets/images/slider/1.jpg'
-import sliderImage2 from '@/assets/images/slider/2.jpg'
-import sliderImage3 from '@/assets/images/slider/3.jpg'
-import sliderImage4 from '@/assets/images/slider/4.jpg'
-import teacherImage from '@/assets/images/dashboard/teacher.png'
-import newsImage from '@/assets/images/dashboard/news.png'
-import answerImage from '@/assets/images/dashboard/answer.png'
-import bookImage from '@/assets/images/dashboard/book.png'
-import questionnaireImage from '@/assets/images/dashboard/questionnaire.png'
-import placeholder from '@/assets/images/placeholder.png'
-import { computed, ref } from 'vue'
-import { useToast } from 'vue-toastification'
+import logoHome from "@/assets/images/logo-home.png";
+import sliderImage1 from "@/assets/images/slider/1.jpg";
+import sliderImage2 from "@/assets/images/slider/2.jpg";
+import sliderImage3 from "@/assets/images/slider/3.jpg";
+import sliderImage4 from "@/assets/images/slider/4.jpg";
+import teacherImage from "@/assets/images/dashboard/teacher.png";
+import newsImage from "@/assets/images/dashboard/news.png";
+import answerImage from "@/assets/images/dashboard/answer.png";
+import bookImage from "@/assets/images/dashboard/book.png";
+import questionnaireImage from "@/assets/images/dashboard/questionnaire.png";
+import placeholder from "@/assets/images/placeholder.png";
+import { computed, ref, onMounted } from "vue";
+import { useToast } from "vue-toastification";
+import { version } from "../../package.json";
+import { useAuthStore } from "@/stores/auth.js";
 
 const toast = useToast();
-const sliderImages = ref([sliderImage1, sliderImage2, sliderImage3, sliderImage4])
-const usernameComputed = computed(() => localStorage.getItem("username"))
+const authStore = useAuthStore();
+const sliderImages = ref([
+	sliderImage1,
+	sliderImage2,
+	sliderImage3,
+	sliderImage4,
+]);
+const usernameComputed = computed(() => localStorage.getItem("username"));
+
+const updateRequiredComputed = computed(
+	() => version?.split(".")[2] != authStore.versionData?.data?.data?.version
+);
 
 const showToastForDisableItems = () => {
-    toast.info("این بخش غیرفعال می‌باشد و به زودی فعال خواهد شد")
-}
+	toast.info("این بخش غیرفعال می‌باشد و به زودی فعال خواهد شد");
+};
+
+const checkForUpdate = async () => {
+	await authStore.getVersion();
+};
+
+const reload = () => location.reload();
+
+onMounted(async () => {
+	await checkForUpdate();
+});
 </script>
 
 <template>
-    <div class="home">
-        <div class="home-header">
-            <div class="home-header__username">
-                <div class="home-header__username__image">
-                    <img :src="placeholder">
-                </div>
-                <span>{{ usernameComputed }}</span>
-            </div>
-            <div class="home-header__icon">
-                <img :src="logoHome">
-            </div>
-        </div>
-        <div class="home-slider">
-            <v-carousel cycle height="200" :show-arrows="false" touch>
-                <v-carousel-item v-for="image in sliderImages" :key="image" :src="image" contain>
-                </v-carousel-item>
-            </v-carousel>
-        </div>
-        <div class="home-tiles">
-            <div class="home-tiles__wrapper">
-                <router-link to="/teacher-search" class="home-tiles__wrapper__tile item1">
-                    <img :src="teacherImage">
-                    <span>
-                        ارزشیابی اساتید
-                    </span>
-                </router-link>
-                <router-link to="/" @click="showToastForDisableItems" class="home-tiles__wrapper__tile item2">
-                    <span>پرسشنامه</span>
-                    <img :src="questionnaireImage">
-                </router-link>
-                <router-link to="/news-notifications" class="home-tiles__wrapper__tile item3">
-                    <div class="item3-text">
-                        <span>اخبار</span>
-                        <span>اطلاعیه</span>
-                    </div>
-                    <img :src="newsImage">
-                </router-link>
-                <router-link to="/book-search" class="home-tiles__wrapper__tile item4">
-                    <span>کتاب و جزوه</span>
-                    <img :src="bookImage">
-                </router-link>
-                <router-link to="/" @click="showToastForDisableItems" class="home-tiles__wrapper__tile item5">
-                    <img :src="answerImage">
-                    <div class="item5-text">
-                        <span>پرسش</span>
-                        <span>پاسخ</span>
-                    </div>
-                </router-link>
-            </div>
-        </div>
-    </div>
+	<div class="home">
+		<div class="home-header">
+			<div class="home-header__username">
+				<div class="home-header__username__image">
+					<img :src="placeholder" />
+				</div>
+				<span>{{ usernameComputed }}</span>
+			</div>
+			<div class="home-header__icon">
+				<img :src="logoHome" />
+			</div>
+		</div>
+		<div class="home-slider">
+			<v-carousel cycle height="200" :show-arrows="false" touch>
+				<v-carousel-item
+					v-for="image in sliderImages"
+					:key="image"
+					:src="image"
+					contain
+				>
+				</v-carousel-item>
+			</v-carousel>
+		</div>
+		<div class="home-tiles">
+			<div class="home-tiles__wrapper">
+				<router-link
+					to="/teacher-search"
+					class="home-tiles__wrapper__tile item1"
+				>
+					<img :src="teacherImage" />
+					<span> ارزشیابی اساتید </span>
+				</router-link>
+				<router-link
+					to="/"
+					@click="showToastForDisableItems"
+					class="home-tiles__wrapper__tile item2"
+				>
+					<span>پرسشنامه</span>
+					<img :src="questionnaireImage" />
+				</router-link>
+				<router-link
+					to="/news-notifications"
+					class="home-tiles__wrapper__tile item3"
+				>
+					<div class="item3-text">
+						<span>اخبار</span>
+						<span>اطلاعیه</span>
+					</div>
+					<img :src="newsImage" />
+				</router-link>
+				<router-link
+					to="/book-search"
+					class="home-tiles__wrapper__tile item4"
+				>
+					<span>کتاب و جزوه</span>
+					<img :src="bookImage" />
+				</router-link>
+				<router-link
+					to="/"
+					@click="showToastForDisableItems"
+					class="home-tiles__wrapper__tile item5"
+				>
+					<img :src="answerImage" />
+					<div class="item5-text">
+						<span>پرسش</span>
+						<span>پاسخ</span>
+					</div>
+				</router-link>
+			</div>
+		</div>
+		<div class="home__update-wrapper" v-if="updateRequiredComputed">
+			<div class="home__update-wrapper--text">
+				نسخه بروزرسانی شده نرم افزار در دسترس می‌باشد
+			</div>
+			<div class="home__update-wrapper--btn" @click="reload">
+				دریافت نسخه جدید
+			</div>
+		</div>
+	</div>
 </template>
 
 <style lang="scss">
 .home {
-    &-slider {
-        .v-carousel__controls {
-            background-color: transparent;
-            bottom: -10px;
-        }
+	position: relative;
+	&-slider {
+		.v-carousel__controls {
+			background-color: transparent;
+			bottom: -10px;
+		}
 
-        .v-carousel-item {
-            .v-img__img {
-                object-position: top;
-                border-radius: var(--border-radius-primary);
-            }
-        }
-    }
+		.v-carousel-item {
+			.v-img__img {
+				object-position: top;
+				border-radius: var(--border-radius-primary);
+			}
+		}
+	}
 }
 </style>
 
 <style lang="scss" scoped>
 .home {
-    min-height: 100vh;
-    width: 100%;
-    background-color: var(--color-background-primary);
-    position: relative;
-    overflow-x: hidden;
+	min-height: 100vh;
+	width: 100%;
+	background-color: var(--color-background-primary);
+	position: relative;
+	overflow-x: hidden;
 
-    &-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: -20px;
-        margin-bottom: 12px;
+	&-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-top: -20px;
+		margin-bottom: 12px;
 
-        &__username {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-weight: bold;
-            margin-top: -5px;
+		&__username {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			font-weight: bold;
+			margin-top: -5px;
 
-            &__image {
-                border-radius: 50%;
-                border: 2px solid var(--color-primary-main);
-                overflow: hidden;
-                min-width: 39px;
-                min-height: 39px;
-                max-width: 39px;
-                max-height: 39px;
+			&__image {
+				border-radius: 50%;
+				border: 2px solid var(--color-primary-main);
+				overflow: hidden;
+				min-width: 39px;
+				min-height: 39px;
+				max-width: 39px;
+				max-height: 39px;
 
+				img {
+					min-width: 35px;
+					min-height: 35px;
+					max-width: 35px;
+					max-height: 35px;
+					object-fit: cover;
+				}
+			}
+		}
 
-                img {
-                    min-width: 35px;
-                    min-height: 35px;
-                    max-width: 35px;
-                    max-height: 35px;
-                    object-fit: cover;
-                }
-            }
-        }
+		&__icon {
+			img {
+				width: 130px;
+				max-width: 50vw;
+			}
+		}
+	}
 
-        &__icon {
-            img {
-                width: 130px;
-                max-width: 50vw;
-            }
-        }
-    }
+	&-slider {
+		margin-bottom: 20px;
+		overflow: hidden;
+		border-radius: var(--border-radius-secondary);
+	}
 
-    &-slider {
-        margin-bottom: 20px;
-        overflow: hidden;
-        border-radius: var(--border-radius-secondary);
-    }
+	&-tiles {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
 
-    &-tiles {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+		&__title {
+			padding: 2rem 0;
+		}
 
-        &__title {
-            padding: 2rem 0;
-        }
+		&__wrapper {
+			display: grid;
+			grid-template-areas:
+				"teacher teacher teacher teacher teacher questionnaire questionnaire"
+				"answer answer news news news questionnaire questionnaire"
+				"answer answer book book book book book";
+			gap: 8px;
 
-        &__wrapper {
-            display: grid;
-            grid-template-areas:
-                'teacher teacher teacher teacher teacher questionnaire questionnaire'
-                'answer answer news news news questionnaire questionnaire'
-                'answer answer book book book book book';
-            gap: 8px;
+			&__tile {
+				background-color: var(--color-background-lighter);
+				border-radius: var(--border-radius-secondary);
+				color: var(--color-text-primary);
+				padding: 12px;
+				text-align: center;
+				box-shadow: var(--box-shadow-primary);
+				cursor: pointer;
+				font-weight: bold;
+				user-select: none;
 
+				&.item1 {
+					grid-area: teacher;
+					height: 105px;
+					min-width: 230px;
+					background-color: var(--color-background-green-light);
+					color: var(--color-primary-main);
+					display: flex;
+					align-items: center;
 
-            &__tile {
-                background-color: var(--color-background-lighter);
-                border-radius: var(--border-radius-secondary);
-                color: var(--color-text-primary);
-                padding: 12px;
-                text-align: center;
-                box-shadow: var(--box-shadow-primary);
-                cursor: pointer;
-                font-weight: bold;
-                user-select: none;
+					img {
+						max-width: 120px;
+						margin-right: -25px;
+						transform: scale(1.05);
+					}
 
-                &.item1 {
-                    grid-area: teacher;
-                    height: 105px;
-                    min-width: 230px;
-                    background-color: var(--color-background-green-light);
-                    color: var(--color-primary-main);
-                    display: flex;
-                    align-items: center;
+					span {
+						font-size: 1.65rem;
+						margin-right: -10px;
+						white-space: nowrap;
+						font-family: ordibehesht;
+					}
+				}
 
-                    img {
-                        max-width: 120px;
-                        margin-right: -25px;
-                        transform: scale(1.05);
-                    }
+				&.item2 {
+					grid-area: questionnaire;
+					background-color: var(--color-background-red);
+					min-width: 117px;
+					min-height: 213px;
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					font-size: 1rem;
+					filter: grayscale(100%);
+					// pointer-events: none;
 
-                    span {
-                        font-size: 1.65rem;
-                        margin-right: -10px;
-                        white-space: nowrap;
-                        font-family: ordibehesht;
-                    }
-                }
+					img {
+						max-width: 46px;
+						transform: translateX(45%) scale(2.3);
+					}
 
-                &.item2 {
-                    grid-area: questionnaire;
-                    background-color: var(--color-background-red);
-                    min-width: 117px;
-                    min-height: 213px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    font-size: 1rem;
-                    filter: grayscale(100%);
-                    // pointer-events: none;
+					span {
+						font-size: 1.4rem;
+						font-family: ordibehesht;
+					}
+				}
 
-                    img {
-                        max-width: 46px;
-                        transform: translateX(45%) scale(2.3);
-                    }
+				&.item3 {
+					grid-area: news;
+					height: 100px;
+					min-width: 134px;
+					background-color: var(--color-background-secondary);
+					display: flex;
+					align-items: center;
 
-                    span {
-                        font-size: 1.4rem;
-                        font-family: ordibehesht;
-                    }
-                }
+					.item3-text {
+						display: flex;
+						flex-direction: column;
+						color: var(--color-primary-main);
 
-                &.item3 {
-                    grid-area: news;
-                    height: 100px;
-                    min-width: 134px;
-                    background-color: var(--color-background-secondary);
-                    display: flex;
-                    align-items: center;
+						span {
+							font-size: 1.4rem;
+							font-family: ordibehesht;
+						}
+					}
 
-                    .item3-text {
-                        display: flex;
-                        flex-direction: column;
-                        color: var(--color-primary-main);
+					img {
+						max-width: 78px;
+						margin-left: -15px;
+						margin-top: -8px;
+						transform: scale(1.1);
+					}
+				}
 
-                        span {
-                            font-size: 1.4rem;
-                            font-family: ordibehesht;
-                        }
-                    }
+				&.item4 {
+					grid-area: book;
+					height: 85px;
+					min-width: 259px;
+					background-image: linear-gradient(
+						90deg,
+						var(--color-primary-main),
+						var(--color-text-primary)
+					);
+					color: var(--color-text-white);
+					display: flex;
+					align-items: center;
+					// filter: grayscale(100%);
+					// pointer-events: none;
 
-                    img {
-                        max-width: 78px;
-                        margin-left: -15px;
-                        margin-top: -8px;
-                        transform: scale(1.1);
-                    }
-                }
+					img {
+						max-width: 150px;
+						transform: translate(5px, -10px) scale(1.5);
+					}
 
-                &.item4 {
-                    grid-area: book;
-                    height: 85px;
-                    min-width: 259px;
-                    background-image: linear-gradient(90deg, var(--color-primary-main), var(--color-text-primary));
-                    color: var(--color-text-white);
-                    display: flex;
-                    align-items: center;
-                    // filter: grayscale(100%);
-                    // pointer-events: none;
+					span {
+						white-space: nowrap;
+						font-size: 1.6rem;
+						transform: translateX(-30px);
+						font-family: ordibehesht;
+					}
+				}
 
-                    img {
-                        max-width: 150px;
-                        transform: translate(5px, -10px) scale(1.5);
-                    }
+				&.item5 {
+					grid-area: answer;
+					background-color: var(--color-background-light);
+					height: 193px;
+					min-width: 89px;
+					opacity: 0.5;
+					display: flex;
+					flex-direction: column;
+					justify-content: space-evenly;
+					align-items: center;
+					filter: grayscale(100%);
+					// pointer-events: none;
 
-                    span {
-                        white-space: nowrap;
-                        font-size: 1.6rem;
-                        transform: translateX(-30px);
-                        font-family: ordibehesht;
-                    }
+					img {
+						margin-top: -12px;
+						max-width: 65px;
+						transform: scale(1.25);
+					}
 
-                }
+					.item5-text {
+						margin-top: -12px;
+						font-size: 1.6rem;
+						display: flex;
+						flex-direction: column;
 
-                &.item5 {
-                    grid-area: answer;
-                    background-color: var(--color-background-light);
-                    height: 193px;
-                    min-width: 89px;
-                    opacity: 0.5;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: space-evenly;
-                    align-items: center;
-                    filter: grayscale(100%);
-                    // pointer-events: none;
+						span {
+							font-family: ordibehesht;
+						}
+					}
+				}
+			}
+		}
+	}
 
-                    img {
-                        margin-top: -12px;
-                        max-width: 65px;
-                        transform: scale(1.25);
-                    }
+	&__update-wrapper {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 16rem;
+		margin: auto;
+		background-color: var(--color-background-primary);
+		border-radius: var(--border-radius-primary);
+		padding: 24px 12px;
+		box-shadow: var(--box-shadow-primary);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 24px;
+		z-index: 100;
+		width: 90%;
 
-                    .item5-text {
-                        margin-top: -12px;
-                        font-size: 1.6rem;
-                        display: flex;
-                        flex-direction: column;
+		&--text {
+			text-align: center;
+			font-size: 0.9rem;
+			font-weight: 600;
+		}
 
-                        span {
-                            font-family: ordibehesht;
-                        }
-                    }
-                }
-            }
-        }
-    }
+		&--btn {
+			font-size: 0.9rem;
+			padding: 6px 16px;
+			background-color: var(--color-background-yellow);
+			border-radius: var(--border-radius-secondary);
+			color: var(--color-primary-main);
+			width: fit-content;
+			text-align: center;
+			margin: auto;
+            cursor: pointer;
+		}
+	}
 }
 </style>
