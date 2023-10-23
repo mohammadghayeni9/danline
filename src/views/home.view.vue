@@ -26,7 +26,7 @@ const sliderImages = ref([
 const usernameComputed = computed(() => localStorage.getItem("username"));
 
 const updateRequiredComputed = computed(
-	() => version?.split(".")[2] != authStore.versionData?.data?.data?.version
+	() => version != authStore.versionData?.data?.data?.version
 );
 
 const showToastForDisableItems = () => {
@@ -41,6 +41,7 @@ const reload = () => location.reload();
 
 onMounted(async () => {
 	await checkForUpdate();
+    console.log(version ,authStore.versionData?.data?.data?.version)
 });
 </script>
 
