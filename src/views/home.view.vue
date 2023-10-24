@@ -25,9 +25,7 @@ const sliderImages = ref([
 ]);
 const usernameComputed = computed(() => localStorage.getItem("username"));
 
-const updateRequiredComputed = computed(
-	() => version != authStore.versionData?.data?.data?.version
-);
+const isUpdateRequired = ref(false);
 
 const showToastForDisableItems = () => {
 	toast.info("این بخش غیرفعال می‌باشد و به زودی فعال خواهد شد");
@@ -35,13 +33,13 @@ const showToastForDisableItems = () => {
 
 const checkForUpdate = async () => {
 	await authStore.getVersion();
+	isUpdateRequired.value = (version != authStore.versionData?.data?.data?.version)
 };
 
 const reload = () => location.reload();
 
-onMounted(async () => {
-	await checkForUpdate();
-    console.log(version ,authStore.versionData?.data?.data?.version)
+onMounted(() => {
+	checkForUpdate();
 });
 </script>
 
@@ -116,7 +114,7 @@ onMounted(async () => {
 				</router-link>
 			</div>
 		</div>
-		<div class="home__update-wrapper" v-if="updateRequiredComputed">
+		<div class="home__update-wrapper" v-if="isUpdateRequired">
 			<div class="home__update-wrapper--text">
 				نسخه بروزرسانی شده نرم افزار در دسترس می‌باشد
 			</div>
