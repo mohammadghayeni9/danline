@@ -2,13 +2,30 @@
 import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
 import OrderCard from "@/components/order/OrderCard.vue";
+import { useOrderStore } from "@/stores/order.js";
 import { useRoute } from "vue-router";
+import { onMounted, computed } from "vue";
 
-const ordersComputed = [
-	{ id: 1, name: "سفارش اول", status: "آماده‌سازی" },
-	{ id: 2, name: "سفارش دوم", status: "ارسال‌شده" },
-	{ id: 3, name: "سفارش سوم", status: "تحویل‌شده" },
-];
+const orderStore = useOrderStore();
+let index = 1;
+const ordersComputed = computed(() => orderStore.orders?.data);
+const ordersMappedComputed = computed(() =>
+	ordersComputed.value?.map((order) => {
+		order.id = index;
+		order.name = "سفارش " + index;
+		index++;
+		return order;
+	})
+);
+const getOrders = () => {
+	orderStore.getOrders();
+};
+
+onMounted(() => {
+	getOrders();
+	index = 1;
+	console.log(ordersMappedComputed)
+});
 const route = useRoute();
 </script>
 
@@ -19,12 +36,18 @@ const route = useRoute();
 		<div class="orders-history__container">
 			<div class="orders-history__container--title">سفارشات پیشین</div>
 			<div class="orders-history__container__orders">
-				<div class="orders-history__container__orders--empty" v-if="!ordersComputed?.length">
+				<div
+					class="orders-history__container__orders--empty"
+					v-if="!ordersComputed?.length"
+				>
 					سفارشی وجود ندارد
 				</div>
-				<div class="orders-history__container__orders__wrapper" v-for="order in ordersComputed">
-                    <OrderCard :oredrCardData="order" />
-                </div>
+				<div
+					class="orders-history__container__orders__wrapper"
+					v-for="order in ordersMappedComputed"
+				>
+					<OrderCard :oredrCardData="order" />
+				</div>
 			</div>
 		</div>
 	</div>
@@ -45,12 +68,16 @@ const route = useRoute();
 			margin-top: 7rem;
 		}
 
-        &__orders {
-            margin-top: 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+		&__orders {
+			margin-top: 24px;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+
+			&--empty {
+				text-align: center;
+			}
+		}
 	}
 }
 </style>

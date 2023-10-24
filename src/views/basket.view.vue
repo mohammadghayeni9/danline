@@ -3,6 +3,7 @@ import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
 import BasketBookCard from "@/components/book/BasketBookCard.vue";
 import BaseButton from "@/components/Base/BaseButton.vue";
+import OrderPageLinkBtn from "@/components/order/OrdersPageLinkBtn.vue";
 import { onMounted, computed, ref } from "vue";
 import { useBookStore } from "@/stores/book.js";
 import { useToast } from "vue-toastification";
@@ -90,16 +91,10 @@ onMounted(() => {
 <template>
 	<div class="basket">
 		<Background />
-		<HeaderPage :searchInput="false" back-url="/book-search" />
+		<HeaderPage :searchInput="false" back-url="/book-search" :rightSectionHeader="OrderPageLinkBtn" />
 		<div class="basket__container">
 			<div class="basket__container__header">
 				<div class="basket__container__header--title">سبد خرید شما</div>
-				<router-link
-					to="/orders-history"
-					class="basket__container__header--options"
-				>
-					سفارشات پیشین
-				</router-link>
 			</div>
 			<div class="basket__container__main">
 				<div
@@ -193,15 +188,6 @@ onMounted(() => {
 
 			&--title {
 				font-weight: 700;
-			}
-
-			&--options {
-				font-size: 0.8rem;
-				padding: 5px 10px;
-				color: var(--color-primary-main);
-				border: 1px solid var(--color-background-yellow);
-				border-radius: var(--border-radius-secondary);
-				cursor: pointer;
 			}
 		}
 

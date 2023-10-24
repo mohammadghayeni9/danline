@@ -10,12 +10,12 @@ export const useOrderStore = defineStore({
 
 	actions: {
 		async getOrders() {
-			// try {
-			// 	const response = await axios.get("");
-			// 	this.orders = response;
-			// } catch (error) {
-			// 	console.log(error.response);
-			// }
+			try {
+				const response = await axios.post("/book/get-status/");
+				this.orders = response;
+			} catch (error) {
+				console.log(error.response);
+			}
 		},
 		async getBookDetail(pk) {
 			// try {

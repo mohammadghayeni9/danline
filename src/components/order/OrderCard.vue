@@ -1,6 +1,6 @@
 <script setup>
-import { toRefs } from "vue";
-import { useRoute } from "vue-router";
+import { toRefs, onMounted, ref } from "vue";
+import computeRelativeDate from "@/utils/dateUtils";
 
 const props = defineProps({
 	oredrCardData: {
@@ -11,55 +11,79 @@ const props = defineProps({
 
 const { oredrCardData } = toRefs(props);
 
-const route = useRoute();
+const relativeDateRef = ref("");
 
+onMounted(() => {
+	relativeDateRef.value = computeRelativeDate(
+		oredrCardData.value?.date_time
+	);
+});
 </script>
 
 <template>
 	<div class="order-card">
-        <div class="order-card--title">{{ oredrCardData?.name }}</div>
-        <div class="order-card__actions">
-            <div class="order-card__actions--status">{{ oredrCardData?.status }}</div>
-            <router-link :to="`/order-detail/${oredrCardData?.id}`" class="order-card__actions--detail-link">جزئیات</router-link>
-        </div>
-    </div>
+		<div class="order-card__header">
+			<div class="order-card__header--title">{{ oredrCardData?.name }}</div>
+			<div class="order-card__header--date">{{ relativeDateRef }}</div>
+		</div>
+		<div class="order-card__actions">
+			<div class="order-card__actions--status">
+				{{ oredrCardData?.status }}
+			</div>
+			<router-link
+				:to="`/order-detail/${oredrCardData?.id}`"
+				class="order-card__actions--detail-link"
+				>جزئیات</router-link
+			>
+		</div>
+	</div>
 </template>
 
 <style lang="scss" scoped>
 .order-card {
-    padding: 12px;
-    border-radius: var(--border-radius-primary);
-    box-shadow: var(--box-shadow-secondary);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    font-weight: 500;
-    background-color: var(--color-background-lighter);
+	padding: 12px;
+	border-radius: var(--border-radius-primary);
+	box-shadow: var(--box-shadow-secondary);
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	font-weight: 500;
+	background-color: var(--color-background-lighter);
 
-    &--title {
-        font-size: 0.9rem;
-    }
-
-    &__actions {
+	&__header {
         display: flex;
         align-items: center;
         justify-content: space-between;
+		&--title {
+			font-size: 0.9rem;
+            font-weight: 500;
+		}
+		&--date {
+			font-size: 0.8rem;
+            font-weight: 300;
+		}
+	}
 
-        &--status {
-            font-size: 0.8rem;
-            padding: 4px 8px;
-            border: 1px solid var(--color-background-yellow);
-            border-radius: var(--border-radius-secondary);
-            color: var(--color-primary-main);
-        }
+	&__actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
 
-        &--detail-link {
-            font-size: 0.9rem;
-            padding: 4px 12px;
-            background-color: var(--color-background-yellow);
-            border-radius: var(--border-radius-secondary);
-            color: var(--color-primary-main);
-        }
-    }
+		&--status {
+			font-size: 0.8rem;
+			padding: 4px 8px;
+			border: 1px solid var(--color-background-yellow);
+			border-radius: var(--border-radius-secondary);
+			color: var(--color-primary-main);
+		}
+
+		&--detail-link {
+			font-size: 0.9rem;
+			padding: 4px 12px;
+			background-color: var(--color-background-yellow);
+			border-radius: var(--border-radius-secondary);
+			color: var(--color-primary-main);
+		}
+	}
 }
 </style>

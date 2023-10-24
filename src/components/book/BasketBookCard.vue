@@ -19,7 +19,7 @@ const { bookCardData } = toRefs(props);
 const bookStore = useBookStore();
 
 const bookImageComputed = computed(
-	() => apiConstants.baseURL + bookCardData.value?.pictures?.[0]
+	() => Array.isArray(bookCardData.value?.pictures) ? (apiConstants.baseURL + bookCardData.value?.pictures?.[0]) : (apiConstants.baseURL + bookCardData.value?.pictures) 
 );
 const bookPriceComputed = computed(() =>
 	Number(bookCardData?.value?.price)?.toLocaleString("en-US")
