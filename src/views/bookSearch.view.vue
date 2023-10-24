@@ -134,7 +134,7 @@ onMounted(() => {
 	text-align: center;
 
 	&__header {
-		margin-top: 10rem;
+		margin-top: 5rem;
 		transition: all 0.4s ease;
 		position: relative;
 
@@ -154,10 +154,11 @@ onMounted(() => {
 
 			.book-search__header-logo {
 				opacity: 0;
+				margin-top: -6.5rem;
 			}
 
 			.book-search__header-search {
-				margin-top: -4rem;
+				margin-top: -6rem;
 			}
 		}
 

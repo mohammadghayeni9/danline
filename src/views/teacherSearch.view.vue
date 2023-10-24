@@ -77,7 +77,7 @@ onMounted(() => {
     text-align: center;
 
     &__header {
-        margin-top: 10rem;
+        margin-top: 6.5rem;
         transition: all 0.4s ease;
 
         &-logo {
