@@ -13,7 +13,7 @@ const route = useRoute();
         <div class="payment__success" v-if="route.query.STATUS == 'OK'">پرداخت با <span class="success">موفقیت</span> انجام شد</div>
         <div class="payment__error" v-else-if="route.query.STATUS == 'NOK'">پرداخت با <span class="danger">شکست</span> همراه شد</div>
         <div class="payment__undefind" v-else >نتیجه پرداخت نامشخص</div>
-        <router-link to="/" class="payment__back-btn">بازگشت به خانه</router-link>
+        <router-link to="/orders-history" class="payment__back-btn">بازگشت به صفحه سفارشات</router-link>
     </div>
 </template>
 
@@ -64,7 +64,8 @@ const route = useRoute();
         color: initial;
         border-radius: var(--border-radius-primary);
         border: 1px solid var(--color-text-primary);
-        max-width: 150px;
+        max-width: 200px;
+        font-size: 0.9rem;
         padding: 5px;
     }
 }

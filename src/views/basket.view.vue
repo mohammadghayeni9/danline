@@ -54,6 +54,9 @@ const finalizeOrder = () => {
 					.then(() => {
 						loading.value = false;
 						if (bookStore.paymentLink?.status == 200) {
+							toast.info(
+								"در حال انتقال به درگاه پرداخت..."
+							);
 							removeAllBooks();
 							window.location.href =
 								bookStore.paymentLink?.data?.data?.url;

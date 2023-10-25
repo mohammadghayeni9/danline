@@ -17,6 +17,7 @@ const ordersMappedComputed = computed(() =>
 		return order;
 	})
 );
+const ordersReversedComputed = computed(() => ordersMappedComputed.value?.reverse())
 const getOrders = () => {
 	orderStore.getOrders();
 };
@@ -24,9 +25,7 @@ const getOrders = () => {
 onMounted(() => {
 	getOrders();
 	index = 1;
-	console.log(ordersMappedComputed)
 });
-const route = useRoute();
 </script>
 
 <template>
@@ -44,7 +43,7 @@ const route = useRoute();
 				</div>
 				<div
 					class="orders-history__container__orders__wrapper"
-					v-for="order in ordersMappedComputed"
+					v-for="order in ordersReversedComputed"
 				>
 					<OrderCard :oredrCardData="order" />
 				</div>
