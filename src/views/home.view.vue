@@ -33,13 +33,29 @@ const showToastForDisableItems = () => {
 
 const checkForUpdate = async () => {
 	await authStore.getVersion();
-	isUpdateRequired.value = (version != authStore.versionData?.data?.data?.version)
+	if (JSON.parse(localStorage.getItem("isUpdateRequired")) == null) {
+		const clientVersionArray = version.split(".");
+		const serverVersionArray = authStore.versionData?.data?.data?.version?.split(".");
+		if (Number(clientVersionArray[0]) >= Number(serverVersionArray[0]) && 
+			Number(clientVersionArray[1]) >= Number(serverVersionArray[1]) &&
+			Number(clientVersionArray[2]) >= Number(serverVersionArray[2])
+		) {
+			isUpdateRequired.value = false;
+		} else {
+			isUpdateRequired.value = true;
+		}
+	} else {
+		setTimeout(() => localStorage.removeItem("isUpdateRequired"), 60000)
+	}
 };
 
-const reload = () => location.reload();
+const reload = () => {
+	localStorage.setItem("isUpdateRequired", JSON.stringify(false));
+	location.reload();
+};
 
 onMounted(() => {
-	checkForUpdate();
+	setTimeout(() => checkForUpdate(), 2000)
 });
 </script>
 
@@ -117,6 +133,15 @@ onMounted(() => {
 		<div class="home__update-wrapper" v-if="isUpdateRequired">
 			<div class="home__update-wrapper--text">
 				نسخه بروزرسانی شده نرم افزار در دسترس می‌باشد
+			</div>
+			<div class="home__update-wrapper__version">
+				<span class="home__update-wrapper__version--old"
+					>نسخه شما: {{ version }}</span
+				>
+				<span class="home__update-wrapper__version--new"
+					>نسخه جدید:
+					{{ authStore.versionData?.data?.data?.version }}</span
+				>
 			</div>
 			<div class="home__update-wrapper--btn" @click="reload">
 				دریافت نسخه جدید
@@ -379,6 +404,21 @@ onMounted(() => {
 		z-index: 100;
 		width: 90%;
 
+		&__version {
+			display: flex;
+			justify-content: space-around;
+			align-items: center;
+			font-size: 0.85rem;
+
+			&--old {
+				color: var(--color-background-red);
+			}
+
+			&--new {
+				color: var(--color-background-green);
+			}
+		}
+
 		&--text {
 			text-align: center;
 			font-size: 0.9rem;
@@ -394,7 +434,7 @@ onMounted(() => {
 			width: fit-content;
 			text-align: center;
 			margin: auto;
-            cursor: pointer;
+			cursor: pointer;
 		}
 	}
 }
