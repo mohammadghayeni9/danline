@@ -1,7 +1,7 @@
 <script setup>
 import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
-import cameraImage from "@/assets/images/camera.png"
+import cameraImage from "@/assets/images/camera.png";
 import SellBookHeaderPage from "@/components/book/SellBookHeaderPage.vue";
 import { computed, ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
@@ -92,19 +92,41 @@ const loading = ref(false);
 			<div class="sell-book-form__pictures--header">تصاویر</div>
 			<div class="sell-book-form__pictures__wrapper">
 				<div class="sell-book-form__pictures__wrapper__picture-box">
-                    <img :src="profileImageComputed" class="sell-book-form__pictures__wrapper__picture-box--image">
-                    <label for="upload-image" class="sell-book-form__pictures__wrapper__picture-box--upload">
-                        <img :src="cameraImage">
-                    </label>
-                    <input type="file" @change="uploadImage" hidden id="upload-image">
-                </div>
-                <div class="sell-book-form__pictures__wrapper__picture-box">
-                    <img :src="profileImageComputed" class="sell-book-form__pictures__wrapper__picture-box--image">
-                    <label for="upload-image" class="sell-book-form__pictures__wrapper__picture-box--upload">
-                        <img :src="cameraImage">
-                    </label>
-                    <input type="file" @change="uploadImage" hidden id="upload-image">
-                </div>
+					<img
+						:src="profileImageComputed"
+						class="sell-book-form__pictures__wrapper__picture-box--image"
+					/>
+					<label
+						for="upload-image"
+						class="sell-book-form__pictures__wrapper__picture-box--upload"
+					>
+						<img :src="cameraImage" />
+					</label>
+					<input
+						type="file"
+						@change="uploadImage"
+						hidden
+						id="upload-image"
+					/>
+				</div>
+				<div class="sell-book-form__pictures__wrapper__picture-box">
+					<img
+						:src="profileImageComputed"
+						class="sell-book-form__pictures__wrapper__picture-box--image"
+					/>
+					<label
+						for="upload-image"
+						class="sell-book-form__pictures__wrapper__picture-box--upload"
+					>
+						<img :src="cameraImage" />
+					</label>
+					<input
+						type="file"
+						@change="uploadImage"
+						hidden
+						id="upload-image"
+					/>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -139,48 +161,47 @@ const loading = ref(false);
 		}
 	}
 
-    &__pictures {
-        display: flex;
-        flex-direction: column;
-        &--header {
-            margin: 2rem 0 1.25rem;
-            text-align: right;
-            font-weight: 600;
-        }
+	&__pictures {
+		display: flex;
+		flex-direction: column;
+		&--header {
+			margin: 2rem 0 1.25rem;
+			text-align: right;
+			font-weight: 600;
+		}
 
-        &__wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
+		&__wrapper {
+			display: flex;
+			align-items: center;
+			justify-content: space-around;
 
-            &__picture-box {
-                overflow: hidden;
-                position: relative;
-                width: 110px;
-                height: 152px;
-                border: 1px solid;
-                border-radius: 5px;
-                border: 2px solid var(--color-background-yellow);
+			&__picture-box {
+				overflow: hidden;
+				position: relative;
+				width: 110px;
+				height: 152px;
+				border: 1px solid;
+				border-radius: 5px;
+				border: 2px solid var(--color-background-yellow);
 
-                &--image {
+				&--image {
+				}
 
-                }
+				&--upload {
+					position: absolute;
+					right: 0;
+					left: 0;
+					margin: auto;
+					background-color: var(--color-background-lighter);
+					height: 100%;
 
-                &--upload {
-                    position: absolute;
-                    right: 0;
-                    left: 0;
-                    margin: auto;
-                    background-color: var(--color-background-lighter);
-                    height: 100%;
-
-                    img {
-                        top: 50%;
-                        transform: translateY(-50%);
-                    }
-                }
-            }
-        }
-    }
+					img {
+						top: 50%;
+						transform: translateY(-50%);
+					}
+				}
+			}
+		}
+	}
 }
 </style>
