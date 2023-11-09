@@ -34,6 +34,7 @@ const address = ref(null);
 const postalCode = ref(null);
 const isFinalStep = ref(false);
 const loading = ref(false);
+const emptyBasketTitle = ref("سبد خرید شما خالی می‌باشد");
 
 const orderBtnTitleComputed = computed(() =>
 	isFinalStep.value ? "پرداخت" : "ثبت سفارش"
@@ -48,15 +49,21 @@ const finalizeOrder = () => {
 		) {
 			try {
 				loading.value = true;
-				let basketBookIds = basketBooks.value?.map((book) => {return {id: book.id}});
+				let basketBookIds = basketBooks.value?.map((book) => {
+					return { id: book.id };
+				});
 				bookStore
-					.finalizeOrder(basketBookIds, postalCode.value, address.value)
+					.finalizeOrder(
+						basketBookIds,
+						postalCode.value,
+						address.value
+					)
 					.then(() => {
 						loading.value = false;
 						if (bookStore.paymentLink?.status == 200) {
-							toast.info(
-								"در حال انتقال به درگاه پرداخت..."
-							);
+							toast.info("در حال انتقال به درگاه پرداخت...");
+							emptyBasketTitle.value =
+								"در حال انتقال به درگاه پرداخت...";
 							removeAllBooks();
 							window.location.href =
 								bookStore.paymentLink?.data?.data?.url;
@@ -94,7 +101,11 @@ onMounted(() => {
 <template>
 	<div class="basket">
 		<Background />
-		<HeaderPage :searchInput="false" back-url="/book-search" :rightSectionHeader="OrderPageLinkBtn" />
+		<HeaderPage
+			:searchInput="false"
+			back-url="/book-search"
+			:rightSectionHeader="OrderPageLinkBtn"
+		/>
 		<div class="basket__container">
 			<div class="basket__container__header">
 				<div class="basket__container__header--title">سبد خرید شما</div>
@@ -104,7 +115,7 @@ onMounted(() => {
 					class="basket__container__main--empty"
 					v-if="!basketBooks?.length"
 				>
-					سبد خرید شما خالی می‌باشد
+					{{ emptyBasketTitle }}
 				</div>
 				<BasketBookCard
 					v-if="!isFinalStep"
