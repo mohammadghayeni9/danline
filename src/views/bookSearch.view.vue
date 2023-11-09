@@ -9,6 +9,7 @@ import SearchTypes from "@/components/tab/SearchTypes.vue";
 import ResultSearchCard from "@/components/book/ResultSearchCard.vue";
 import loadingDots from "@/components/loadingDots.vue";
 import BookHeaderPage from "@/components/book/BookHeaderPage.vue";
+import SellBookHeaderPage from "@/components/book/SellBookHeaderPage.vue";
 import { computed, ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useBookStore } from "@/stores/book";
@@ -69,6 +70,14 @@ const computeBookTypeByKey = (key) => {
 			return "notFound";
 	}
 };
+const isBuyTabActive = ref(true);
+const changeTab = (value) => {
+	isBuyTabActive.value = value;
+};
+
+const goToBookSellForm = () => {
+	router.push("/sell-book-form");
+}
 
 onMounted(() => {
 	if (bookStore.searchInputValue) {
@@ -81,11 +90,16 @@ onMounted(() => {
 <template>
 	<div class="book-search" @keyup.enter="searchBooks">
 		<Background />
-		<HeaderPage back-url="/" :rightSectionHeader="BookHeaderPage" />
+		<HeaderPage back-url="/" :rightSectionHeader="isBuyTabActive ? BookHeaderPage : SellBookHeaderPage" />
 		<div class="book-search__header" :class="{ active: activeSearch }">
 			<mainLogoSVG class="book-search__header-logo" />
-			<SearchBook class="book-search__header-tab" v-if="!activeSearch" />
+			<SearchBook
+				class="book-search__header-tab"
+				v-if="!activeSearch"
+				@selectSearchType="changeTab"
+			/>
 			<BaseSearch
+				v-if="isBuyTabActive"
 				class="book-search__header-search mt-5"
 				placeholder="عنوان کتاب، نام نویسنده..."
 				v-model="searchInputValue"
@@ -93,6 +107,7 @@ onMounted(() => {
 				:searchHandler="searchBooks"
 			/>
 			<BaseButton
+				v-if="!activeSearch && isBuyTabActive"
 				color="var(--color-text-white)"
 				background-color="var(--color-background-main)"
 				radius="15px"
@@ -100,7 +115,16 @@ onMounted(() => {
 				title="جستجو"
 				@click="searchBooks"
 				height="40px"
-				v-if="!activeSearch"
+			/>
+			<BaseButton
+				v-if="!isBuyTabActive"
+				color="var(--color-text-white)"
+				background-color="var(--color-background-main)"
+				radius="15px"
+				class="book-search__header--sell-btn"
+				title="ثبت کتاب جدید"
+				@click="goToBookSellForm"
+				height="40px"
 			/>
 		</div>
 		<div class="book-search__content" v-if="activeSearch">
@@ -162,6 +186,12 @@ onMounted(() => {
 			}
 		}
 
+		&--sell-btn {
+			font-size: 0.9rem;
+			width: fit-content;
+			margin: 2.5rem auto;
+		}
+
 		&-search {
 			border: 1px solid var(--color-primary-main);
 			padding: 5px;
@@ -182,6 +212,7 @@ onMounted(() => {
 		width: 120px;
 		margin: auto;
 		margin-top: 20px;
+		font-size: 0.9rem;
 	}
 
 	&__content {

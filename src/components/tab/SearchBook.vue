@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useToast } from 'vue-toastification'
 
 const toast = useToast();
@@ -15,18 +15,15 @@ const changeTab = (value) => {
     emits('selectSearchType', value)
 }
 
-const showToastForDisableItems = () => {
-    toast.info("این بخش غیرفعال می‌باشد و به زودی فعال خواهد شد")
-}
 </script>
 
 <template>
     <div class="search-tab">
         <div class="search-tab_container">
-            <div class="search-tab_container_btn buy-btn" :class="{ 'active': isBuyStrategy }">
+            <div class="search-tab_container_btn buy-btn" :class="{ 'active': isBuyStrategy }" @click="changeTab(true)">
                 خرید کتاب
             </div>
-            <div class="search-tab_container_btn sale-btn" :class="{ 'active': !isBuyStrategy }" @click="showToastForDisableItems">
+            <div class="search-tab_container_btn sale-btn" :class="{ 'active': !isBuyStrategy }" @click="changeTab(false)">
                 فروش کتاب
             </div>
         </div>

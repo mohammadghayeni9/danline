@@ -47,5 +47,6 @@ const { backgroundColor, color, title, radius } = toRefs(props)
     display: flex;
     justify-content: center;
     min-height: v-bind(height);
+    white-space: nowrap;
 }
 </style>

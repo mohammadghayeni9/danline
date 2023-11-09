@@ -17,6 +17,7 @@ import paymentView from "@/views/payment.view.vue";
 import basketView from "@/views/basket.view.vue";
 import ordersHistoryView from "@/views/ordersHistory.view.vue";
 import orderDetailView from "@/views/orderDetail.view.vue";
+import sellBookFormView from "@/views/sellBookForm.view.vue";
 
 const router = createRouter({
 	history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -115,6 +116,11 @@ const router = createRouter({
 			path: "/order-detail/:id",
 			name: "order-detail",
 			component: orderDetailView,
+		},
+		{
+			path: "/sell-book-form",
+			name: "sell-book-form",
+			component: sellBookFormView,
 		},
 	],
 });
