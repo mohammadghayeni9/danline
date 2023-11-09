@@ -35,17 +35,26 @@ const checkForUpdate = async () => {
 	await authStore.getVersion();
 	if (JSON.parse(localStorage.getItem("isUpdateRequired")) == null) {
 		const clientVersionArray = version.split(".");
-		const serverVersionArray = authStore.versionData?.data?.data?.version?.split(".");
-		if (Number(clientVersionArray[0]) >= Number(serverVersionArray[0]) && 
-			Number(clientVersionArray[1]) >= Number(serverVersionArray[1]) &&
-			Number(clientVersionArray[2]) >= Number(serverVersionArray[2])
-		) {
-			isUpdateRequired.value = false;
-		} else {
+		const serverVersionArray =
+			authStore.versionData?.data?.data?.version?.split(".");
+		if (Number(clientVersionArray[0]) < Number(serverVersionArray[0])) {
 			isUpdateRequired.value = true;
+		} else if (
+			Number(clientVersionArray[0]) == Number(serverVersionArray[0]) &&
+			Number(clientVersionArray[1]) < Number(serverVersionArray[1])
+		) {
+			isUpdateRequired.value = true;
+		} else if (
+			Number(clientVersionArray[0]) == Number(serverVersionArray[0]) &&
+			Number(clientVersionArray[1]) == Number(serverVersionArray[1]) &&
+			Number(clientVersionArray[2]) < Number(serverVersionArray[2])
+		) {
+			isUpdateRequired.value = true;
+		} else {
+			isUpdateRequired.value = false;
 		}
 	} else {
-		setTimeout(() => localStorage.removeItem("isUpdateRequired"), 60000)
+		setTimeout(() => localStorage.removeItem("isUpdateRequired"), 60000);
 	}
 };
 
@@ -55,7 +64,7 @@ const reload = () => {
 };
 
 onMounted(() => {
-	setTimeout(() => checkForUpdate(), 2000)
+	setTimeout(() => checkForUpdate(), 2000);
 });
 </script>
 
