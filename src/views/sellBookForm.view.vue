@@ -3,25 +3,51 @@ import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
 import cameraImage from "@/assets/images/camera.png";
 import SellBookHeaderPage from "@/components/book/SellBookHeaderPage.vue";
-import { computed, ref, onMounted } from "vue";
+import { computed, ref, onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
 import { useBookStore } from "@/stores/book";
+import BaseButton from "@/components/Base/BaseButton.vue";
 
 const router = useRouter();
 const bookStore = useBookStore();
 
-const title = ref(null);
-const author = ref(null);
-const subject = ref(null);
-const price = ref(null);
-const status = ref(null);
+const profileImageComputed = computed(() => null);
+
+const bookData = reactive({
+	title: "",
+	author: "",
+	subject: "",
+	price: "",
+	status: "",
+	description: "",
+	kind: "",
+});
+
 const statusItems = ref([
 	{ title: "نو", value: "نو" },
 	{ title: "در حد نو", value: "در حد نو" },
 	{ title: "قابل قبول", value: "قابل قبول" },
 ]);
-const description = ref(null);
+const subjectItems = ref([{ title: "مذهبی", value: 1 }]);
+const kindItems = ref([
+	{ title: "کتاب", value: "B" },
+	{ title: "جزوه", value: "H" },
+]);
+
 const loading = ref(false);
+const isCheckedRules = ref(false);
+
+const saveBookForSale = () => {
+	loading.value = true;
+	bookStore
+		.saveBookForSale(bookData)
+		.then(() => {
+			loading.value = false;
+		})
+		.catch((error) => {
+			loading.value = false;
+		});
+};
 </script>
 
 <template>
@@ -36,7 +62,7 @@ const loading = ref(false);
 		</div>
 		<div class="sell-book-form__form">
 			<v-text-field
-				v-model="title"
+				v-model="bookData.title"
 				class="sell-book-form__form--title"
 				base-color="var(--color-primary-main)"
 				color="var(--color-primary-main)"
@@ -44,7 +70,7 @@ const loading = ref(false);
 				variant="underlined"
 			></v-text-field>
 			<v-text-field
-				v-model="author"
+				v-model="bookData.author"
 				class="sell-book-form__form--title"
 				base-color="var(--color-primary-main)"
 				color="var(--color-primary-main)"
@@ -52,15 +78,7 @@ const loading = ref(false);
 				variant="underlined"
 			></v-text-field>
 			<v-text-field
-				v-model="subject"
-				class="sell-book-form__form--title"
-				base-color="var(--color-primary-main)"
-				color="var(--color-primary-main)"
-				label="موضوع *"
-				variant="underlined"
-			></v-text-field>
-			<v-text-field
-				v-model="price"
+				v-model="bookData.price"
 				class="sell-book-form__form--title"
 				base-color="var(--color-primary-main)"
 				color="var(--color-text-primary)"
@@ -68,7 +86,31 @@ const loading = ref(false);
 				variant="underlined"
 			></v-text-field>
 			<v-select
-				v-model="status"
+				v-model="bookData.kind"
+				:items="kindItems"
+				class="sell-book-form__form--title"
+				item-value="value"
+				item-title="title"
+				base-color="var(--color-primary-main)"
+				color="var(--color-primary-main)"
+				label="نوع *"
+				variant="underlined"
+				dir="rtl"
+			></v-select>
+			<v-select
+				v-model="bookData.subject"
+				:items="subjectItems"
+				class="sell-book-form__form--title"
+				item-value="value"
+				item-title="title"
+				base-color="var(--color-primary-main)"
+				color="var(--color-primary-main)"
+				label="موضوع *"
+				variant="underlined"
+				dir="rtl"
+			></v-select>
+			<v-select
+				v-model="bookData.status"
 				:items="statusItems"
 				class="sell-book-form__form--title"
 				item-value="value"
@@ -80,7 +122,7 @@ const loading = ref(false);
 				dir="rtl"
 			></v-select>
 			<v-textarea
-				v-model="description"
+				v-model="bookData.description"
 				class="sell-book-form__form--title"
 				base-color="var(--color-primary-main)"
 				color="var(--color-primary-main)"
@@ -102,6 +144,10 @@ const loading = ref(false);
 					>
 						<img :src="cameraImage" />
 					</label>
+					<span
+						class="sell-book-form__pictures__wrapper__picture-box--title"
+						>تصویر روی جلد</span
+					>
 					<input
 						type="file"
 						@change="uploadImage"
@@ -120,6 +166,10 @@ const loading = ref(false);
 					>
 						<img :src="cameraImage" />
 					</label>
+					<span
+						class="sell-book-form__pictures__wrapper__picture-box--title"
+						>تصویر صفحه شناسنامه</span
+					>
 					<input
 						type="file"
 						@change="uploadImage"
@@ -128,6 +178,38 @@ const loading = ref(false);
 					/>
 				</div>
 			</div>
+		</div>
+		<div class="sell-book-form__action">
+			<div class="sell-book-form__action__checkbox">
+				<v-checkbox
+					v-model="isCheckedRules"
+					label="red"
+					color="red"
+					value="red"
+					hide-details
+				>
+					<template v-slot:label>
+						<div>
+							<router-link
+								class="sell-book-form__action__checkbox--rule"
+								to="/"
+								v-bind="props"
+							>
+								قوانین
+							</router-link>
+							مربوط به فروش کتاب را مطالعه نموده‌ام
+						</div>
+					</template>
+				</v-checkbox>
+			</div>
+			<BaseButton
+				class="sell-book-form__action--btn"
+				title="بارگذاری"
+				height="40px"
+				background-color="var(--color-background-yellow)"
+				:isLoading="loading"
+				@click="saveBookForSale"
+			/>
 		</div>
 	</div>
 </template>
@@ -176,7 +258,6 @@ const loading = ref(false);
 			justify-content: space-around;
 
 			&__picture-box {
-				overflow: hidden;
 				position: relative;
 				width: 110px;
 				height: 152px;
@@ -185,6 +266,15 @@ const loading = ref(false);
 				border: 2px solid var(--color-background-yellow);
 
 				&--image {
+				}
+
+				&--title {
+					position: absolute;
+					right: 0;
+					left: 0;
+					bottom: -20px;
+					margin: auto;
+					font-size: 0.65rem;
 				}
 
 				&--upload {
@@ -201,6 +291,30 @@ const loading = ref(false);
 					}
 				}
 			}
+		}
+	}
+
+	&__action {
+		margin-top: 2.75rem;
+		margin-bottom: 2rem;
+		display: flex;
+		flex-direction: column;
+
+		&__checkbox {
+			&--rule {
+				font-weight: bold;
+				color: var(--color-primary-main);
+			}
+		}
+
+		&--btn {
+			margin-top: -0.25rem;
+			margin-right: auto;
+			max-width: 85px;
+			background-color: var(--color-primary-main);
+			border-radius: var(--border-radius-primary);
+			color: var(--color-text-white);
+			font-size: 0.9rem;
 		}
 	}
 }

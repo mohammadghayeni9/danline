@@ -11,6 +11,7 @@ export const useBookStore = defineStore({
 		basketIsVisible: false,
 		paymentLink: null,
 		basket: [],
+		sellBookData: null
 	}),
 
 	actions: {
@@ -82,6 +83,21 @@ export const useBookStore = defineStore({
 		removeAllBooks() {
 			this.basket = [];
 			localStorage.setItem("basket", JSON.stringify(this.basket));
+		},
+		async saveBookForSale(bookData) {
+			console.log(bookData)
+			try {
+				const response = await axios.post("/book/sales-books/", {
+					kind: bookData.kind,
+					name: bookData.title,
+					price: bookData.price,
+					description: bookData.description,
+					category: bookData.subject
+				});
+				this.sellBookData = response;
+			} catch (error) {
+				console.log(error.response);
+			}
 		},
 	},
 });
