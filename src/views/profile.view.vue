@@ -10,6 +10,7 @@ import ProfileForm from '@/components/settingCards/account/ProfileForm.vue';
 import ChangePassword from '@/components/settingCards/account/ChangePassword.vue';
 import ContactusCard from '@/components/settingCards/ContactusCard.vue'
 import backSVG from '@/components/svgs/back.svg';
+import apiConstants from '@/constants/api';
 import AppSettingCard from '@/components/settingCards/AppSettingCard.vue';
 
 import { useAuthStore } from '@/stores/auth.js';
@@ -57,18 +58,19 @@ const activeComponent = computed(() => {
     }
 });
 
-const imageFile = ref(null);
-const profileImageComputed = computed(() => imageFile.value || localStorage.getItem("image") || placeholderImage)
+const imageFile = computed(() => apiConstants.baseURL + authStore.userProfileData?.data?.data?.information_of_user?.picture);
+const profileImageComputed = computed(() => imageFile.value || placeholderImage)
 const userProfile = computed(() => authStore.userProfileData?.data?.data?.information_of_user);
 
 const uploadImage = (e) => {
     const file = e.target?.files?.[0]; 
     if (file) {
         const formData = new FormData()
-        formData.append(file.name, file)
+        formData.append("picture", file)
         authStore.uploadProfilePicture(formData)
-        .then(() => {
+        .then(async () => {
             if (authStore.uploadProfilePictureData?.status == 200) {
+                await authStore.getUserProfile();
                 toast.success("عکس با موفقیت بارگذاری شد")
             } else {
                 toast.error("مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید")
@@ -76,12 +78,6 @@ const uploadImage = (e) => {
         })
         .catch(() => {
             toast.error("مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید")
-        })
-        const fileReader = new FileReader()
-        fileReader.readAsDataURL(file)
-        fileReader.addEventListener("load", function () {
-            imageFile.value = this.result
-            localStorage.setItem("image", this.result)
         })
     }
 }

@@ -79,12 +79,6 @@ const goToBookSellForm = () => {
 	router.push("/sell-book-form");
 }
 
-onMounted(() => {
-	if (bookStore.searchInputValue) {
-		activeSearch.value = true;
-		searchInputValue.value = bookStore.searchInputValue;
-	}
-});
 </script>
 
 <template>

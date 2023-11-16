@@ -11,7 +11,10 @@ import BaseButton from "@/components/Base/BaseButton.vue";
 const router = useRouter();
 const bookStore = useBookStore();
 
-const profileImageComputed = computed(() => null);
+const coverPicture = ref(null);
+const certificatePicture = ref(null);
+const otherPicture = ref(null);
+const uploadedPictures = ref([]);
 
 const bookData = reactive({
 	title: "",
@@ -23,12 +26,12 @@ const bookData = reactive({
 	kind: "",
 });
 
-const statusItems = ref([
-	{ title: "نو", value: "نو" },
-	{ title: "در حد نو", value: "در حد نو" },
-	{ title: "قابل قبول", value: "قابل قبول" },
-]);
-const subjectItems = ref([{ title: "مذهبی", value: 1 }]);
+const statusItems = computed(
+	() => bookStore.statusItems?.data?.data?.quality_list
+);
+const subjectItems = computed(
+	() => bookStore.subjectItems?.data?.data?.category
+);
 const kindItems = ref([
 	{ title: "کتاب", value: "B" },
 	{ title: "جزوه", value: "H" },
@@ -41,13 +44,46 @@ const saveBookForSale = () => {
 	loading.value = true;
 	bookStore
 		.saveBookForSale(bookData)
-		.then(() => {
+		.then(async () => {
 			loading.value = false;
+			if (bookStore.sellBookData?.status == 200) {
+				for (const picture of uploadedPictures.value) {
+					const bookId = bookStore.sellBookData.data.data.book_id;
+					console.log(bookId);
+					await uploadBookPicture(picture, bookId);
+				}
+			}
 		})
 		.catch((error) => {
 			loading.value = false;
 		});
 };
+
+const uploadBookPicture = async (picture, bookId) => {
+	if (picture) {
+		const formData = new FormData();
+		formData.append("picture", picture);
+		formData.append("book_id", bookId);
+		await bookStore.uploadBookPicture(formData);
+	}
+};
+
+const uploadCover = (event) => {
+	uploadedPictures.value[0] = event.target?.files?.[0];
+};
+
+const uploadCertificate = (event) => {
+	uploadedPictures.value[1] = event.target?.files?.[0];
+};
+
+const uploadOtherPicture = (event) => {
+	uploadedPictures.value[2] = event.target?.files?.[0];
+};
+
+onMounted(() => {
+	bookStore.getStatusItems();
+	bookStore.getSubjectItems();
+});
 </script>
 
 <template>
@@ -85,6 +121,14 @@ const saveBookForSale = () => {
 				label="قیمت(تومان) *"
 				variant="underlined"
 			></v-text-field>
+			<v-text-field
+				v-model="bookData.course"
+				class="sell-book-form__form--title"
+				base-color="var(--color-primary-main)"
+				color="var(--color-text-primary)"
+				label="درس مرتبط"
+				variant="underlined"
+			></v-text-field>
 			<v-select
 				v-model="bookData.kind"
 				:items="kindItems"
@@ -101,8 +145,8 @@ const saveBookForSale = () => {
 				v-model="bookData.subject"
 				:items="subjectItems"
 				class="sell-book-form__form--title"
-				item-value="value"
-				item-title="title"
+				item-value="id"
+				item-title="name"
 				base-color="var(--color-primary-main)"
 				color="var(--color-primary-main)"
 				label="موضوع *"
@@ -113,8 +157,8 @@ const saveBookForSale = () => {
 				v-model="bookData.status"
 				:items="statusItems"
 				class="sell-book-form__form--title"
-				item-value="value"
-				item-title="title"
+				item-value="id"
+				item-title="name"
 				base-color="var(--color-primary-main)"
 				color="var(--color-primary-main)"
 				label="وضعیت *"
@@ -135,46 +179,71 @@ const saveBookForSale = () => {
 			<div class="sell-book-form__pictures__wrapper">
 				<div class="sell-book-form__pictures__wrapper__picture-box">
 					<img
-						:src="profileImageComputed"
+						:src="coverPicture"
 						class="sell-book-form__pictures__wrapper__picture-box--image"
 					/>
 					<label
-						for="upload-image"
+						for="cover-image"
 						class="sell-book-form__pictures__wrapper__picture-box--upload"
 					>
 						<img :src="cameraImage" />
 					</label>
 					<span
 						class="sell-book-form__pictures__wrapper__picture-box--title"
-						>تصویر روی جلد</span
 					>
+						جلد کتاب *
+					</span>
 					<input
 						type="file"
-						@change="uploadImage"
+						@change="uploadCover"
 						hidden
-						id="upload-image"
+						id="cover-image"
 					/>
 				</div>
 				<div class="sell-book-form__pictures__wrapper__picture-box">
 					<img
-						:src="profileImageComputed"
+						:src="certificatePicture"
 						class="sell-book-form__pictures__wrapper__picture-box--image"
 					/>
 					<label
-						for="upload-image"
+						for="certificate-image"
 						class="sell-book-form__pictures__wrapper__picture-box--upload"
 					>
 						<img :src="cameraImage" />
 					</label>
 					<span
 						class="sell-book-form__pictures__wrapper__picture-box--title"
-						>تصویر صفحه شناسنامه</span
 					>
+						صفحه شناسنامه
+					</span>
 					<input
 						type="file"
-						@change="uploadImage"
+						@change="uploadCertificate"
 						hidden
-						id="upload-image"
+						id="certificate-image"
+					/>
+				</div>
+				<div class="sell-book-form__pictures__wrapper__picture-box">
+					<img
+						:src="otherPicture"
+						class="sell-book-form__pictures__wrapper__picture-box--image"
+					/>
+					<label
+						for="other-image"
+						class="sell-book-form__pictures__wrapper__picture-box--upload"
+					>
+						<img :src="cameraImage" />
+					</label>
+					<span
+						class="sell-book-form__pictures__wrapper__picture-box--title"
+					>
+						صفحه‌ای از کتاب
+					</span>
+					<input
+						type="file"
+						@change="uploadOtherPicture"
+						hidden
+						id="other-image"
 					/>
 				</div>
 			</div>
@@ -183,9 +252,9 @@ const saveBookForSale = () => {
 			<div class="sell-book-form__action__checkbox">
 				<v-checkbox
 					v-model="isCheckedRules"
-					label="red"
-					color="red"
-					value="red"
+					label="var(--color-primary-main)"
+					color="var(--color-primary-main)"
+					value="var(--color-primary-main)"
 					hide-details
 				>
 					<template v-slot:label>
@@ -230,6 +299,7 @@ const saveBookForSale = () => {
 
 	&__form {
 		width: 95%;
+		margin: auto;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -255,15 +325,17 @@ const saveBookForSale = () => {
 		&__wrapper {
 			display: flex;
 			align-items: center;
-			justify-content: space-around;
+			justify-content: space-evenly;
+			gap: 5px;
 
 			&__picture-box {
 				position: relative;
-				width: 110px;
-				height: 152px;
+				width: 100px;
+				height: 135px;
 				border: 1px solid;
 				border-radius: 5px;
 				border: 2px solid var(--color-background-yellow);
+				overflow: hidden;
 
 				&--image {
 				}
@@ -272,9 +344,10 @@ const saveBookForSale = () => {
 					position: absolute;
 					right: 0;
 					left: 0;
-					bottom: -20px;
+					bottom: 2px;
 					margin: auto;
 					font-size: 0.65rem;
+					white-space: nowrap;
 				}
 
 				&--upload {
@@ -311,6 +384,7 @@ const saveBookForSale = () => {
 			margin-top: -0.25rem;
 			margin-right: auto;
 			max-width: 85px;
+			min-width: 85px;
 			background-color: var(--color-primary-main);
 			border-radius: var(--border-radius-primary);
 			color: var(--color-text-white);

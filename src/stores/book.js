@@ -11,7 +11,12 @@ export const useBookStore = defineStore({
 		basketIsVisible: false,
 		paymentLink: null,
 		basket: [],
-		sellBookData: null
+		sellBookData: null,
+		statusItems: null,
+		subjectItems: null,
+		waitingBooks: null,
+		collectingBooks: null,
+		pictureData: null,
 	}),
 
 	actions: {
@@ -85,16 +90,65 @@ export const useBookStore = defineStore({
 			localStorage.setItem("basket", JSON.stringify(this.basket));
 		},
 		async saveBookForSale(bookData) {
-			console.log(bookData)
 			try {
 				const response = await axios.post("/book/sales-books/", {
 					kind: bookData.kind,
 					name: bookData.title,
 					price: bookData.price,
 					description: bookData.description,
-					category: bookData.subject
+					category: bookData.subject,
+					quality: bookData.status,
+					course: bookData.relatedCourse,
 				});
 				this.sellBookData = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getStatusItems() {
+			try {
+				const response = await axios.post("/book/quality-view/");
+				this.statusItems = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getSubjectItems() {
+			try {
+				const response = await axios.post("/book/category-view/");
+				this.subjectItems = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getWaitingBooks() {
+			try {
+				const response = await axios.get("/book/book-list-waiting/");
+				this.waitingBooks = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getCollectingBooks() {
+			try {
+				const response = await axios.get("/book/book-list-collect/");
+				this.collectingBooks = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async uploadBookPicture(picture) {
+			try {
+				const response = await axios.post(
+					"/book/add-book-picture/",
+					picture,
+					{
+						headers: {
+							"Content-Type": "multipart/form-data",
+						},
+					}
+				);
+				this.pictureData = response;
 			} catch (error) {
 				console.log(error.response);
 			}
