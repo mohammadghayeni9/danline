@@ -43,6 +43,16 @@ const editPhoneNumber = () => {
     })
 }
 
+function parseJwt (token) {
+    var base64Url = token.split('.')[1];
+    var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+
+    return JSON.parse(jsonPayload);
+}
+
 const createUser = async () => {
     if (!verificationCode.value) {
         toast.error('کد تایید نمی‌تواند خالی باشد')
@@ -52,7 +62,9 @@ const createUser = async () => {
         authStore.createUser(verificationCode.value).
             then(() => {
                 if (authStore.creationUserData?.status == 200) {
+                    let decodedToken = parseJwt(authStore.creationUserData.data.token);
                     localStorage.setItem('token', authStore.creationUserData.data.token)
+                    localStorage.setItem('group', decodedToken.group);
                     router.push({
                         query: {
                             form: 'register'

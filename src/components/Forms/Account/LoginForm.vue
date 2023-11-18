@@ -25,6 +25,16 @@ const updateQueryRoute = (queryString) => {
     })
 }
 
+function parseJwt (token) {
+    var base64Url = token.split('.')[1];
+    var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join(''));
+
+    return JSON.parse(jsonPayload);
+}
+
 const login = async () => {
     if (!username.value) {
         toast.error('نام کاربری نمی‌تواند خالی باشد');
@@ -35,11 +45,10 @@ const login = async () => {
         loading.value = true;
         authStore.login(username.value, password.value).
             then(() => {
-                console.log('data', loginData.value);
-                console.log('error', loginError.value);
-
                 if (loginData.value?.status == 200) {
+                    let decodedToken = parseJwt(loginData.value.data.access);
                     localStorage.setItem('token', loginData.value.data.access);
+                    localStorage.setItem('group', decodedToken.group);
                     localStorage.setItem('username', username.value);
                     router.push('/');
                     toast.success('با موفقیت وارد شدید')

@@ -123,7 +123,7 @@ export const useBookStore = defineStore({
 		},
 		async getWaitingBooks() {
 			try {
-				const response = await axios.get("/book/book-list-waiting/");
+				const response = await axios.post("/book/book-list-waiting/");
 				this.waitingBooks = response;
 			} catch (error) {
 				console.log(error.response);
@@ -131,7 +131,7 @@ export const useBookStore = defineStore({
 		},
 		async getCollectingBooks() {
 			try {
-				const response = await axios.get("/book/book-list-collect/");
+				const response = await axios.post("/book/book-list-collect/");
 				this.collectingBooks = response;
 			} catch (error) {
 				console.log(error.response);
