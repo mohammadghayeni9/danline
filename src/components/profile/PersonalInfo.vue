@@ -1,5 +1,8 @@
 <script setup>
-import { ref, toRefs } from 'vue';
+import { ref, toRefs, onMounted, computed } from 'vue';
+import { useBookStore } from "@/stores/book";
+
+const bookStore = useBookStore()
 
 const props = defineProps({
     title: {
@@ -15,6 +18,16 @@ const props = defineProps({
 })
 
 const { title, information, type } = toRefs(props);
+
+const statusItems = computed(
+	() => bookStore.statusItems?.data?.data?.quality_list
+);
+
+const qualityComputed = computed(() => statusItems.value?.filter((item) => item.id == information.value.quality)[0].name)
+
+onMounted(() => {
+    bookStore.getStatusItems();
+})
 
 const panel = ref([]);
 </script>
@@ -49,7 +62,7 @@ const panel = ref([]);
                     موضوع: {{ information.field }}
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="expansion-panel__text">
-                    وضعیت: {{ information.quality }}
+                    وضعیت: {{ qualityComputed }}
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="expansion-panel__text">
                     توضیحات: {{ information.description }}

@@ -34,7 +34,7 @@ const bookDetailComputed = computed(
 
 const getBookDetail = async () => {
 	try {
-		bookStore.getBookDetail(route.params.id);
+		await bookStore.getBookDetail(route.params.id);
 	} catch (error) {
 		console.log(error.response);
 	}
@@ -56,8 +56,8 @@ const getSubjectDetail = async () => {
 	}
 };
 
-onMounted(() => {
-	getBookDetail();
+onMounted(async () => {
+	await getBookDetail();
 	getWriterDetail();
 	getSubjectDetail();
 });
