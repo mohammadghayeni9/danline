@@ -6,10 +6,12 @@ import SellBookHeaderPage from "@/components/book/SellBookHeaderPage.vue";
 import { computed, ref, onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
 import { useBookStore } from "@/stores/book";
+import { useToast } from "vue-toastification";
 import BaseButton from "@/components/Base/BaseButton.vue";
 
 const router = useRouter();
 const bookStore = useBookStore();
+const toast = useToast();
 
 const coverPicture = ref(null);
 const certificatePicture = ref(null);
@@ -41,22 +43,88 @@ const loading = ref(false);
 const isCheckedRules = ref(false);
 
 const saveBookForSale = () => {
-	loading.value = true;
-	bookStore
-		.saveBookForSale(bookData)
-		.then(async () => {
-			loading.value = false;
-			if (bookStore.sellBookData?.status == 200) {
-				for (const picture of uploadedPictures.value) {
-					const bookId = bookStore.sellBookData.data.data.book_id;
-					console.log(bookId);
-					await uploadBookPicture(picture, bookId);
+	if (bookData.title) {
+		if (bookData.author) {
+			if (bookData.price) {
+				if (bookData.kind) {
+					if (bookData.subject) {
+						if (bookData.status) {
+							if (bookData.description) {
+								if (
+									uploadedPictures.value[0] &&
+									uploadedPictures.value[1]
+								) {
+									if (isCheckedRules.value) {
+										loading.value = true;
+										bookStore
+											.saveBookForSale(bookData)
+											.then(async () => {
+												if (
+													bookStore.sellBookData
+														?.status == 200
+												) {
+													for (const picture of uploadedPictures.value) {
+														const bookId =
+															bookStore
+																.sellBookData
+																.data.data
+																.book_id;
+														await uploadBookPicture(
+															picture,
+															bookId
+														);
+													}
+													toast.success(
+														"محصول با موفقیت ثبت شد\n وضعیت محصولات ثبت‌شده توسط شما در سبد فروش شما قابل مشاهده‌می‌باشد"
+													);
+													router.push("/sell-basket");
+													loading.value = false;
+												} else {
+													toast.error(
+														"مشکلی رخ داده‌است لطفا دقایقی بعد مجددا تلاش کنید"
+													);
+													loading.value = false;
+												}
+											})
+											.catch((error) => {
+												toast.error(
+													"مشکلی رخ داده‌است لطفا دقایقی بعد مجددا تلاش کنید"
+												);
+												loading.value = false;
+											});
+									} else {
+										toast.error(
+											"تایید قوانین انجام نشده است"
+										);
+									}
+								} else {
+									toast.error(
+										"بارگذاری دو عکس اول الزامی می‌باشد "
+									);
+								}
+							} else {
+								toast.error(
+									"لطفا توضیحاتی در رابطه با محصول وارد کنید"
+								);
+							}
+						} else {
+							toast.error("لطفا وضعیت محصول را وارد کنید");
+						}
+					} else {
+						toast.error("لطفا موضوع محصول را وارد کنید");
+					}
+				} else {
+					toast.error("لطفا نوع محصول را مشخص کنید");
 				}
+			} else {
+				toast.error("لطفا قیمت محصول را وارد کنید");
 			}
-		})
-		.catch((error) => {
-			loading.value = false;
-		});
+		} else {
+			toast.error("لطفا نویسنده محصول را وارد کنید");
+		}
+	} else {
+		toast.error("لطفا عنوان محصول را وارد کنید");
+	}
 };
 
 const uploadBookPicture = async (picture, bookId) => {
@@ -70,14 +138,29 @@ const uploadBookPicture = async (picture, bookId) => {
 
 const uploadCover = (event) => {
 	uploadedPictures.value[0] = event.target?.files?.[0];
+	let reader = new FileReader();
+	reader.readAsDataURL(uploadedPictures.value[0]);
+	reader.onload = function () {
+		coverPicture.value = reader.result;
+	};
 };
 
 const uploadCertificate = (event) => {
 	uploadedPictures.value[1] = event.target?.files?.[0];
+	let reader = new FileReader();
+	reader.readAsDataURL(uploadedPictures.value[1]);
+	reader.onload = function () {
+		certificatePicture.value = reader.result;
+	};
 };
 
 const uploadOtherPicture = (event) => {
 	uploadedPictures.value[2] = event.target?.files?.[0];
+	let reader = new FileReader();
+	reader.readAsDataURL(uploadedPictures.value[2]);
+	reader.onload = function () {
+		otherPicture.value = reader.result;
+	};
 };
 
 onMounted(() => {
@@ -170,7 +253,7 @@ onMounted(() => {
 				class="sell-book-form__form--title"
 				base-color="var(--color-primary-main)"
 				color="var(--color-primary-main)"
-				label="توضیحات"
+				label="توضیحات *"
 				variant="underlined"
 			></v-textarea>
 		</div>
@@ -179,6 +262,7 @@ onMounted(() => {
 			<div class="sell-book-form__pictures__wrapper">
 				<div class="sell-book-form__pictures__wrapper__picture-box">
 					<img
+						v-if="coverPicture"
 						:src="coverPicture"
 						class="sell-book-form__pictures__wrapper__picture-box--image"
 					/>
@@ -202,6 +286,7 @@ onMounted(() => {
 				</div>
 				<div class="sell-book-form__pictures__wrapper__picture-box">
 					<img
+						v-if="certificatePicture"
 						:src="certificatePicture"
 						class="sell-book-form__pictures__wrapper__picture-box--image"
 					/>
@@ -214,7 +299,7 @@ onMounted(() => {
 					<span
 						class="sell-book-form__pictures__wrapper__picture-box--title"
 					>
-						صفحه شناسنامه
+						صفحه شناسنامه *
 					</span>
 					<input
 						type="file"
@@ -225,6 +310,7 @@ onMounted(() => {
 				</div>
 				<div class="sell-book-form__pictures__wrapper__picture-box">
 					<img
+						v-if="otherPicture"
 						:src="otherPicture"
 						class="sell-book-form__pictures__wrapper__picture-box--image"
 					/>
@@ -262,7 +348,6 @@ onMounted(() => {
 							<router-link
 								class="sell-book-form__action__checkbox--rule"
 								to="/"
-								v-bind="props"
 							>
 								قوانین
 							</router-link>
@@ -273,6 +358,7 @@ onMounted(() => {
 			</div>
 			<BaseButton
 				class="sell-book-form__action--btn"
+				:class="{ 'disable-btn': !isCheckedRules }"
 				title="بارگذاری"
 				height="40px"
 				background-color="var(--color-background-yellow)"
@@ -338,6 +424,9 @@ onMounted(() => {
 				overflow: hidden;
 
 				&--image {
+					width: 100px;
+					height: 135px;
+					object-fit: contain;
 				}
 
 				&--title {
@@ -354,8 +443,9 @@ onMounted(() => {
 					position: absolute;
 					right: 0;
 					left: 0;
+					top: 0;
 					margin: auto;
-					background-color: var(--color-background-lighter);
+					background-color: var(--color-background-lighter-25);
 					height: 100%;
 
 					img {
@@ -389,6 +479,12 @@ onMounted(() => {
 			border-radius: var(--border-radius-primary);
 			color: var(--color-text-white);
 			font-size: 0.9rem;
+			transition: opacity ease 0.3s;
+
+			&.disable-btn {
+				pointer-events: none;
+				opacity: 0.5;
+			}
 		}
 	}
 }

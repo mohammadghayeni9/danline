@@ -48,7 +48,7 @@ onMounted(() => {
 <template>
     <div class="teacher-search">
         <Background />
-        <HeaderPage />
+        <HeaderPage back-url="/" />
         <div class="teacher-search__header" :class="{ 'active': activeSearch }">
             <mainLogoSVG class="teacher-search__header-logo" />
             <BaseSearch @keyup.enter="searchTeachers" class="teacher-search__header-search"

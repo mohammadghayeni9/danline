@@ -4,7 +4,7 @@ import sellStatusIcon from "@/assets/icons/sell-status.png";
 
 const router = useRouter();
 
-const goToBasket = () => router.push("/basket");
+const goToBasket = () => router.push("/sell-basket");
 </script>
 
 <template>
