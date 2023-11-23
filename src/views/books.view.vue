@@ -28,6 +28,10 @@ const activePageType = computed(() => {
 	}
 });
 
+const bookDetailComputed = computed(
+	() => bookStore.bookDetail?.data?.data?.book
+);
+
 const getBookDetail = async () => {
 	try {
 		bookStore.getBookDetail(route.params.id);
@@ -38,7 +42,7 @@ const getBookDetail = async () => {
 
 const getWriterDetail = async () => {
 	try {
-		bookStore.getWriterDetail(route.params.id);
+		bookStore.getWriterDetail(bookDetailComputed.value?.writer);
 	} catch (error) {
 		console.log(error.response);
 	}
@@ -46,7 +50,7 @@ const getWriterDetail = async () => {
 
 const getSubjectDetail = async () => {
 	try {
-		bookStore.getSubjectDetail(route.params.id);
+		bookStore.getSubjectDetail(bookDetailComputed.value?.category);
 	} catch (error) {
 		console.log(error.response);
 	}
