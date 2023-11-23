@@ -1,7 +1,7 @@
 <script setup>
 import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
-import OrderCard from "@/components/order/OrderCard.vue";
+import WaitingBookCard from "@/components/book/WaitingBookCard.vue";
 import { useBookStore } from "@/stores/book.js";
 import { useRoute } from "vue-router";
 import { onMounted, computed } from "vue";
@@ -36,6 +36,7 @@ onMounted(() => {
 					class="book-recipient__container__orders__wrapper"
 					v-for="book in waitingBooksComputed"
 				>
+				<WaitingBookCard :bookCardData="book" />
 					{{ book }}
 				</div>
 			</div>

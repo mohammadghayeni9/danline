@@ -1,14 +1,16 @@
 <script setup>
 import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
-import OrderCard from "@/components/order/OrderCard.vue";
+import CollectingBookCard from "@/components/book/CollectingBookCard.vue";
 import { useBookStore } from "@/stores/book.js";
 import { useRoute } from "vue-router";
 import { onMounted, computed } from "vue";
 
 const bookStore = useBookStore();
 
-const collectingBooksComputed = computed(() => bookStore.collectingBooks?.data?.data?.books);
+const collectingBooksComputed = computed(
+	() => bookStore.collectingBooks?.data?.data?.books
+);
 
 const getCollectingBooks = () => {
 	bookStore.getCollectingBooks();
@@ -36,7 +38,7 @@ onMounted(() => {
 					class="book-collector__container__orders__wrapper"
 					v-for="book in collectingBooksComputed"
 				>
-					{{ book }}
+					<CollectingBookCard :bookCardData="book" />
 				</div>
 			</div>
 		</div>
