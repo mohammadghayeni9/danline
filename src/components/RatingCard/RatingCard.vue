@@ -170,17 +170,17 @@ onMounted(() => {
 	position: relative;
 
 	&__is-rating {
-		padding: 18px 14px;
+		padding: 18px 14px 18px 18px;
 		border-radius: var(--border-radius-primary);
 		background-color: var(--color-text-white);
-		transition: all 0.4s ease;
+		transition: background-color 0.4s ease;
 	}
 
 	&__not-rating {
-		padding: 18px 14px;
+		padding: 18px 14px 70px 18px;
 		border-radius: var(--border-radius-primary);
 		background-color: var(--color-background-lighter);
-		transition: all 0.4s ease;
+		transition: background-color 0.4s ease;
 		position: relative;
 		overflow: hidden;
 
@@ -193,7 +193,7 @@ onMounted(() => {
 			height: 100%;
 			background: linear-gradient(
 				var(--color-background-lighter-50),
-				var(--color-background-light)
+				var(--color-background-lighter-50)
 			);
 		}
 	}
@@ -249,12 +249,12 @@ onMounted(() => {
 		margin: auto;
 		left: 0;
 		right: 0;
-		bottom: 6px;
+		bottom: 4px;
 		display: flex;
 		flex-direction: column-reverse;
 		align-items: center;
 		justify-content: center;
-		gap: 12px;
+		gap: 6px;
 
 		.number-comments {
 			font-size: 0.7rem;
