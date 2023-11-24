@@ -139,21 +139,23 @@ const kindComputed = computed(() =>
 		gap: 12px;
 
 		&--no-btn {
-			padding: 2px 12px;
-			font-size: 0.9rem;
+			padding: 4px 15px;
+			font-size: 0.82rem;
 			color: var(--color-text-white);
 			background-color: var(--color-background-red);
 			border-radius: var(--border-radius-secondary);
 			white-space: nowrap;
+			cursor: pointer;
 		}
 
 		&--yes-btn {
-			padding: 2px 12px;
-			font-size: 0.9rem;
+			padding: 4px 15px;
+			font-size: 0.82rem;
 			color: var(--color-text-white);
 			background-color: var(--color-background-green);
 			border-radius: var(--border-radius-secondary);
 			white-space: nowrap;
+			cursor: pointer;
 		}
 	}
 }
