@@ -204,14 +204,6 @@ onMounted(() => {
 				label="قیمت(تومان) *"
 				variant="underlined"
 			></v-text-field>
-			<v-text-field
-				v-model="bookData.course"
-				class="sell-book-form__form--title"
-				base-color="var(--color-primary-main)"
-				color="var(--color-text-primary)"
-				label="درس مرتبط"
-				variant="underlined"
-			></v-text-field>
 			<v-select
 				v-model="bookData.kind"
 				:items="kindItems"
@@ -248,6 +240,15 @@ onMounted(() => {
 				variant="underlined"
 				dir="rtl"
 			></v-select>
+			<v-text-field
+				v-if="bookData.kind == 'H'"
+				v-model="bookData.course"
+				class="sell-book-form__form--title"
+				base-color="var(--color-primary-main)"
+				color="var(--color-text-primary)"
+				label="درس مرتبط"
+				variant="underlined"
+			></v-text-field>
 			<v-textarea
 				v-model="bookData.description"
 				class="sell-book-form__form--title"
