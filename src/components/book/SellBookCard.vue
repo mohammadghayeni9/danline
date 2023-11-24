@@ -41,7 +41,7 @@ const kindComputed = computed(() =>
 			/>
 			<div class="sell-book-card__info__container">
 				<div class="sell-book-card__info__container--name">
-					{{ kindComputed }}{{ bookCardData?.name }}
+					{{ kindComputed }} {{ bookCardData?.name }}
 				</div>
 				<div class="sell-book-card__info__container--author">
 					{{ bookCardData?.writer }}

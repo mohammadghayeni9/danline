@@ -26,7 +26,7 @@ onMounted(() => {
 		<Background />
 		<HeaderPage back-url="/profile" />
 		<div class="book-collector__container">
-			<div class="book-collector__container--title">کتاب‌ها</div>
+			<div class="book-collector__container--title">کتاب‌ها و جزوه‌ها</div>
 			<div class="book-collector__container__orders">
 				<div
 					class="book-collector__container__orders--empty"
@@ -64,7 +64,7 @@ onMounted(() => {
 			margin-top: 24px;
 			display: flex;
 			flex-direction: column;
-			gap: 12px;
+			gap: 15px;
 
 			&--empty {
 				text-align: center;

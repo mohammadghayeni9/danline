@@ -1,14 +1,15 @@
 <script setup>
 import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
-import WaitingBookCard from "@/components/book/WaitingBookCard.vue";
+import CollectingBookCard from "@/components/book/CollectingBookCard.vue";
 import { useBookStore } from "@/stores/book.js";
-import { useRoute } from "vue-router";
 import { onMounted, computed } from "vue";
 
 const bookStore = useBookStore();
 
-const waitingBooksComputed = computed(() => bookStore.waitingBooks?.data?.data?.books);
+const waitingBooksComputed = computed(
+	() => bookStore.waitingBooks?.data?.data?.books
+);
 
 const getWaitingBooks = () => {
 	bookStore.getWaitingBooks();
@@ -24,7 +25,7 @@ onMounted(() => {
 		<Background />
 		<HeaderPage back-url="/profile" />
 		<div class="book-recipient__container">
-			<div class="book-recipient__container--title">کتاب‌ها</div>
+			<div class="book-recipient__container--title">کتاب‌ها و جزوه‌ها</div>
 			<div class="book-recipient__container__orders">
 				<div
 					class="book-recipient__container__orders--empty"
@@ -36,8 +37,7 @@ onMounted(() => {
 					class="book-recipient__container__orders__wrapper"
 					v-for="book in waitingBooksComputed"
 				>
-				<WaitingBookCard :bookCardData="book" />
-					{{ book }}
+					<CollectingBookCard :bookCardData="book" />
 				</div>
 			</div>
 		</div>
@@ -63,7 +63,7 @@ onMounted(() => {
 			margin-top: 24px;
 			display: flex;
 			flex-direction: column;
-			gap: 12px;
+			gap: 15px;
 
 			&--empty {
 				text-align: center;
