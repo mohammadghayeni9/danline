@@ -1,5 +1,5 @@
 <script setup>
-import { toRefs } from 'vue';
+import { toRefs, computed } from 'vue';
 import { useBookStore } from '@/stores/book.js'
 import { useRouter, useRoute } from 'vue-router'
 import apiConstants from '@/constants/api';
@@ -16,13 +16,17 @@ const props = defineProps({
     title: String
 })
 
+const bookDetailComputed = computed(
+	() => bookStore.bookDetail?.data?.data?.book
+);
+
 const { books, title } = toRefs(props)
 
 const goToBookPage = async (id) => {
     await router.push({ name: 'book', params: { id }, query: { type: 'book' } })
-    bookStore.getBookDetail(route.params.id)
-    bookStore.getWriterDetail(route.params.id)
-    bookStore.getSubjectDetail(route.params.id)
+    await bookStore.getBookDetail(route.params.id)
+    bookStore.getWriterDetail(bookDetailComputed.value?.writer)
+    bookStore.getSubjectDetail(bookDetailComputed.value?.category)
 }
 
 </script>

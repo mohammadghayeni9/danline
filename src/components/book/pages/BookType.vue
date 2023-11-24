@@ -37,6 +37,8 @@ const bookPriceComputed = computed(() =>
 	Number(bookDetailComputed?.value?.price)?.toLocaleString("en-US")
 );
 
+const authorComputed = computed(() => bookStore.writerDetail?.data?.data?.writer?.full_name)
+
 const addBookToBasket = () => {
 	isBookInBasket.value = true;
 	bookStore.addBookToBasket(bookDetailComputed.value);
@@ -67,7 +69,7 @@ onMounted(() => {
 			<BookProfile
 				:image="bookImageComputed"
 				:title="bookDetailComputed?.name"
-				:author="bookDetailComputed?.writer"
+				:author="authorComputed"
 			></BookProfile>
 		</div>
 		<PersonalInfo

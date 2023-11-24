@@ -60,6 +60,7 @@ onMounted(async () => {
 	await getBookDetail();
 	getWriterDetail();
 	getSubjectDetail();
+	console.log(11111);
 });
 </script>
 
