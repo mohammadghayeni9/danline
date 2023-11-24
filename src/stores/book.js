@@ -17,6 +17,7 @@ export const useBookStore = defineStore({
 		waitingBooks: null,
 		collectingBooks: null,
 		pictureData: null,
+		salesBooks: null,
 	}),
 
 	actions: {
@@ -149,6 +150,14 @@ export const useBookStore = defineStore({
 					}
 				);
 				this.pictureData = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getSalesBooks() {
+			try {
+				const response = await axios.post("/book/sales-books-list/");
+				this.salesBooks = response;
 			} catch (error) {
 				console.log(error.response);
 			}

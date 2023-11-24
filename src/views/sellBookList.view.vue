@@ -1,51 +1,41 @@
 <script setup>
 import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
-import OrderCard from "@/components/order/OrderCard.vue";
-import { useOrderStore } from "@/stores/order.js";
-import { useRoute } from "vue-router";
+import SellBookCard from "@/components/book/SellBookCard.vue";
+import { useBookStore } from "@/stores/book.js";
 import { onMounted, computed } from "vue";
 
-const orderStore = useOrderStore();
-let index = 1;
-const ordersComputed = computed(() => orderStore.orders?.data);
-const ordersMappedComputed = computed(() =>
-	ordersComputed.value?.map((order) => {
-		order.id = index;
-		order.name = "سفارش " + index;
-		index++;
-		return order;
-	})
-);
-const ordersReversedComputed = computed(() => ordersMappedComputed.value?.reverse())
-const getOrders = () => {
-	orderStore.getOrders();
+const bookStore = useBookStore();
+
+const salesBooksComputed = computed(() => bookStore.salesBooks?.data?.data?.books);
+
+const getSalesBooks = () => {
+	bookStore.getSalesBooks();
 };
 
 onMounted(() => {
-	getOrders();
-	index = 1;
+	getSalesBooks();
 });
 </script>
 
 <template>
-	<div class="orders-history">
+	<div class="sell-book-list">
 		<Background />
 		<HeaderPage back-url="/book-search" />
-		<div class="orders-history__container">
-			<div class="orders-history__container--title">سبد فروش</div>
-			<div class="orders-history__container__orders">
+		<div class="sell-book-list__container">
+			<div class="sell-book-list__container--title">سبد فروش</div>
+			<div class="sell-book-list__container__books">
 				<div
-					class="orders-history__container__orders--empty"
-					v-if="!ordersComputed?.length"
+					class="sell-book-list__container__books--empty"
+					v-if="!salesBooksComputed?.length"
 				>
 					تا به حال کتابی برای فروش ثبت نکرده‌اید
 				</div>
 				<div
-					class="orders-history__container__orders__wrapper"
-					v-for="order in ordersReversedComputed"
+					class="sell-book-list__container__books__wrapper"
+					v-for="book in salesBooksComputed"
 				>
-					<OrderCard :oredrCardData="order" />
+					<SellBookCard :bookCardData="book" />
 				</div>
 			</div>
 		</div>
@@ -53,7 +43,7 @@ onMounted(() => {
 </template>
 
 <style lang="scss" scoped>
-.orders-history {
+.sell-book-list {
 	min-height: 100vh;
 	width: 100%;
 	background-color: var(--color-background-primary);
@@ -67,11 +57,12 @@ onMounted(() => {
 			margin-top: 7rem;
 		}
 
-		&__orders {
+		&__books {
 			margin-top: 24px;
 			display: flex;
 			flex-direction: column;
-			gap: 12px;
+			gap: 15px;
+            padding-bottom: 3rem;
 
 			&--empty {
 				text-align: center;

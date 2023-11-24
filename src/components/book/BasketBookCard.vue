@@ -137,6 +137,7 @@ const showToastForDisableItems = () => {
 			max-width: 70px;
 			min-height: 90px;
 			max-height: 90px;
+			object-fit: contain;
 			border-radius: var(--border-radius-secondary);
 			border: 2px solid var(--color-background-yellow);
 		}
