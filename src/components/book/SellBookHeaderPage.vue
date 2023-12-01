@@ -1,6 +1,6 @@
 <script setup>
 import { useRouter } from "vue-router";
-import sellStatusIcon from "@/assets/icons/sell-status.png";
+import sellStatusIcon from "@/assets/icons/sell-status.svg";
 
 const router = useRouter();
 
@@ -9,7 +9,7 @@ const goToBasket = () => router.push("/sell-basket");
 
 <template>
 	<div class="book-header-page" @click="goToBasket">
-		<img :src="sellStatusIcon" />
+		<sellStatusIcon class="book-header-page__icon" />
 	</div>
 </template>
 
@@ -17,13 +17,12 @@ const goToBasket = () => router.push("/sell-basket");
 .book-header-page {
 	position: relative;
 
-	img {
-		max-width: 40px;
-		min-width: 40px;
-		max-height: 40px;
-		min-height: 40px;
-		margin-right: -6px;
+	&__icon {
+		max-width: 35px;
+		min-width: 35px;
 		cursor: pointer;
+		fill: var(--color-background-main);
+		transform: scale(0.8);
 	}
 }
 </style>
