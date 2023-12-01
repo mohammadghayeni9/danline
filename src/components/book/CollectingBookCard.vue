@@ -1,8 +1,9 @@
 <script setup>
 import { useBookStore } from "@/stores/book.js";
-import { toRefs, computed } from "vue";
+import { toRefs, computed, ref } from "vue";
 import apiConstants from "@/constants/api";
 import { useToast } from "vue-toastification";
+import VerifyPopup from "@/components/VerifyPopup.vue";
 
 const toast = useToast();
 const props = defineProps({
@@ -19,9 +20,6 @@ const bookImageComputed = computed(() =>
 		? apiConstants.baseURL + bookCardData.value?.pictures?.[0]
 		: apiConstants.baseURL + bookCardData.value?.pictures
 );
-const bookPriceComputed = computed(() =>
-	Number(bookCardData?.value?.price)?.toLocaleString("en-US")
-);
 
 const statusComputed = computed(
 	() => apiConstants["status"][bookCardData?.value?.status]
@@ -30,6 +28,23 @@ const statusComputed = computed(
 const kindComputed = computed(() =>
 	bookCardData?.value?.kind == "B" ? "کتاب " : "جزوه "
 );
+
+const popupTextRef = ref("آیا اطمینان دارید؟")
+const isVerificationPopupOpen = ref(false);
+
+const verifyBook = async () => {
+	await bookStore.changeBookStatus();
+	isVerificationPopupOpen.value = false;
+};
+const rejectBook = () => {
+	isVerificationPopupOpen.value = false;
+};
+
+const openVerificationPopup = (isVerify) => {
+	popupTextRef.value = ("آیا از " + (isVerify ? "تایید " : "رد ") + kindComputed.value + " " + bookCardData.value?.name + " اطمینان دارید؟");
+	isVerificationPopupOpen.value = true;
+}
+
 </script>
 
 <template>
@@ -60,17 +75,25 @@ const kindComputed = computed(() =>
 			</div>
 			<div class="collecting-book-card__actions">
 				<div
+					@click="openVerificationPopup(false)"
 					class="collecting-book-card__actions--no-btn"
 				>
 					رد {{ kindComputed }}
 				</div>
 				<div
+					@click="openVerificationPopup(true)"
 					class="collecting-book-card__actions--yes-btn"
 				>
 					تایید {{ kindComputed }}
 				</div>
 			</div>
 		</div>
+		<VerifyPopup
+			v-if="isVerificationPopupOpen"
+			:popupText="popupTextRef"
+			@verifyAction="verifyBook"
+			@cancelAction="rejectBook"
+		/>
 	</div>
 </template>
 
@@ -83,6 +106,7 @@ const kindComputed = computed(() =>
 	background-color: var(--color-background-lighter);
 	padding: 8px;
 	gap: 12px;
+	position: relative;
 
 	&--image {
 		min-width: 70px;
