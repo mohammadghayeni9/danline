@@ -346,12 +346,14 @@ onMounted(() => {
 				>
 					<template v-slot:label>
 						<div>
-							<router-link
+							<a
 								class="sell-book-form__action__checkbox--rule"
-								to="/"
+								href="https://backend.danline.ir/media/BookRules.pdf"
+								download
+								target="_blank"
 							>
 								قوانین
-							</router-link>
+							</a>
 							مربوط به فروش کتاب را مطالعه نموده‌ام
 						</div>
 					</template>
