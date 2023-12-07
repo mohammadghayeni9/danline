@@ -11,8 +11,11 @@ const props = defineProps({
 		type: Object,
 		default: {},
 	},
+	bookCardType: {
+		type: String
+	}
 });
-const { bookCardData } = toRefs(props);
+const { bookCardData, bookCardType } = toRefs(props);
 const bookStore = useBookStore();
 
 const bookImageComputed = computed(() =>
@@ -33,7 +36,11 @@ const popupTextRef = ref("آیا اطمینان دارید؟")
 const isVerificationPopupOpen = ref(false);
 
 const verifyBook = async () => {
-	await bookStore.changeBookStatus();
+	if (bookCardType.value = "collecting") {
+		await bookStore.collectBook(bookCardData.value?.id);
+	} else if (bookCardType.value = "receiving") {
+		await bookStore.receiveBook(bookCardData.value?.id);
+	}
 	isVerificationPopupOpen.value = false;
 };
 const rejectBook = () => {

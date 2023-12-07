@@ -22,7 +22,7 @@ const bookData = reactive({
 	title: "",
 	author: "",
 	subject: "",
-	price: "",
+	price: null,
 	status: "",
 	description: "",
 	kind: "",
@@ -45,7 +45,7 @@ const isCheckedRules = ref(false);
 const saveBookForSale = () => {
 	if (bookData.title) {
 		if (bookData.author) {
-			if (bookData.price) {
+			if (bookData.price && bookData.price >= 0) {
 				if (bookData.kind) {
 					if (bookData.subject) {
 						if (bookData.status) {
@@ -117,7 +117,7 @@ const saveBookForSale = () => {
 					toast.error("لطفا نوع محصول را مشخص کنید");
 				}
 			} else {
-				toast.error("لطفا قیمت محصول را وارد کنید");
+				toast.error("لطفا قیمت محصول را به درستی وارد کنید");
 			}
 		} else {
 			toast.error("لطفا نویسنده محصول را وارد کنید");

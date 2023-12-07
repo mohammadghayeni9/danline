@@ -163,9 +163,21 @@ export const useBookStore = defineStore({
 				console.log(error.response);
 			}
 		},
-		async changeBookStatus() {
+		async receiveBook(bookId) {
 			try {
-				const response = await axios.post("/book/change-book-status/");
+				const response = await axios.post("/book/book-be-received/", {
+					pk: bookId
+				});
+				this.bookStatus = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async collectBook(bookId) {
+			try {
+				const response = await axios.post("/book/book-be-collected/", {
+					pk: bookId
+				});
 				this.bookStatus = response;
 			} catch (error) {
 				console.log(error.response);
