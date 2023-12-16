@@ -94,6 +94,7 @@ const { popupText } = toRefs(props);
 			padding: 2px 16px;
 			max-height: 29px;
 			min-width: 60px;
+			max-width: 60px;
 			background-color: var(--color-background-green);
 			border-radius: var(--border-radius-secondary);
 			color: var(--color-text-white);

@@ -26,7 +26,9 @@ onMounted(() => {
 		<Background />
 		<HeaderPage back-url="/profile" />
 		<div class="book-collector__container">
-			<div class="book-collector__container--title">کتاب‌ها و جزوه‌ها</div>
+			<div class="book-collector__container--title">
+				کتاب‌ها و جزوه‌ها ({{ collectingBooksComputed?.length }})
+			</div>
 			<div class="book-collector__container__orders">
 				<div
 					class="book-collector__container__orders--empty"
@@ -38,7 +40,10 @@ onMounted(() => {
 					class="book-collector__container__orders__wrapper"
 					v-for="book in collectingBooksComputed"
 				>
-					<CollectingBookCard :bookCardData="book" />
+					<CollectingBookCard
+						:bookCardData="book"
+						bookCardType="collecting"
+					/>
 				</div>
 			</div>
 		</div>
@@ -62,6 +67,7 @@ onMounted(() => {
 
 		&__orders {
 			margin-top: 24px;
+			margin-bottom: 2rem;
 			display: flex;
 			flex-direction: column;
 			gap: 15px;

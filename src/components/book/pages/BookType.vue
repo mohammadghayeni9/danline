@@ -4,6 +4,7 @@ import PersonalInfo from "@/components/profile/PersonalInfo.vue";
 import BookList from "@/components/book/BookList.vue";
 import apiConstants from "@/constants/api";
 import BaseButton from "@/components/Base/BaseButton.vue";
+import bookPlaceholderImage from "@/assets/images/book-placeholder.png";
 import { useBookStore } from "@/stores/book.js";
 import { computed, onMounted, ref } from "vue";
 import { useToast } from "vue-toastification";
@@ -30,14 +31,18 @@ const subjectBooksFilteredComputed = computed(() =>
 		(book) => book.id != bookDetailComputed.value?.id
 	)
 );
-const bookImageComputed = computed(
-	() => apiConstants.baseURL + bookDetailComputed.value?.pictures?.[0]
+const bookImageComputed = computed(() =>
+	bookDetailComputed.value?.pictures?.length > 0
+		? apiConstants.baseURL + bookDetailComputed.value?.pictures?.[0]
+		: bookPlaceholderImage
 );
 const bookPriceComputed = computed(() =>
 	Number(bookDetailComputed?.value?.price)?.toLocaleString("en-US")
 );
 
-const authorComputed = computed(() => bookStore.writerDetail?.data?.data?.writer?.full_name)
+const authorComputed = computed(
+	() => bookStore.writerDetail?.data?.data?.writer?.full_name
+);
 
 const addBookToBasket = () => {
 	isBookInBasket.value = true;
@@ -93,7 +98,10 @@ onMounted(() => {
 					@click="addBookToBasket"
 				/>
 				<div v-else class="book-type__shop__basket__status">
-					<span class="book-type__shop__basket__status--plus-icon" @click="showToastForDisableItems">
+					<span
+						class="book-type__shop__basket__status--plus-icon"
+						@click="showToastForDisableItems"
+					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
 							width="10px"

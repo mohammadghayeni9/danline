@@ -166,7 +166,8 @@ export const useBookStore = defineStore({
 		async receiveBook(bookId) {
 			try {
 				const response = await axios.post("/book/book-be-received/", {
-					pk: bookId
+					pk: bookId,
+					status: "C"
 				});
 				this.bookStatus = response;
 			} catch (error) {
@@ -176,7 +177,19 @@ export const useBookStore = defineStore({
 		async collectBook(bookId) {
 			try {
 				const response = await axios.post("/book/book-be-collected/", {
-					pk: bookId
+					pk: bookId,
+					status: "A"
+				});
+				this.bookStatus = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async rejectBook(bookId, actionType) {
+			try {
+				const response = await axios.post(actionType == "collecting" ? "/book/book-be-collected/" : "/book/book-be-received/", {
+					pk: bookId,
+					status: "E"
 				});
 				this.bookStatus = response;
 			} catch (error) {

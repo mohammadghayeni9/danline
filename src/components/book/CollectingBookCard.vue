@@ -12,8 +12,8 @@ const props = defineProps({
 		default: {},
 	},
 	bookCardType: {
-		type: String
-	}
+		type: String,
+	},
 });
 const { bookCardData, bookCardType } = toRefs(props);
 const bookStore = useBookStore();
@@ -32,26 +32,70 @@ const kindComputed = computed(() =>
 	bookCardData?.value?.kind == "B" ? "کتاب " : "جزوه "
 );
 
-const popupTextRef = ref("آیا اطمینان دارید؟")
+const popupTextRef = ref("آیا اطمینان دارید؟");
 const isVerificationPopupOpen = ref(false);
 
 const verifyBook = async () => {
-	if (bookCardType.value = "collecting") {
+	if (bookCardType.value == "collecting") {
 		await bookStore.collectBook(bookCardData.value?.id);
-	} else if (bookCardType.value = "receiving") {
+		if (bookStore.bookStatus?.status == 200) {
+			await bookStore.getCollectingBooks();
+			toast.success("جمع‌آوری کتاب با موفقیت ثبت شد");
+		} else {
+			toast.error("مشکلی رخ داده است لطفا مجدد تلاش کنید");
+		}
+	} else if (bookCardType.value == "receiving") {
 		await bookStore.receiveBook(bookCardData.value?.id);
+		if (bookStore.bookStatus?.status == 200) {
+			await bookStore.getWaitingBooks();
+			toast.success("تحویل کتاب با موفقیت ثبت شد");
+		} else {
+			toast.error("مشکلی رخ داده است لطفا مجدد تلاش کنید");
+		}
 	}
 	isVerificationPopupOpen.value = false;
 };
-const rejectBook = () => {
+const rejectBook = async () => {
+	await bookStore.rejectBook(bookCardData.value?.id, bookCardType.value);
+	if (bookCardType.value == "collecting") {
+		if (bookStore.bookStatus?.status == 200) {
+			await bookStore.getCollectingBooks();
+			toast.success("رد کتاب با موفقیت ثبت شد");
+		} else {
+			toast.error("مشکلی رخ داده است لطفا مجدد تلاش کنید");
+		}
+	} else if (bookCardType.value == "receiving") {
+		if (bookStore.bookStatus?.status == 200) {
+			await bookStore.getWaitingBooks();
+			toast.success("رد کتاب با موفقیت ثبت شد");
+		} else {
+			toast.error("مشکلی رخ داده است لطفا مجدد تلاش کنید");
+		}
+	}
 	isVerificationPopupOpen.value = false;
 };
 
-const openVerificationPopup = (isVerify) => {
-	popupTextRef.value = ("آیا از " + (isVerify ? "تایید " : "رد ") + kindComputed.value + " " + bookCardData.value?.name + " اطمینان دارید؟");
-	isVerificationPopupOpen.value = true;
-}
+const actionComputed = () => {
+	if (isVerifyAction.value) {
+		verifyBook();
+	} else {
+		rejectBook();
+	}
+};
 
+const isVerifyAction = ref(null);
+
+const openVerificationPopup = (isVerify) => {
+	popupTextRef.value =
+		"آیا از " +
+		(isVerify ? "تایید " : "رد ") +
+		kindComputed.value +
+		" " +
+		bookCardData.value?.name +
+		" اطمینان دارید؟";
+	isVerifyAction.value = isVerify;
+	isVerificationPopupOpen.value = true;
+};
 </script>
 
 <template>
@@ -98,8 +142,8 @@ const openVerificationPopup = (isVerify) => {
 		<VerifyPopup
 			v-if="isVerificationPopupOpen"
 			:popupText="popupTextRef"
-			@verifyAction="verifyBook"
-			@cancelAction="rejectBook"
+			@verifyAction="actionComputed"
+			@cancelAction="() => (isVerificationPopupOpen = false)"
 		/>
 	</div>
 </template>
