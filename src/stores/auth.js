@@ -23,7 +23,9 @@ export const useAuthStore = defineStore({
 		userProfileError: null,
 		forgetPasswordData: null,
 		forgetPasswordError: null,
-		versionData: null
+		versionData: null,
+		financialData: null,
+		completionFinancialData: null,
 	}),
 
 	actions: {
@@ -180,6 +182,25 @@ export const useAuthStore = defineStore({
 			try {
 				const response = await axios.get('/accounts/front-version/')
 				this.versionData = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getFinancialInfo() {
+			try {
+				const response = await axios.get('/accounts/user-bank-info/')
+				this.financialData = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async editFinancialInfo(information) {
+			try {
+				const response = await axios.post('/accounts/user-bank-info/', {
+					card_number: information.cardNumber,
+					shaba_number:information.shebaNumber
+				})
+				this.completionFinancialData = response;
 			} catch (error) {
 				console.log(error.response);
 			}

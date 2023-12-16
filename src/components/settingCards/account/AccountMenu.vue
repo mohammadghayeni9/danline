@@ -27,6 +27,18 @@ const isProfileComplete = computed(()=> {
     }
     return false;
 })
+
+const financialData = computed(() => authStore.financialData?.data?.data);
+const isFinancialInfoComplete = computed(()=> {
+    if (financialData.value) {
+        if (financialData.value?.card_number && financialData.value?.shaba_number) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+})
 </script>
 
 <template>
@@ -38,6 +50,10 @@ const isProfileComplete = computed(()=> {
         <div class="account-menu__links">
             <button class="account-menu__links__link" :class="{ 'completed': isProfileComplete }" @click="setQuery('account-profile')">
                 تکمیل پروفایل
+            </button>
+            <div class="account-menu__links__line"></div>
+            <button class="account-menu__links__link" :class="{ 'completed': isFinancialInfoComplete }" @click="setQuery('account-financial')">
+                اطلاعات مالی
             </button>
             <div class="account-menu__links__line"></div>
             <button class="account-menu__links__link" @click="setQuery('account-change-password')">

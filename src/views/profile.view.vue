@@ -7,6 +7,7 @@ import logoutIcon from "@/assets/images/logout.png"
 import MenuCardSetting from "@/components/settingCards/MenuCardSetting.vue";
 import AccountMenu from '@/components/settingCards/account/AccountMenu.vue';
 import ProfileForm from '@/components/settingCards/account/ProfileForm.vue';
+import FinancialForm from '@/components/settingCards/account/FinancialForm.vue';
 import ChangePassword from '@/components/settingCards/account/ChangePassword.vue';
 import ContactusCard from '@/components/settingCards/ContactusCard.vue'
 import backSVG from '@/components/svgs/back.svg';
@@ -35,6 +36,9 @@ const activeComponent = computed(() => {
 
         case 'account-profile':
             return ProfileForm;
+
+        case 'account-financial':
+            return FinancialForm;
 
         case 'account-change-password':
             return ChangePassword;
@@ -99,6 +103,7 @@ const fullnameComputed = computed(() => {
  
 onMounted(() => {
     authStore.getUserProfile();
+    authStore.getFinancialInfo();
 })
 </script>
 
