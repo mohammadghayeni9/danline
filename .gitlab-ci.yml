@@ -8,30 +8,30 @@ variables:
   SERVER_HOST: 94.182.169.124
 
 stages:          # List of stages for jobs, and their order of execution 
-  - build
+  # - build
   - test
   - deploy
 
-build-job:       # This job runs in the build stage, which runs first.
+# build-job:       # This job runs in the build stage, which runs first.
   # tags:
   #   - ir
   #   - me
   #   - mikrotik
-  image: node:19-bullseye
-  stage: build
-  cache:
-    key: "$CI_COMMIT_REF_NAME"
-    paths:
-      - node_modules
-  before_script:
-    - npm install
-  script:
-    - echo "Compiling the code..."
-    - npm run build
-    - echo "Compile complete."
-  artifacts:
-    paths:
-      - dist
+  # image: node:19-bullseye
+  # stage: build
+  # cache:
+  #   key: "$CI_COMMIT_REF_NAME"
+  #   paths:
+  #     - node_modules
+  # before_script:
+  #   - npm install
+  # script:
+  #   - echo "Compiling the code..."
+  #   - npm run build
+  #   - echo "Compile complete."
+  # artifacts:
+  #   paths:
+  #     - dist
 
 
 sast:
@@ -50,14 +50,21 @@ sast:
 
 deploy-job:      # This job runs in the deploy stage. 
   stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
-  needs: 
-    - build-job
+  # needs: 
+  #   - build-job
   tags:
     - ir
     - me
     - mikrotik
+  cache:
+    key: "$CI_COMMIT_REF_NAME"
+    paths:
+      - node_modules
+
   environment: production
   before_script:
+    - npm install
+    - npm run build
     - tar -czvf dist.tar.gz dist/*
     - scp -o StrictHostKeyChecking=no -P 3031 dist.tar.gz danline@$SERVER_HOST:/home/danline/domains/danline.ir/public_html
   script:
