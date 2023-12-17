@@ -59,10 +59,10 @@ deploy-job:      # This job runs in the deploy stage.
   environment: production
   before_script:
     - tar -czvf dist.tar.gz dist/*
-    - scp -o StrictHostKeyChecking=no dist.tar.gz danline@$SERVER_HOST:/home/danline/domains/danline.ir/public_html
+    - scp -o StrictHostKeyChecking=no -p 3031 dist.tar.gz danline@$SERVER_HOST:/home/danline/domains/danline.ir/public_html
   script:
     - echo "Deploying application..."
-    - ssh -o StrictHostKeyChecking=no  danline@$SERVER_HOST "
+    - ssh -o StrictHostKeyChecking=no -p 3031 danline@$SERVER_HOST "
         cd /home/danline/domains/danline.ir/public_html &&
         mv dist.tar.gz .. &&
         rm -rf ./* &&
