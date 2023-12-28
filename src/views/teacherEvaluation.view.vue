@@ -160,6 +160,9 @@ onMounted(() => {
 				<span v-else>ثبت دیدگاه</span>
 			</button>
 		</div>
+		<div class="teacher-evaluation__similar-teachers--title">
+			اساتید مشابه
+		</div>
 		<div
 			class="teacher-evaluation__similar-teachers"
 			v-if="teacherDetailComputed"
@@ -251,6 +254,16 @@ onMounted(() => {
 		overflow-x: auto;
 		display: flex;
 		gap: 25px;
+		margin-bottom: 1rem;
+
+		&--title {
+			color: var(--color-primary-text);
+			font-size: 1.1rem;
+			margin-left: auto;
+			font-weight: bold;
+			margin-top: 1rem;
+			margin-bottom: 1rem;
+		}
 	}
 }
 </style>

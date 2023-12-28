@@ -12,6 +12,7 @@ export const useTeacherStore = defineStore({
 		teacherEval: null,
 		commentFeedback: null,
 		searchInputValue: null,
+		bestTeachers: null
 	}),
 
 	actions: {
@@ -90,6 +91,14 @@ export const useTeacherStore = defineStore({
 					comment: commentId
 				})
 				this.commentFeedback = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async getBestTeachers() {
+			try {
+				const response = await axios.post('/master/best-master-list-view/')
+				this.bestTeachers = response;
 			} catch (error) {
 				console.log(error.response);
 			}
