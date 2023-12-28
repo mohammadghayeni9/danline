@@ -126,6 +126,7 @@ const openVerificationPopup = (isVerify) => {
 			</div>
 			<div class="collecting-book-card__actions">
 				<div
+					v-if="bookCardType == 'receiving'"
 					@click="openVerificationPopup(false)"
 					class="collecting-book-card__actions--no-btn"
 				>
