@@ -122,9 +122,6 @@ const goToBookSellForm = () => {
 			/>
 		</div>
 		<div class="book-search__content" v-if="activeSearch">
-			<div class="book-search__content_types">
-				<SearchTypes @bookSearchType="setSearchType" />
-			</div>
 			<loadingDots v-if="loading" class="book-search__content-loading" />
 			<div
 				class="book-search__content_body"
