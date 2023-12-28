@@ -10,9 +10,7 @@ const toast = useToast();
 const router = useRouter();
 
 const loading = ref(false);
-const financialData = computed(
-	() => authStore.financialData?.data?.data
-);
+const financialData = computed(() => authStore.financialData?.data?.data);
 
 const cardNumber = ref(null);
 const shebaNumber = ref(null);
@@ -20,13 +18,13 @@ const shebaNumber = ref(null);
 const editFinancialInfo = () => {
 	if (cardNumber.value && shebaNumber.value) {
 		loading.value = true;
+		cardNumber.value = cardNumber.value.replace(/\s/g, "");
 		authStore
 			.editFinancialInfo({
 				cardNumber: cardNumber.value,
 				shebaNumber: shebaNumber.value,
 			})
 			.then(() => {
-                console.log("edit" , authStore.completionFinancialData)
 				if (authStore.completionFinancialData?.status == 200) {
 					authStore.getFinancialInfo();
 					toast.success("اطلاعات مالی با موفقیت ویرایش شد");
@@ -44,9 +42,15 @@ const editFinancialInfo = () => {
 				loading.value = false;
 			});
 	} else {
-        toast.error("وارد کردن شماره کارت و شماره شبا الزامی می‌باشد")
-    }
+		toast.error("وارد کردن شماره کارت و شماره شبا الزامی می‌باشد");
+	}
 };
+
+watch(cardNumber, (newValue, oldValue) => {
+	cardNumber.value = cardNumber.value
+		.replace(/\s/g, "")
+		.replace(/(\d{4}(?=\d))/g, "$1 ");
+});
 
 onMounted(() => {
 	authStore.getFinancialInfo();
@@ -68,14 +72,18 @@ onMounted(() => {
 				color="var(--color-primary-main)"
 				label="شماره کارت *"
 				variant="underlined"
+				@change="insertSpaceInInput()"
 			></v-text-field>
-			<v-text-field
-				v-model="shebaNumber"
-				base-color="var(--color-primary-main)"
-				color="var(--color-primary-main)"
-				label="شماره شبا *"
-				variant="underlined"
-			></v-text-field>
+			<div class="financial-form__form__sheba">
+				<v-text-field
+					v-model="shebaNumber"
+					base-color="var(--color-primary-main)"
+					color="var(--color-primary-main)"
+					label="شماره شبا *"
+					variant="underlined"
+				></v-text-field>
+				<span class="financial-form__form__sheba--text">IR</span>
+			</div>
 			<BaseButton
 				class="financial-form__form--btn"
 				height="40px"
@@ -85,6 +93,9 @@ onMounted(() => {
 				:isLoading="loading"
 				@click="editFinancialInfo"
 			></BaseButton>
+			<div class="financial-form__form--text">
+				اطلاعات مالی در قسمت فروش کتاب مورد استفاده قرار می گیرد
+			</div>
 		</div>
 	</div>
 </template>
@@ -111,6 +122,25 @@ onMounted(() => {
 		&--btn {
 			margin: 16px auto 10px auto;
 			max-width: 150px;
+		}
+
+		&--text {
+			display: block;
+			text-align: center;
+			font-size: 0.7rem;
+			color: var(--color-background-orange);
+			margin: 20px auto auto auto;
+		}
+
+		&__sheba {
+			display: flex;
+			align-items: baseline;
+			gap: 6px;
+
+			&--text {
+				font-size: 1rem;
+				color: var(--color-text-light);
+			}
 		}
 	}
 }
