@@ -63,7 +63,7 @@ const activeComponent = computed(() => {
 });
 
 const imageFile = computed(() => apiConstants.baseURL + authStore.userProfileData?.data?.data?.information_of_user?.picture);
-const profileImageComputed = computed(() => imageFile.value || placeholderImage)
+const profileImageComputed = computed(() => imageFile.value?.length ? imageFile.value : placeholderImage)
 const userProfile = computed(() => authStore.userProfileData?.data?.data?.information_of_user);
 
 const uploadImage = (e) => {

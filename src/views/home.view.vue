@@ -9,7 +9,8 @@ import newsImage from "@/assets/images/dashboard/news.png";
 import answerImage from "@/assets/images/dashboard/answer.png";
 import bookImage from "@/assets/images/dashboard/book.png";
 import questionnaireImage from "@/assets/images/dashboard/questionnaire.png";
-import placeholder from "@/assets/images/placeholder.png";
+import placeholderImage from "@/assets/images/placeholder.png";
+import apiConstants from '@/constants/api';
 import { computed, ref, onMounted } from "vue";
 import { useToast } from "vue-toastification";
 import { version } from "../../package.json";
@@ -66,12 +67,17 @@ const checkForUpdate = async () => {
 	}
 };
 
+const getUserProfile = () => authStore.getUserProfile();
+const imageFile = computed(() => apiConstants.baseURL + authStore.userProfileData?.data?.data?.information_of_user?.picture);
+const profileImageComputed = computed(() => imageFile.value?.length ? imageFile.value : placeholderImage)
+
 const reload = () => {
 	localStorage.setItem("isUpdateRequired", JSON.stringify(false));
 	location.reload();
 };
 
 onMounted(() => {
+	getUserProfile();
 	setTimeout(() => checkForUpdate(), 2000);
 });
 </script>
@@ -81,7 +87,7 @@ onMounted(() => {
 		<div class="home-header">
 			<div class="home-header__username">
 				<div class="home-header__username__image">
-					<img :src="placeholder" />
+					<img :src="profileImageComputed" />
 				</div>
 				<span>{{ usernameComputed }}</span>
 			</div>
@@ -91,9 +97,11 @@ onMounted(() => {
 		</div>
 		<div class="home-slider">
 			<v-carousel cycle height="200" :show-arrows="false" touch>
-				<router-link v-for="sliderImage in sliderImages" :to="sliderImage.link">
+				<router-link
+					v-for="sliderImage in sliderImages"
+					:to="sliderImage.link"
+				>
 					<v-carousel-item
-						
 						:key="sliderImage.link"
 						:src="sliderImage.image"
 						contain
