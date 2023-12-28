@@ -18,10 +18,18 @@ import { useAuthStore } from "@/stores/auth.js";
 const toast = useToast();
 const authStore = useAuthStore();
 const sliderImages = ref([
-	sliderImage1,
-	sliderImage2,
-	sliderImage3,
-	sliderImage4,
+	{
+		image: sliderImage1,
+		link: "teacher-search",
+	},
+	{
+		image: sliderImage2,
+		link: "book-search",
+	},
+	{
+		image: sliderImage3,
+		link: "news-notifications",
+	},
 ]);
 const usernameComputed = computed(() => localStorage.getItem("username"));
 
@@ -83,13 +91,15 @@ onMounted(() => {
 		</div>
 		<div class="home-slider">
 			<v-carousel cycle height="200" :show-arrows="false" touch>
-				<v-carousel-item
-					v-for="image in sliderImages"
-					:key="image"
-					:src="image"
-					contain
-				>
-				</v-carousel-item>
+				<router-link v-for="sliderImage in sliderImages" :to="sliderImage.link">
+					<v-carousel-item
+						
+						:key="sliderImage.link"
+						:src="sliderImage.image"
+						contain
+					>
+					</v-carousel-item>
+				</router-link>
 			</v-carousel>
 		</div>
 		<div class="home-tiles">
