@@ -1,4 +1,5 @@
 <script setup>
+import tickImage from '@/assets/images/tick-image.png'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth.js';
@@ -49,11 +50,13 @@ const isFinancialInfoComplete = computed(()=> {
 
         <div class="account-menu__links">
             <button class="account-menu__links__link" :class="{ 'completed': isProfileComplete }" @click="setQuery('account-profile')">
-                تکمیل پروفایل
+                <span>تکمیل پروفایل</span>
+                <img class="account-menu__links__link--image" v-if="isProfileComplete" :src="tickImage">
             </button>
             <div class="account-menu__links__line"></div>
             <button class="account-menu__links__link" :class="{ 'completed': isFinancialInfoComplete }" @click="setQuery('account-financial')">
-                اطلاعات مالی
+                <span>اطلاعات مالی</span>
+                <img class="account-menu__links__link--image" v-if="isFinancialInfoComplete" :src="tickImage">
             </button>
             <div class="account-menu__links__line"></div>
             <button class="account-menu__links__link" @click="setQuery('account-change-password')">
@@ -84,6 +87,13 @@ const isFinancialInfoComplete = computed(()=> {
             font-size: .75rem;
             padding-top: 6px;
             padding-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            &--image {
+                width: 26px;
+            }
         }
 
         .completed {
