@@ -6,6 +6,7 @@ import BaseSearch from "@/components/Base/BaseSearch.vue";
 import TeacherCard from "@/components/teacher/TeacherCard.vue";
 import BaseButton from "@/components/Base/BaseButton.vue";
 import loadingDots from "@/components/loadingDots.vue";
+import SimilarTeacherCard from "@/components/teacher/SimilarTeacherCard.vue";
 import { useRouter } from "vue-router";
 import { useTeacherStore } from "@/stores/teacher";
 import { computed, onMounted, ref } from "vue";
@@ -90,11 +91,16 @@ onMounted(() => {
 		</div>
 		<div class="teacher-search__content" v-if="!loading && !activeSearch">
 			<div class="teacher-search__content--title">برترین اساتید</div>
-			<TeacherCard
-				v-for="teacher in bestTeachersComputed"
-				:teacherCardData="teacher"
-				@click="goToDetailPageWithId(teacher.id)"
-			/>
+			<div
+				class="teacher-search__content__similar-teachers"
+				v-if="bestTeachersComputed"
+			>
+				<SimilarTeacherCard
+					v-for="teacher in bestTeachersComputed"
+					:teacherCardData="teacher"
+					@click="goToDetailPageWithId(teacher.id)"
+				/>
+			</div>
 		</div>
 	</div>
 </template>
@@ -151,6 +157,15 @@ onMounted(() => {
 		flex-direction: column;
 		row-gap: 1.15rem;
 		padding: 2rem 0;
+
+		&__similar-teachers {
+			margin-top: 10px;
+			padding: 30px 4px;
+			overflow-x: auto;
+			display: flex;
+			gap: 25px;
+			margin-bottom: 1rem;
+		}
 
 		&--title {
 			color: var(--color-primary-text);
