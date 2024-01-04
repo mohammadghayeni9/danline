@@ -13,6 +13,7 @@ import SellBookHeaderPage from "@/components/book/SellBookHeaderPage.vue";
 import { computed, ref, onMounted } from "vue";
 import { useRouter } from "vue-router";
 import { useBookStore } from "@/stores/book";
+import CategoryCard from "@/components/category/CategoryCard.vue";
 
 const router = useRouter();
 const bookStore = useBookStore();
@@ -22,6 +23,9 @@ const activeSearch = ref(false);
 const loading = ref(false);
 const searchBooksResultComputed = computed(
 	() => bookStore.searchBooksResult?.data
+);
+const subjectItemsComputed = computed(
+	() => bookStore.subjectItems?.data?.data?.category
 );
 
 const goToDetailPageWithIdAndType = (id, key) => {
@@ -36,6 +40,23 @@ const searchBooks = async () => {
 		bookStore.searchInputValue = searchInputValue.value;
 		bookStore
 			.searchBooks(searchInputValue.value)
+			.then(() => {
+				loading.value = false;
+			})
+			.catch(() => (loading.value = false));
+	} catch (error) {
+		loading.value = false;
+	}
+};
+
+const searchCategoryBooks = async (value) => {
+	try {
+		loading.value = true;
+		activeSearch.value = true;
+		bookStore.searchInputValue = value;
+		searchInputValue.value = value;
+		bookStore
+			.searchBooks(value)
 			.then(() => {
 				loading.value = false;
 			})
@@ -77,14 +98,22 @@ const changeTab = (value) => {
 
 const goToBookSellForm = () => {
 	router.push("/sell-book-form");
-}
+};
 
+onMounted(() => {
+	bookStore.getSubjectItems();
+});
 </script>
 
 <template>
 	<div class="book-search" @keyup.enter="searchBooks">
 		<Background />
-		<HeaderPage back-url="/" :rightSectionHeader="isBuyTabActive ? BookHeaderPage : SellBookHeaderPage" />
+		<HeaderPage
+			back-url="/"
+			:rightSectionHeader="
+				isBuyTabActive ? BookHeaderPage : SellBookHeaderPage
+			"
+		/>
 		<div class="book-search__header" :class="{ active: activeSearch }">
 			<mainLogoSVG class="book-search__header-logo" />
 			<SearchBook
@@ -135,6 +164,17 @@ const goToBookSellForm = () => {
 				/>
 			</div>
 			<div class="text-center" v-else>موردی یافت نشد</div>
+		</div>
+		<div class="book-search__content" v-else>
+			<div class="book-search__content--title">دسته‌بندی‌ ها</div>
+			<div class="book-search__content__container">
+				<CategoryCard
+					class="book-search__content--category-card"
+					v-for="subject in subjectItemsComputed"
+					:title="subject.name"
+					@click="searchCategoryBooks(subject.name)"
+				/>
+			</div>
 		</div>
 	</div>
 </template>
@@ -212,12 +252,32 @@ const goToBookSellForm = () => {
 		row-gap: 1.15rem;
 		padding: 1rem 0;
 
+		&--title {
+			color: var(--color-primary-text);
+			font-size: 1.1rem;
+			margin-left: auto;
+			font-weight: bold;
+		}
+
+		&--category-card {
+			flex-basis: 45%;
+		}
+
 		&-loading {
 			margin: auto;
 		}
 
 		&_types {
 			padding-bottom: 0.75rem;
+		}
+
+		&__container {
+			margin-top: 10px;
+			padding: 10px 4px 20px 4px;
+			overflow-x: auto;
+			display: flex;
+			gap: 15px;
+			margin-bottom: 1rem;
 		}
 	}
 }

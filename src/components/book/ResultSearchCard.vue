@@ -1,9 +1,6 @@
 <script setup>
 import { computed, toRefs } from "vue";
-import bookIcon from "@/assets/icons/book.png";
-import handoutIcon from "@/assets/icons/handout.png";
-import subjectIcon from "@/assets/icons/subject.png";
-import authorIcon from "@/assets/icons/author.png";
+import apiConstants from "@/constants/api";
 
 const props = defineProps({
 	bookCardData: {
@@ -14,25 +11,16 @@ const props = defineProps({
 
 const { bookCardData } = toRefs(props);
 
-const bookCardIconComputed = computed(() => {
-	switch (bookCardData.value?.kind) {
-		case "B":
-			return bookIcon;
-		case "H":
-			return handoutIcon;
-		case "S":
-			return subjectIcon;
-		case "A":
-			return authorIcon;
-		default:
-			return bookIcon;
-	}
-});
+const bookImageComputed = computed(() =>
+	Array.isArray(bookCardData.value?.pictures)
+		? apiConstants.baseURL + bookCardData.value?.pictures?.[0]
+		: apiConstants.baseURL + bookCardData.value?.pictures
+);
 </script>
 
 <template>
 	<div class="book-card">
-		<img :src="bookCardIconComputed" alt="" />
+		<img :src="bookImageComputed" alt="" />
 		<div class="book-card__content">
 			<div class="book-card__content--title">
 				{{
@@ -41,13 +29,11 @@ const bookCardIconComputed = computed(() => {
 						: bookCardData.name
 				}}
 			</div>
-			<div class="book-card__content__info">
-				<div class="book-card__content__info--author">{{
-					bookCardData?.writer
-				}}</div>
-				<div class="book-card__content__info--category">{{
-					bookCardData?.category
-				}}</div>
+			<div class="book-card__content--author">
+				{{ bookCardData?.writer }}
+			</div>
+			<div class="book-card__content--category">
+				{{ bookCardData?.category }}
 			</div>
 		</div>
 	</div>
@@ -61,42 +47,40 @@ const bookCardIconComputed = computed(() => {
 	justify-content: flex-start;
 	align-items: center;
 	gap: 10px;
-	padding-left: 10px;
+	padding: 6px;
 	cursor: pointer;
 	box-shadow: var(--box-shadow-secondary);
-    width: 100%;
+	width: 100%;
 
 	img {
-		min-width: 60px;
-		min-height: 60px;
-		max-width: 60px;
-		max-height: 60px;
+		min-width: 70px;
+		max-width: 70px;
+		min-height: 90px;
+		max-height: 90px;
+		object-fit: contain;
+		border-radius: var(--border-radius-secondary);
+		border: 2px solid var(--color-background-yellow);
 	}
 
 	&__content {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        width: 100%;
+		display: flex;
+		flex-direction: column;
+		text-align: start;
+		gap: 6px;
+		width: 100%;
 
 		&--title {
 			font-size: 0.9rem;
-			text-align: start;
 			color: black;
 		}
 
-        &__info {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            &--author {
-                font-size: 0.7rem;
-            }
+		&--author {
+			font-size: 0.7rem;
+		}
 
-            &--category {
-                font-size: 0.7rem;
-            }
-        }
+		&--category {
+			font-size: 0.7rem;
+		}
 	}
 }
 </style>
