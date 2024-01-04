@@ -234,6 +234,10 @@ onMounted(() => {
 			border-radius: 50%;
 			border: 8px solid var(--color-background-primary);
 			position: relative;
+			max-width: 141px;
+			max-height: 141px;
+			min-width: 141px;
+			min-height: 141px;
 
 			&--loading {
 				position: absolute;
