@@ -8,6 +8,7 @@ import BaseButton from "@/components/Base/BaseButton.vue";
 import SearchTypes from "@/components/tab/SearchTypes.vue";
 import ResultSearchCard from "@/components/book/ResultSearchCard.vue";
 import loadingDots from "@/components/loadingDots.vue";
+import loadingLogoWithText from "@/components/loadingLogoWithText.vue";
 import BookHeaderPage from "@/components/book/BookHeaderPage.vue";
 import SellBookHeaderPage from "@/components/book/SellBookHeaderPage.vue";
 import { computed, ref, onMounted } from "vue";
@@ -34,18 +35,20 @@ const goToDetailPageWithIdAndType = (id, key) => {
 };
 
 const searchBooks = async () => {
-	try {
-		loading.value = true;
-		activeSearch.value = true;
-		bookStore.searchInputValue = searchInputValue.value;
-		bookStore
-			.searchBooks(searchInputValue.value)
-			.then(() => {
-				loading.value = false;
-			})
-			.catch(() => (loading.value = false));
-	} catch (error) {
-		loading.value = false;
+	if (searchInputValue.value) {
+		try {
+			loading.value = true;
+			activeSearch.value = true;
+			bookStore.searchInputValue = searchInputValue.value;
+			bookStore
+				.searchBooks(searchInputValue.value)
+				.then(() => {
+					loading.value = false;
+				})
+				.catch(() => (loading.value = false));
+		} catch (error) {
+			loading.value = false;
+		}
 	}
 };
 
@@ -151,7 +154,7 @@ onMounted(() => {
 			/>
 		</div>
 		<div class="book-search__content" v-if="activeSearch">
-			<loadingDots v-if="loading" class="book-search__content-loading" />
+			<loadingLogoWithText v-if="loading" />
 			<div
 				class="book-search__content_body"
 				v-else-if="searchBooksResultFilteredComputed?.length"
@@ -165,13 +168,13 @@ onMounted(() => {
 			</div>
 			<div class="text-center" v-else>موردی یافت نشد</div>
 		</div>
-		<div class="book-search__content" v-else>
+		<div class="book-search__content" v-else-if="isBuyTabActive">
 			<div class="book-search__content--title">دسته‌بندی‌ ها</div>
 			<div class="book-search__content__container">
 				<CategoryCard
 					class="book-search__content--category-card"
 					v-for="subject in subjectItemsComputed"
-					:title="subject.name"
+					:categoryData="subject"
 					@click="searchCategoryBooks(subject.name)"
 				/>
 			</div>
@@ -263,16 +266,12 @@ onMounted(() => {
 			flex-basis: 45%;
 		}
 
-		&-loading {
-			margin: auto;
-		}
-
 		&_types {
 			padding-bottom: 0.75rem;
 		}
 
 		&__container {
-			margin-top: 10px;
+			margin-top: -10px;
 			padding: 10px 4px 20px 4px;
 			overflow-x: auto;
 			display: flex;
