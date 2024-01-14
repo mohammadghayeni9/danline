@@ -79,6 +79,10 @@ body {
   padding-bottom: 2px;
 }
 
+.v-field--variant-solo {
+  border-radius: var(--border-radius-secondary);
+}
+
 .v-label {
   font-size: 0.8rem;
 }
