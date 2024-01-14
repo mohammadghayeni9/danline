@@ -20,15 +20,22 @@ const basketBooks = computed(() => {
 
 const removeAllBooks = () => bookStore.removeAllBooks();
 
-const sumPriceComputed = computed(() => {
-	let sum = 0;
+const postPrice = 40000;
+
+const orderPriceComputed = computed(() => {
+	let orderPrice = 0;
 	if (basketBooks.value?.length) {
 		basketBooks.value.map((book) => {
-			sum += Number(book.price);
+			orderPrice += Number(book.price);
 		});
 	}
-	return sum.toLocaleString("en-US");
+	if (recepientType.value == 'P') {
+		orderPrice += postPrice	
+	}
+	return orderPrice.toLocaleString("en-US");
 });
+
+const postPriceComputed = computed(() => postPrice.toLocaleString("en-US"));
 
 const address = ref(null);
 const postalCode = ref(null);
@@ -43,21 +50,25 @@ const orderBtnTitleComputed = computed(() =>
 const finalizeOrder = () => {
 	if (isFinalStep.value) {
 		if (
-			address.value &&
-			postalCode.value &&
-			postalCode.value?.length == 10
+			(recepientType.value == "P" &&
+				address.value &&
+				postalCode.value &&
+				postalCode.value?.length == 10) ||
+			recepientType.value == "H"
 		) {
 			try {
 				loading.value = true;
 				let basketBookIds = basketBooks.value?.map((book) => {
 					return { id: book.id };
 				});
+				let order = {
+					bookIds: basketBookIds,
+					type: recepientType.value,
+					postalCode: postalCode.value,
+					address: address.value,
+				};
 				bookStore
-					.finalizeOrder(
-						basketBookIds,
-						postalCode.value,
-						address.value
-					)
+					.finalizeOrder(order)
 					.then(() => {
 						loading.value = false;
 						if (bookStore.paymentLink?.status == 200) {
@@ -80,9 +91,9 @@ const finalizeOrder = () => {
 				loading.value = false;
 			}
 		} else if (!address.value) {
-			toast.error("آدرس نمی‌تواند خالی باشد");
+			toast.error("در تحویل پستی آدرس نمی‌تواند خالی باشد");
 		} else if (!postalCode.value) {
-			toast.error("کد پستی نمی‌تواند خالی باشد");
+			toast.error("در تحویل پستی کد پستی نمی‌تواند خالی باشد");
 		} else if (postalCode.value?.length != 10) {
 			toast.error("کد پستی باید ۱۰ رقی باشد");
 		}
@@ -90,6 +101,8 @@ const finalizeOrder = () => {
 		isFinalStep.value = true;
 	}
 };
+
+const recepientType = ref("H");
 
 onMounted(() => {
 	if (localStorage.getItem("basket")) {
@@ -126,24 +139,58 @@ onMounted(() => {
 					class="basket__container__main__info"
 					v-else-if="basketBooks?.length"
 				>
-					<div class="basket__container__main__info--alert">
-						در حال حاضر فقط امکان ارسال سفارش در شهر مشهد وجود دارد
+					<div class="basket__container__main__info__recepient-type">
+						<v-radio-group
+							v-model="recepientType"
+							inline
+							text-center
+						>
+							<v-radio label="مراجعه حضوری" value="H"></v-radio>
+							<v-radio label="تحویل پستی" value="P"></v-radio>
+						</v-radio-group>
 					</div>
-					<v-textarea
-						base-color="var(--color-primary-main)"
-						color="var(--color-primary-main)"
-						v-model="address"
-						label="آدرس"
-						variant="filled"
-						rows="3"
-					></v-textarea>
-					<v-text-field
-						v-model="postalCode"
-						base-color="var(--color-primary-main)"
-						color="var(--color-primary-main)"
-						label="کد پستی"
-						variant="filled"
-					></v-text-field>
+					<div v-if="recepientType == 'P'">
+						<!-- <div class="basket__container__main__info--alert">
+							در حال حاضر فقط امکان ارسال سفارش در شهر مشهد وجود
+							دارد
+						</div> -->
+						<v-textarea
+							base-color="var(--color-primary-main)"
+							color="var(--color-primary-main)"
+							v-model="address"
+							label="آدرس *"
+							variant="solo"
+							rows="3"
+						></v-textarea>
+						<v-text-field
+							v-model="postalCode"
+							base-color="var(--color-primary-main)"
+							color="var(--color-primary-main)"
+							label="کد پستی *"
+							variant="solo"
+							type="number"
+						></v-text-field>
+						<div class="basket__container__main__info__post-price">
+							<span> هزینه پست </span>
+							<span> {{ postPriceComputed }} تومان </span>
+						</div>
+					</div>
+					<div
+						v-if="recepientType == 'H'"
+						class="basket__container__main__info__present"
+					>
+						<div
+							class="basket__container__main__info__present--title"
+						>
+							آدرس مرکز تحویل
+						</div>
+						<div
+							class="basket__container__main__info__present--address"
+						>
+							زیرگذر ایستگاه قطار شهری پارک ملت،
+							<span>پاتوق کتاب</span>
+						</div>
+					</div>
 				</div>
 				<div
 					class="basket__container__main--divider"
@@ -162,7 +209,7 @@ onMounted(() => {
 						<div
 							class="basket__container__main__actions__price--price"
 						>
-							{{ sumPriceComputed }}
+							{{ orderPriceComputed }} تومان
 						</div>
 					</div>
 					<BaseButton
@@ -222,6 +269,35 @@ onMounted(() => {
 					font-size: 0.8rem;
 					font-weight: 600;
 				}
+
+				&__post-price {
+					padding: 4px;
+					font-size: 0.9rem;
+					display: flex;
+					justify-content: space-between;
+				}
+
+				&__present {
+					text-align: right;
+					&--title {
+						font-size: 0.85rem;
+					}
+
+					&--address {
+						margin-top: 10px;
+						background-color: var(--color-background-lighter);
+						box-shadow: var(--box-shadow-secondary);
+						border: 1px solid var(--color-background-lighter);
+						padding: 8px;
+						font-size: 0.95rem;
+						border-radius: var(--border-radius-secondary);
+
+						span {
+							font-weight: bold;
+							color: var(--color-primary-main);
+						}
+					}
+				}
 			}
 
 			&--divider {
@@ -252,7 +328,6 @@ onMounted(() => {
 				&__btn {
 					max-width: 150px;
 					min-width: 150px;
-					margin-top: 1rem;
 					margin-right: auto;
 				}
 			}
