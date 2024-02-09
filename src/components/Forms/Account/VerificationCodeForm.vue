@@ -112,7 +112,7 @@ onUnmounted(() => {
 <template>
     <div class="verification-code-form" @keyup.enter="createUser">
         <p class="mx-auto">کد تایید ثبت نام</p>
-        <v-text-field v-model="verificationCode" :autofocus="true" base-color="var(--color-primary-main)"
+        <v-text-field v-model="verificationCode" type="number" :autofocus="true" base-color="var(--color-primary-main)"
             color="var(--color-primary-main)" label="کد تایید" variant="underlined"></v-text-field>
         <BaseButton title="فعال‌سازی" backgroundColor="var(--color-background-secondary)" color="var(--color-text-primary)"
             radius="var(--border-radius-primary)" :isLoading="loading" @click="createUser" />
