@@ -64,7 +64,7 @@ const sendComment = () => {
 						teacherStore.getTeacherComments(route.params.id);
 						commentLoading.value = false;
 						newCommentText.value = "";
-						toast.success("دیدگاه شما با موفقیت ثبت شد");
+						toast.success("دیدگاه شما با موفقیت ثبت شد و پس از تایید توسط ادمین برای کاربران نمایش داده خواهد شد");
 					}
 				})
 				.catch(() => (commentLoading.value = false));
