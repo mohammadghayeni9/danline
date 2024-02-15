@@ -111,7 +111,6 @@ onMounted(() => {
 	width: 100%;
 	background-color: var(--color-background-primary);
 	position: relative;
-	overflow-x: hidden;
 	text-align: center;
 
 	&__header {
@@ -159,12 +158,10 @@ onMounted(() => {
 		padding: 2rem 0;
 
 		&__similar-teachers {
-			margin-top: 10px;
 			padding: 30px 4px;
 			overflow-x: auto;
 			display: flex;
 			gap: 25px;
-			margin-bottom: 1rem;
 		}
 
 		&--title {
@@ -172,7 +169,7 @@ onMounted(() => {
 			font-size: 1.1rem;
 			margin-left: auto;
 			font-weight: bold;
-			margin-top: -1rem;
+			margin-top: -1.5rem;
 		}
 	}
 }

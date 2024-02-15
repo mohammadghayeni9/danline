@@ -84,7 +84,6 @@ onMounted(async () => {
 	width: 100%;
 	background-color: var(--color-background-primary);
 	position: relative;
-	overflow-x: hidden;
 	text-align: center;
 
 	&_wrapper {

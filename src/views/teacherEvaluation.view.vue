@@ -180,7 +180,6 @@ onMounted(() => {
 	min-height: 100vh;
 	background-color: var(--color-background-primary);
 	position: relative;
-	overflow-x: hidden;
 
 	&__profile {
 		margin: 3rem auto 1.5rem auto;

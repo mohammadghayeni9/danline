@@ -22,6 +22,7 @@ const categoryImageComputed = computed(() => apiConstants.baseURL + categoryData
 
 <style lang="scss" scoped>
 .category-card {
+	cursor: pointer;
 	font-size: 1rem;
 	text-align: center;
 	padding: 20px 5px;

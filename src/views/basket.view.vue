@@ -150,10 +150,6 @@ onMounted(() => {
 						</v-radio-group>
 					</div>
 					<div v-if="recepientType == 'P'">
-						<!-- <div class="basket__container__main__info--alert">
-							در حال حاضر فقط امکان ارسال سفارش در شهر مشهد وجود
-							دارد
-						</div> -->
 						<v-textarea
 							base-color="var(--color-primary-main)"
 							color="var(--color-primary-main)"
@@ -232,7 +228,6 @@ onMounted(() => {
 	width: 100%;
 	background-color: var(--color-background-primary);
 	position: relative;
-	overflow-x: hidden;
 	text-align: center;
 
 	&__container {

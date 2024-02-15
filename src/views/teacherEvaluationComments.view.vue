@@ -58,7 +58,6 @@ onMounted(() => {
     min-height: 100vh;
     background-color: var(--color-background-primary);
     position: relative;
-    overflow-x: hidden;
 
     &__comments {
         margin: 1.5rem auto;

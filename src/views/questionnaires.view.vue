@@ -55,7 +55,6 @@ onMounted(async () => {
 	width: 100%;
 	background-color: var(--color-background-primary);
 	position: relative;
-	overflow-x: hidden;
 
 	&__info-box {
 		margin: 2.5rem auto;

@@ -94,7 +94,6 @@ onMounted(() => {
     width: 100%;
     background-color: var(--color-background-primary);
     position: relative;
-    overflow-x: hidden;
 
     &__content {
         margin-top: 8.5rem;
