@@ -14,7 +14,9 @@
     top: 0;
     left: 0;
     right: 0;
-    background-color: var(--color-background-lighter);
+    background-color: var(--color-background-lighter-50);
+    background-image: url(../../assets/images/main-background.png);
+    background-repeat: repeat;
 }
 
 .background2 {
@@ -24,8 +26,8 @@
     right: 50%;
     transform: translateX(50%);
     margin: auto;
-    width: 824px;
-    height: 732px;
+    width: 500px;
+    height: 250px;
     background-color: var(--color-background-primary);
 }
 </style>

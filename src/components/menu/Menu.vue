@@ -29,10 +29,10 @@ const route = useRoute();
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-    background-color: var(--color-background-light);
+    background-color: var(--color-background-lighter);
     height: 60px;
     width: 90%;
-    max-width: 400px;
+    max-width: var(--width-max-size);
     border-radius: var(--border-radius-primary);
     position: fixed;
     bottom: 16px;
@@ -42,6 +42,7 @@ const route = useRoute();
     margin: auto;
     z-index: 100;
     box-shadow: var(--box-shadow-secondary);
+    background-image: url(../../assets/images/main-background.png);
 
     &-user {
         display: flex;

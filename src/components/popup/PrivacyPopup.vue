@@ -113,7 +113,7 @@ const closePopup = () => {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
-	z-index: 100;
+	z-index: 110;
 	max-width: 340px;
 	max-height: 95vh;
 	overflow-y: auto;

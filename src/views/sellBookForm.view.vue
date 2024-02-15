@@ -8,6 +8,7 @@ import { useRouter } from "vue-router";
 import { useBookStore } from "@/stores/book";
 import { useToast } from "vue-toastification";
 import BaseButton from "@/components/Base/BaseButton.vue";
+import RulePopup from "@/components/popup/RulePopup.vue";
 
 const router = useRouter();
 const bookStore = useBookStore();
@@ -17,6 +18,7 @@ const coverPicture = ref(null);
 const certificatePicture = ref(null);
 const otherPicture = ref(null);
 const uploadedPictures = ref([]);
+const isOpenRulePopup = ref(false);
 
 const bookData = reactive({
 	title: "",
@@ -346,14 +348,12 @@ onMounted(() => {
 				>
 					<template v-slot:label>
 						<div>
-							<a
+							<span
 								class="sell-book-form__action__checkbox--rule"
-								href="https://backend.danline.ir/media/BookRules.pdf"
-								download
-								target="_blank"
+								@click.prevent="isOpenRulePopup = true"
 							>
 								قوانین
-							</a>
+							</span>
 							مربوط به فروش کتاب را مطالعه نموده‌ام
 						</div>
 					</template>
@@ -369,6 +369,7 @@ onMounted(() => {
 				@click="saveBookForSale"
 			/>
 		</div>
+		<RulePopup v-if="isOpenRulePopup" @closePopup="isOpenRulePopup = false" />
 	</div>
 </template>
 
@@ -378,9 +379,7 @@ onMounted(() => {
 	width: 100%;
 	background-color: var(--color-background-primary);
 	position: relative;
-	overflow-x: hidden;
 	text-align: center;
-	padding: 0 2rem;
 
 	&__header {
 		margin: 6.5rem auto 2rem auto;
@@ -470,6 +469,8 @@ onMounted(() => {
 			&--rule {
 				font-weight: bold;
 				color: var(--color-primary-main);
+				cursor: pointer;
+				padding: 1px;
 			}
 		}
 

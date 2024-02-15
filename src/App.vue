@@ -10,7 +10,7 @@ const isAccountView = computed(() => route.name == 'account')
 </script>
 
 <template>
-	<RouterView class="router-view" :style="{ paddingBottom: isAccountView ? '2rem' : '6rem' }" />
+	<RouterView class="router-view" :style="{ paddingBottom: isAccountView ? '2rem' : '7.5rem' }" />
 	<Menu v-if="!isAccountView" />
 </template>
 
@@ -19,6 +19,7 @@ const isAccountView = computed(() => route.name == 'account')
 	padding: 1.5rem 1rem 7.5rem 1rem;
 	margin: auto;
 	max-width: var(--width-max-size);
+	overflow-x: hidden;
 
 	@media screen and (min-width: --width-max-size) {
 		box-shadow: var(--box-shadow-secondary);
