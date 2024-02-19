@@ -10,7 +10,7 @@ import answerImage from "@/assets/images/dashboard/answer.png";
 import bookImage from "@/assets/images/dashboard/book.png";
 import questionnaireImage from "@/assets/images/dashboard/questionnaire.png";
 import placeholderImage from "@/assets/images/placeholder.png";
-import apiConstants from '@/constants/api';
+import apiConstants from "@/constants/api";
 import { computed, ref, onMounted } from "vue";
 import { useToast } from "vue-toastification";
 import { version } from "../../package.json";
@@ -68,8 +68,14 @@ const checkForUpdate = async () => {
 };
 
 const getUserProfile = () => authStore.getUserProfile();
-const imageFile = computed(() => apiConstants.baseURL + authStore.userProfileData?.data?.data?.information_of_user?.picture);
-const profileImageComputed = computed(() => imageFile.value?.length ? imageFile.value : placeholderImage)
+const imageFile = computed(
+	() =>
+		apiConstants.baseURL +
+		authStore.userProfileData?.data?.data?.information_of_user?.picture
+);
+const profileImageComputed = computed(() =>
+	imageFile.value?.length ? imageFile.value : placeholderImage
+);
 
 const reload = () => {
 	localStorage.setItem("isUpdateRequired", JSON.stringify(false));
@@ -138,7 +144,8 @@ onMounted(() => {
 					<img :src="newsImage" />
 				</router-link>
 				<router-link
-					to="/book-search"
+					to="/"
+					@click="showToastForDisableItems"
 					class="home-tiles__wrapper__tile item4"
 				>
 					<span>کتاب و جزوه</span>
@@ -363,7 +370,7 @@ onMounted(() => {
 					color: var(--color-text-white);
 					display: flex;
 					align-items: center;
-					// filter: grayscale(100%);
+					filter: grayscale(100%);
 					// pointer-events: none;
 
 					img {
