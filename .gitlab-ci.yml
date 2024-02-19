@@ -66,11 +66,11 @@ deploy-job:      # This job runs in the deploy stage.
     - npm install
     - npm run build
     - tar -czvf dist.tar.gz dist/*
-    - scp -o StrictHostKeyChecking=no -P 3031 dist.tar.gz danline@$SERVER_HOST:/home/danline/domains/danline.ir/public_html
+    - scp -o StrictHostKeyChecking=no -P 3031 dist.tar.gz danline@$SERVER_HOST:/home/danline/domains/app.danline.ir/public_html
   script:
     - echo "Deploying application..."
     - ssh -o StrictHostKeyChecking=no -p 3031 danline@$SERVER_HOST "
-        cd /home/danline/domains/danline.ir/public_html &&
+        cd /home/danline/domains/app.danline.ir/public_html &&
         mv dist.tar.gz .. &&
         rm -rf ./* &&
         mv ../dist.tar.gz . &&
