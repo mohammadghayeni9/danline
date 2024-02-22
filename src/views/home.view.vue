@@ -119,7 +119,8 @@ onMounted(() => {
 		<div class="home-tiles">
 			<div class="home-tiles__wrapper">
 				<router-link
-					to="/teacher-search"
+					to="/"
+					@click="showToastForDisableItems"
 					class="home-tiles__wrapper__tile item1"
 				>
 					<img :src="teacherImage" />
@@ -293,6 +294,7 @@ onMounted(() => {
 					color: var(--color-primary-main);
 					display: flex;
 					align-items: center;
+					filter: grayscale(100%);
 
 					img {
 						max-width: 120px;
