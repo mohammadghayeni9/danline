@@ -19,14 +19,14 @@ import { useAuthStore } from "@/stores/auth.js";
 const toast = useToast();
 const authStore = useAuthStore();
 const sliderImages = ref([
-	{
-		image: sliderImage1,
-		link: "teacher-search",
-	},
-	{
-		image: sliderImage2,
-		link: "book-search",
-	},
+	//{
+	//	image: sliderImage1,
+	//	link: "teacher-search",
+	//},
+	//{
+	//	image: sliderImage2,
+	//	link: "book-search",
+	//},
 	{
 		image: sliderImage3,
 		link: "news-notifications",
