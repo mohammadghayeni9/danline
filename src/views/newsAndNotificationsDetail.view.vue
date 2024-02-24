@@ -134,6 +134,7 @@ onMounted(() => {
             padding-top: 10px;
             text-align: justify;
             font-size: 0.9rem;
+            white-space: break-spaces;
         }
 
         &__actions {
