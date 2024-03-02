@@ -19,10 +19,10 @@ import { useAuthStore } from "@/stores/auth.js";
 const toast = useToast();
 const authStore = useAuthStore();
 const sliderImages = ref([
-	//{
-	//	image: sliderImage1,
-	//	link: "teacher-search",
-	//},
+	{
+		image: sliderImage1,
+		link: "teacher-search",
+	},
 	//{
 	//	image: sliderImage2,
 	//	link: "book-search",
@@ -119,8 +119,7 @@ onMounted(() => {
 		<div class="home-tiles">
 			<div class="home-tiles__wrapper">
 				<router-link
-					to="/"
-					@click="showToastForDisableItems"
+					to="/teacher-search"
 					class="home-tiles__wrapper__tile item1"
 				>
 					<img :src="teacherImage" />
@@ -294,7 +293,6 @@ onMounted(() => {
 					color: var(--color-primary-main);
 					display: flex;
 					align-items: center;
-					filter: grayscale(100%);
 
 					img {
 						max-width: 120px;
