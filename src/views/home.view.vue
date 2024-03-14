@@ -144,8 +144,7 @@ onMounted(() => {
 					<img :src="newsImage" />
 				</router-link>
 				<router-link
-					to="/"
-					@click="showToastForDisableItems"
+					to="/book-search"
 					class="home-tiles__wrapper__tile item4"
 				>
 					<span>کتاب و جزوه</span>
@@ -370,7 +369,7 @@ onMounted(() => {
 					color: var(--color-text-white);
 					display: flex;
 					align-items: center;
-					filter: grayscale(100%);
+					// filter: grayscale(100%);
 					// pointer-events: none;
 
 					img {
