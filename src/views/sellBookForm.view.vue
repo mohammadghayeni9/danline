@@ -285,6 +285,8 @@ onMounted(() => {
 						@change="uploadCover"
 						hidden
 						id="cover-image"
+						capture="user"
+						accept="image/*"
 					/>
 				</div>
 				<div class="sell-book-form__pictures__wrapper__picture-box">
@@ -309,6 +311,8 @@ onMounted(() => {
 						@change="uploadCertificate"
 						hidden
 						id="certificate-image"
+						capture="user"
+						accept="image/*"
 					/>
 				</div>
 				<div class="sell-book-form__pictures__wrapper__picture-box">
@@ -333,6 +337,8 @@ onMounted(() => {
 						@change="uploadOtherPicture"
 						hidden
 						id="other-image"
+						capture="user"
+						accept="image/*"
 					/>
 				</div>
 			</div>
@@ -369,7 +375,10 @@ onMounted(() => {
 				@click="saveBookForSale"
 			/>
 		</div>
-		<RulePopup v-if="isOpenRulePopup" @closePopup="isOpenRulePopup = false" />
+		<RulePopup
+			v-if="isOpenRulePopup"
+			@closePopup="isOpenRulePopup = false"
+		/>
 	</div>
 </template>
 

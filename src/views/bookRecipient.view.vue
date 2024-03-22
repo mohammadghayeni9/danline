@@ -3,13 +3,15 @@ import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
 import CollectingBookCard from "@/components/book/CollectingBookCard.vue";
 import { useBookStore } from "@/stores/book.js";
-import { onMounted, computed } from "vue";
+import { onMounted, computed, ref } from "vue";
 
 const bookStore = useBookStore();
 
 const waitingBooksComputed = computed(
 	() => bookStore.waitingBooks?.data?.data?.books
 );
+
+const category = ref("new");
 
 const getWaitingBooks = () => {
 	bookStore.getWaitingBooks();
@@ -26,7 +28,7 @@ onMounted(() => {
 		<HeaderPage back-url="/profile" />
 		<div class="book-recipient__container">
 			<div class="book-recipient__container--title">
-				کتاب‌ها و جزوه‌ها ({{ waitingBooksComputed?.length }})
+				کتاب‌ها و جزوه‌ها ({{ waitingBooksComputed?.length ?? 0 }})
 			</div>
 			<div class="book-recipient__container__orders">
 				<div
@@ -34,6 +36,13 @@ onMounted(() => {
 					v-if="!waitingBooksComputed?.length"
 				>
 					کتابی برای تحویل وجود ندارد
+				</div>
+				<div v-else class="book-recipient__container__orders__category">
+					<v-radio-group v-model="category" inline class="book-recipient__container__orders__category__wrapper">
+						<v-radio label="جدید" value="new"></v-radio>
+						<v-radio label="تحویل شده" value="confirm"></v-radio>
+						<v-radio label="رد شده" value="reject"></v-radio>
+					</v-radio-group>
 				</div>
 				<div
 					class="book-recipient__container__orders__wrapper"
@@ -48,6 +57,18 @@ onMounted(() => {
 		</div>
 	</div>
 </template>
+
+<style>
+.book-recipient .v-input__control {
+	width: 100%;
+}
+
+.book-recipient .v-selection-control-group {
+	width: 100%;
+	display: flex;
+	justify-content: space-around;
+}
+</style>
 
 <style lang="scss" scoped>
 .book-recipient {
@@ -72,6 +93,17 @@ onMounted(() => {
 
 			&--empty {
 				text-align: center;
+			}
+
+			&__category {
+				display: flex;
+				width: 100%;
+
+				&__wrapper {
+					display: flex;
+					width: 100%;
+					justify-content: space-around;
+				}
 			}
 		}
 	}
