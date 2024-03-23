@@ -21,6 +21,7 @@ import sellBookFormView from "@/views/sellBookForm.view.vue";
 import bookRecipientView from "@/views/bookRecipient.view.vue";
 import bookCollectorView from "@/views/bookCollector.view.vue";
 import sellBookListView from "@/views/sellBookList.view.vue";
+import { useGlobalStore } from "@/stores/global.js";
 
 const router = createRouter({
 	history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -144,6 +145,7 @@ const router = createRouter({
 });
 
 router.beforeEach((to, from, next) => {
+	useGlobalStore().setIsOnLine(navigator.onLine);
 	if (to.name !== "account") {
 		if (localStorage.getItem("token")) next();
 		else {

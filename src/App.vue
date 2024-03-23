@@ -2,25 +2,17 @@
 import Menu from "@/components/menu/Menu.vue";
 import { computed, ref, onMounted } from "vue";
 import { RouterView, useRoute } from "vue-router";
+import { useGlobalStore } from "@/stores/global";
 
 const route = useRoute();
+const globalStore = useGlobalStore();
+
+const isOnLine = computed(() => globalStore.getIsOnLine());
 
 const isAccountView = computed(() => route.name == "account");
 
-const isOnLine = ref(true);
-const checkIsOnLine = () => {
-	if (isOnLine.value) {
-		isOnLine.value = navigator.onLine;
-	}
-};
-
 const reloadPage = () => location.reload();
 
-onMounted(() => {
-	setInterval(() => {
-		checkIsOnLine();
-	}, 1000);
-});
 </script>
 
 <template>
@@ -28,9 +20,7 @@ onMounted(() => {
 		<div class="offline--text">
 			شما برخط نیستید، لطفا اینترنت خود را چک کنید
 		</div>
-		<button class="offline--btn" @click="reloadPage">
-			تلاش مجدد
-		</button>
+		<button class="offline--btn" @click="reloadPage">تلاش مجدد</button>
 	</div>
 	<RouterView
 		class="router-view"
@@ -43,7 +33,7 @@ onMounted(() => {
 .offline {
 	position: absolute;
 	width: 100%;
-	height: 100%;
+	height: 100vh;
 	background-color: var(--color-primary-main);
 	color: var(--color-text-white);
 	display: flex;
@@ -54,8 +44,8 @@ onMounted(() => {
 
 	&--btn {
 		position: absolute;
-		bottom: 20px;
-		width: 100%;
+		bottom: 2rem;
+		width: 90%;
 		max-width: var(--width-max-size);
 		background-color: var(--color-text-white);
 		color: var(--color-text-primary);
