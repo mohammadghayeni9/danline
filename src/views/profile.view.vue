@@ -17,7 +17,6 @@ import loadingCircle from "@/components/loadingCircle.vue";
 
 import { useAuthStore } from "@/stores/auth.js";
 import { computed, ref, onMounted } from "vue";
-import { useRoute } from "vue-router";
 import { useToast } from "vue-toastification";
 import { version } from "../../package.json";
 import { useProfileStore } from "@/stores/profile.js";
@@ -26,7 +25,6 @@ const username = ref(localStorage.getItem("username"));
 
 const authStore = useAuthStore();
 const toast = useToast();
-const route = useRoute();
 const profileStore = useProfileStore();
 
 const getActiveProfileTab = () => profileStore.getActiveProfileTab();
@@ -203,7 +201,7 @@ onMounted(() => {
 		<div class="profile__card">
 			<backSVG
 				class="back-svg"
-				v-if="route.query.setting !== 'menu'"
+				v-if="getActiveProfileTab() !== 'menu'"
 				@click="goToPreviousTab"
 			/>
 			<component :is="activeComponent" />
