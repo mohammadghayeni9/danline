@@ -64,20 +64,18 @@ const route = useRoute();
     }
 
     &-logo {
-        margin-top: -5rem;
-        border-radius: 50%;
-        max-width: 62px;
-        max-height: 62px;
-        min-width: 62px;
-        min-height: 62px;
-        background-color: var(--color-background-secondary);
-        border: 4px solid var(--color-background-primary);
+        margin-top: -1rem;
+        max-width: 70px;
+        max-height: 70px;
+        min-width: 70px;
+        min-height: 70px;
+        filter: drop-shadow(var(--box-shadow-secondary));
 
         &-svg {
-            max-width: 54px;
-            max-height: 54px;
-            min-width: 54px;
-            min-height: 54px;
+            max-width: 62px;
+            max-height: 62px;
+            min-width: 62px;
+            min-height: 62px;
             margin-top: 0.6rem;
         }
     }

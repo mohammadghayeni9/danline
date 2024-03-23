@@ -119,6 +119,11 @@ const openVerificationPopup = (isVerify) => {
 						{{ bookCardData?.owner?.first_name }}
 						{{ bookCardData?.owner?.last_name }}
 					</div>
+					<div
+						class="collecting-book-card__info__container__wrapper--author"
+					>
+						وضعیت: در حال بررسی
+					</div>
 				</div>
 				<div class="collecting-book-card__info__container--status">
 					{{ statusComputed }}
@@ -159,6 +164,7 @@ const openVerificationPopup = (isVerify) => {
 	padding: 8px;
 	gap: 12px;
 	position: relative;
+	align-items: center;
 
 	&--image {
 		min-width: 70px;
@@ -180,7 +186,7 @@ const openVerificationPopup = (isVerify) => {
 		&__container {
 			width: 100%;
 			display: flex;
-			align-items: center;
+			align-items: start;
 			gap: 12px;
 
 			&__wrapper {
