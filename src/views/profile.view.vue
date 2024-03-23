@@ -19,6 +19,7 @@ import { useAuthStore } from "@/stores/auth.js";
 import { computed, ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
+import { version } from "../../package.json";
 
 const username = ref(localStorage.getItem("username"));
 
@@ -199,6 +200,7 @@ onMounted(() => {
 			<span>خروج از حساب کاربری</span>
 			<img :src="logoutIcon" />
 		</div>
+		<div class="profile__version">{{ version }}</div>
 	</div>
 </template>
 
@@ -311,6 +313,21 @@ onMounted(() => {
 		img {
 			max-width: 30px;
 		}
+	}
+
+	&__version {
+		position: absolute;
+		bottom: 8rem;
+		right: 50%;
+		transform: translateX(40%);
+		display: flex;
+		align-items: end;
+		justify-content: center;
+		background-color: var(--color-primary-main);
+		width: fit-content;
+		color: var(--color-text-white);
+		border-radius: var(--border-radius-secondary);
+		padding: 3px 12px;
 	}
 
 	.back-svg {
