@@ -17,19 +17,25 @@ import loadingCircle from "@/components/loadingCircle.vue";
 
 import { useAuthStore } from "@/stores/auth.js";
 import { computed, ref, onMounted } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { useRoute } from "vue-router";
 import { useToast } from "vue-toastification";
 import { version } from "../../package.json";
+import { useProfileStore } from "@/stores/profile.js";
 
 const username = ref(localStorage.getItem("username"));
 
 const authStore = useAuthStore();
 const toast = useToast();
-const router = useRouter();
 const route = useRoute();
+const profileStore = useProfileStore();
+
+const getActiveProfileTab = () => profileStore.getActiveProfileTab();
+
+const setActiveProfileTab = (tabName) =>
+	profileStore.setActiveProfileTab(tabName);
 
 const activeComponent = computed(() => {
-	switch (route.query.setting) {
+	switch (getActiveProfileTab()) {
 		case "menu":
 			return MenuCardSetting;
 
@@ -55,11 +61,7 @@ const activeComponent = computed(() => {
 		//     return ContactusCard;
 
 		default:
-			router.push({
-				query: {
-					setting: "menu",
-				},
-			});
+			setActiveProfileTab("menu");
 			return MenuCardSetting;
 	}
 });
@@ -115,7 +117,17 @@ const logout = () => {
 	location.reload();
 };
 
-const goBack = () => router.back();
+const goToPreviousTab = () => {
+	if (
+		getActiveProfileTab() == "account-change-password" ||
+		getActiveProfileTab() == "account-financial" ||
+		getActiveProfileTab() == "account-profile"
+	) {
+		setActiveProfileTab("account-menu")
+	} else {
+		setActiveProfileTab("menu");
+	}
+};
 
 const fullnameComputed = computed(() => {
 	if (!userProfile.value?.first_name && !userProfile.value?.last_name) {
@@ -192,7 +204,7 @@ onMounted(() => {
 			<backSVG
 				class="back-svg"
 				v-if="route.query.setting !== 'menu'"
-				@click="goBack"
+				@click="goToPreviousTab"
 			/>
 			<component :is="activeComponent" />
 		</div>

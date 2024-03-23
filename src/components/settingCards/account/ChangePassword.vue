@@ -48,9 +48,9 @@ const changePassword = () => {
             تغییر کلمه عبور
         </p>
         <div class="change-password__form">
-            <v-text-field label="کلمه عبور فعلی *" v-model="currentPassword"
+            <!-- <v-text-field label="کلمه عبور فعلی *" v-model="currentPassword"
                 base-color="var(--color-primary-main)" color="var(--color-primary-main)"
-                variant="underlined" type="password"></v-text-field>
+                variant="underlined" type="password"></v-text-field> -->
             <v-text-field label="کلمه عبور جدید *" v-model="newPassword"
                 base-color="var(--color-primary-main)" color="var(--color-primary-main)"
                 variant="underlined" type="password"></v-text-field>

@@ -1,15 +1,14 @@
 <script setup>
+import { useProfileStore } from "@/stores/profile.js";
 import { useRouter } from "vue-router";
 import { computed } from "vue";
 
 const router = useRouter();
-const setQuery = (link) => {
-	router.push({
-		query: {
-			setting: link,
-		},
-	});
-};
+
+const profileStore = useProfileStore();
+
+const setActiveProfileTab = (tabName) =>
+	profileStore.setActiveProfileTab(tabName);
 
 const goToPage = (link) => {
 	router.push(link);
@@ -25,19 +24,19 @@ const isBookCollector = computed(
 
 <template>
 	<div class="menu-card">
-		<button class="menu-card__link" @click="setQuery('account-menu')">
+		<button class="menu-card__link" @click="setActiveProfileTab('account-menu')">
 			حساب کاربری
 		</button>
 		<!-- <div class="menu-card__line"></div>
-        <button class="menu-card__link" @click="setQuery('app-setting')">
+        <button class="menu-card__link" @click="setActiveProfileTab('app-setting')">
             تنظیمات نرم‌افزار
         </button> -->
 		<!-- <div class="menu-card__line"></div>
-        <button class="menu-card__link" @click="setQuery('help')">
+        <button class="menu-card__link" @click="setActiveProfileTab('help')">
             راهنما
         </button> -->
 		<div class="menu-card__line"></div>
-		<button class="menu-card__link" @click="setQuery('contact-us')">
+		<button class="menu-card__link" @click="setActiveProfileTab('contact-us')">
 			ارتباط با ما
 		</button>
 		<div class="menu-card__line" v-if="isBookRecipient"></div>

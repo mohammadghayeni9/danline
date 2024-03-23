@@ -1,19 +1,14 @@
 <script setup>
 import tickImage from '@/assets/images/tick-image.png'
 import { computed } from 'vue'
-import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth.js';
+import { useProfileStore } from "@/stores/profile.js"; 
 
-const router = useRouter();
 const authStore = useAuthStore();
+const profileStore = useProfileStore();
 
-const setQuery = (link) => {
-    router.push({
-        query: {
-            setting: link
-        }
-    })
-}
+const setActiveProfileTab = (tabName) =>
+	profileStore.setActiveProfileTab(tabName);
 
 const userProfile = computed(() => authStore.userProfileData?.data?.data?.information_of_user);
 const isProfileComplete = computed(()=> {
@@ -49,17 +44,17 @@ const isFinancialInfoComplete = computed(()=> {
         </p>
 
         <div class="account-menu__links">
-            <button class="account-menu__links__link" :class="{ 'completed': isProfileComplete }" @click="setQuery('account-profile')">
+            <button class="account-menu__links__link" :class="{ 'completed': isProfileComplete }" @click="setActiveProfileTab('account-profile')">
                 <span>تکمیل پروفایل</span>
                 <img class="account-menu__links__link--image" v-if="isProfileComplete" :src="tickImage">
             </button>
             <div class="account-menu__links__line"></div>
-            <button class="account-menu__links__link" :class="{ 'completed': isFinancialInfoComplete }" @click="setQuery('account-financial')">
+            <button class="account-menu__links__link" :class="{ 'completed': isFinancialInfoComplete }" @click="setActiveProfileTab('account-financial')">
                 <span>اطلاعات مالی</span>
                 <img class="account-menu__links__link--image" v-if="isFinancialInfoComplete" :src="tickImage">
             </button>
             <div class="account-menu__links__line"></div>
-            <button class="account-menu__links__link" @click="setQuery('account-change-password')">
+            <button class="account-menu__links__link" @click="setActiveProfileTab('account-change-password')">
                 تغییر کلمه عبور
             </button>
         </div>
