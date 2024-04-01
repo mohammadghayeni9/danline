@@ -83,6 +83,12 @@ const actionComputed = () => {
 	}
 };
 
+const isVisibleActionBtnComputed = computed(
+	() =>
+		bookCardType.value == "collecting" ||
+		(bookCardType.value == "receiving" && bookCardData.value.status == "W")
+);
+
 const isVerifyAction = ref(null);
 
 const openVerificationPopup = (isVerify) => {
@@ -122,14 +128,14 @@ const openVerificationPopup = (isVerify) => {
 					<div
 						class="collecting-book-card__info__container__wrapper--author"
 					>
-						وضعیت: در حال بررسی
+						وضعیت: {{ bookCardData?.quality }}
 					</div>
 				</div>
 				<div class="collecting-book-card__info__container--status">
 					{{ statusComputed }}
 				</div>
 			</div>
-			<div class="collecting-book-card__actions">
+			<div class="collecting-book-card__actions" v-if="isVisibleActionBtnComputed">
 				<div
 					v-if="bookCardType == 'receiving'"
 					@click="openVerificationPopup(false)"

@@ -3,7 +3,7 @@ import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
 import CollectingBookCard from "@/components/book/CollectingBookCard.vue";
 import { useBookStore } from "@/stores/book.js";
-import { onMounted, computed, ref } from "vue";
+import { onMounted, computed, ref, watch } from "vue";
 
 const bookStore = useBookStore();
 
@@ -11,14 +11,50 @@ const waitingBooksComputed = computed(
 	() => bookStore.waitingBooks?.data?.data?.books
 );
 
+const collectingBooksComputed = computed(
+	() => bookStore.collectingBooks?.data?.data?.books
+);
+
+const filteredBooksComputed = computed(() => {
+	switch (category.value) {
+		case "new":
+			return waitingBooksComputed?.value?.filter(
+				(book) => book.status == "W"
+			);
+		case "confirm":
+			return collectingBooksComputed?.value;
+		case "reject":
+			return waitingBooksComputed?.value?.filter(
+				(book) => book.status == "E"
+			);
+		default:
+			return [];
+	}
+});
+
 const category = ref("new");
 
 const getWaitingBooks = () => {
 	bookStore.getWaitingBooks();
 };
 
+const getCollectingBooks = () => {
+	bookStore.getCollectingBooks();
+};
+
+const watchChangeTab = () => {
+	watch(
+		category,
+		() => {
+			getWaitingBooks();
+			getCollectingBooks();
+		},
+		{ immediate: true }
+	);
+};
+
 onMounted(() => {
-	getWaitingBooks();
+	watchChangeTab();
 });
 </script>
 
@@ -28,25 +64,29 @@ onMounted(() => {
 		<HeaderPage back-url="/profile" />
 		<div class="book-recipient__container">
 			<div class="book-recipient__container--title">
-				کتاب‌ها و جزوه‌ها ({{ waitingBooksComputed?.length ?? 0 }})
+				کتاب‌ها و جزوه‌ها ({{ filteredBooksComputed?.length ?? 0 }})
 			</div>
 			<div class="book-recipient__container__orders">
-				<div
-					class="book-recipient__container__orders--empty"
-					v-if="!waitingBooksComputed?.length"
-				>
-					کتابی برای تحویل وجود ندارد
-				</div>
-				<div v-else class="book-recipient__container__orders__category">
-					<v-radio-group v-model="category" inline class="book-recipient__container__orders__category__wrapper">
+				<div class="book-recipient__container__orders__category">
+					<v-radio-group
+						v-model="category"
+						inline
+						class="book-recipient__container__orders__category__wrapper"
+					>
 						<v-radio label="جدید" value="new"></v-radio>
 						<v-radio label="تحویل شده" value="confirm"></v-radio>
 						<v-radio label="رد شده" value="reject"></v-radio>
 					</v-radio-group>
 				</div>
 				<div
+					class="book-recipient__container__orders--empty"
+					v-if="!filteredBooksComputed?.length"
+				>
+					کتابی برای تحویل وجود ندارد
+				</div>
+				<div
 					class="book-recipient__container__orders__wrapper"
-					v-for="book in waitingBooksComputed"
+					v-for="book in filteredBooksComputed"
 				>
 					<CollectingBookCard
 						:bookCardData="book"
