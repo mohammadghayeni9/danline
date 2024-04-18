@@ -4,6 +4,7 @@ export const useGlobalStore = defineStore({
 	id: "global",
 	state: () => ({
 		isOnLine: true,
+		isGlobalLoading: false
 	}),
 
 	actions: {
@@ -12,6 +13,15 @@ export const useGlobalStore = defineStore({
 		},
 		getIsOnLine() {
 			return this.isOnLine;
+		},
+		visibleLoading() {
+			this.isGlobalLoading = true;
+		},
+		inVisibleLoading() {
+			this.isGlobalLoading = false;
+		},
+		getLoading() {
+			return this.isGlobalLoading;
 		},
 	},
 });

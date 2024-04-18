@@ -4,26 +4,26 @@ import Background from '@/components/background/Background.vue';
 import NewsDetail from '@/components/news/NewsDetail.vue';
 import loadingDots from '@/components/loadingDots.vue';
 import { useNewsStore } from '@/stores/news';
+import { useGlobalStore } from "@/stores/global";
 import { computed, onMounted, ref } from 'vue';
 
 const newsStore = useNewsStore();
+const globalStore = useGlobalStore();
 
-const loading = ref(false);
 const newsComputed = computed(() => newsStore.news?.data?.data?.notifications.filter((notif) => notif.type === 'N'))
 
-const getNewsData = () => {
+const getNewsData = async () => {
     try {
-        loading.value = true;
-        newsStore.getNews().
-            then(() => loading.value = false).
-            catch(() => loading.value = false)
+        await newsStore.getNews();
     } catch (error) {
-        loading.value = false;
+        console.log(error)
     }
 }
 
-onMounted(() => {
-    getNewsData();
+onMounted(async () => {
+    globalStore.visibleLoading();
+    await getNewsData();
+    globalStore.inVisibleLoading();
 })
 
 </script>
@@ -37,8 +37,7 @@ onMounted(() => {
         </div>
 
         <div class="news-page-wrapper">
-            <loadingDots v-if="loading" class="mx-auto" />
-            <NewsDetail v-else-if="newsComputed?.length" v-for="news in newsComputed" :news-card-data="news" />
+            <NewsDetail v-if="newsComputed?.length" v-for="news in newsComputed" :news-card-data="news" />
             <div class="text-center" v-else>خبری برای نمایش وجود ندارد</div>
         </div>
     </div>

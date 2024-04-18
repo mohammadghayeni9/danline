@@ -7,26 +7,30 @@ import { useGlobalStore } from "@/stores/global";
 const route = useRoute();
 const globalStore = useGlobalStore();
 
-const isOnLine = computed(() => globalStore.getIsOnLine());
+const isOnLineComputed = computed(() => globalStore.getIsOnLine());
+const isGlobalLoadingComputed = computed(() => globalStore.getLoading());
 
-const isAccountView = computed(() => route.name == "account");
+const isAccountViewComputed = computed(() => route.name == "account");
 
 const reloadPage = () => location.reload();
 
 </script>
 
 <template>
-	<div v-if="!isOnLine" class="offline">
+	<div v-if="!isOnLineComputed" class="offline">
 		<div class="offline--text">
 			شما برخط نیستید، لطفا اینترنت خود را چک کنید
 		</div>
 		<button class="offline--btn" @click="reloadPage">تلاش مجدد</button>
 	</div>
+	<div class="loading" v-if="isGlobalLoadingComputed">
+		<img src="../src/assets/images/loading-logo1.gif">
+	</div>
 	<RouterView
 		class="router-view"
-		:style="{ paddingBottom: isAccountView ? '2rem' : '7.5rem' }"
+		:style="{ paddingBottom: isAccountViewComputed ? '2rem' : '7.5rem' }"
 	/>
-	<Menu v-if="!isAccountView" />
+	<Menu v-if="!isAccountViewComputed" />
 </template>
 
 <style lang="scss" scoped>
@@ -40,7 +44,7 @@ const reloadPage = () => location.reload();
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
-	z-index: 100000;
+	z-index: 10000;
 
 	&--btn {
 		position: absolute;
@@ -51,6 +55,25 @@ const reloadPage = () => location.reload();
 		color: var(--color-text-primary);
 		border-radius: var(--border-radius-secondary);
 		padding: 8px 12px;
+	}
+}
+
+.loading {
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	left: 0;
+	right: 0;
+	margin: auto;
+	background-color: var(--color-background-lighter-75);
+	z-index: 100;
+
+	img {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		margin: calc(50vh - 125px) auto;
+		width: 120px;
 	}
 }
 

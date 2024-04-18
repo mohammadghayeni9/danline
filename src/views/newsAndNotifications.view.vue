@@ -5,28 +5,27 @@ import NewsDetail from '@/components/news/NewsDetail.vue';
 import Notification from '@/components/notification/Notification.vue';
 import loadingDots from '@/components/loadingDots.vue';
 import { useNewsStore } from '@/stores/news';
+import { useGlobalStore } from "@/stores/global";
 import { computed, onMounted, ref } from 'vue';
 
 const newsStore = useNewsStore();
-
-const loading = ref(false);
+const globalStore = useGlobalStore();
 
 const newsComputed = computed(() => newsStore.news?.data?.data?.notifications.filter((notif) => notif.type === 'N'))
 const notificationsComputed = computed(() => newsStore.news?.data?.data?.notifications.filter((notif) => notif.type === 'I'))
 
-const getNewsData = () => {
+const getNewsData = async () => {
     try {
-        loading.value = true;
-        newsStore.getNews().
-            then(() => loading.value = false).
-            catch(() => loading.value = false)
+        await newsStore.getNews();
     } catch (error) {
-        loading.value = false;
+        console.log(error)
     }
 }
 
-onMounted(() => {
-    getNewsData();
+onMounted(async () => {
+    globalStore.visibleLoading();
+    await getNewsData();
+    globalStore.inVisibleLoading();
 })
 
 </script>
@@ -41,8 +40,7 @@ onMounted(() => {
         </div>
 
         <div class="news-wrapper">
-            <loadingDots v-if="loading" class="news-wrapper__loading" />
-            <NewsDetail v-else v-for="news in newsComputed" :news-card-data="news" />
+            <NewsDetail v-for="news in newsComputed" :news-card-data="news" />
         </div>
 
         <div class="notifications__header">
@@ -51,8 +49,7 @@ onMounted(() => {
         </div>
 
         <div class="notifications-wrapper">
-            <loadingDots v-if="loading" class="notifications-wrapper__loading" />
-            <Notification v-else v-for="notification in notificationsComputed" :notificationCardData="notification" />
+            <Notification v-for="notification in notificationsComputed" :notificationCardData="notification" />
         </div>
     </div>
 </template>

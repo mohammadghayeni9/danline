@@ -6,12 +6,14 @@ import SellBookHeaderPage from "@/components/book/SellBookHeaderPage.vue";
 import { computed, ref, onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
 import { useBookStore } from "@/stores/book";
+import { useGlobalStore } from "@/stores/global";
 import { useToast } from "vue-toastification";
 import BaseButton from "@/components/Base/BaseButton.vue";
 import RulePopup from "@/components/popup/RulePopup.vue";
 
 const router = useRouter();
 const bookStore = useBookStore();
+const globalStore = useGlobalStore();
 const toast = useToast();
 
 const coverPicture = ref(null);
@@ -41,7 +43,6 @@ const kindItems = ref([
 	{ title: "جزوه", value: "H" },
 ]);
 
-const loading = ref(false);
 const isCheckedRules = ref(false);
 
 const saveBookForSale = () => {
@@ -57,7 +58,7 @@ const saveBookForSale = () => {
 									uploadedPictures.value[1]
 								) {
 									if (isCheckedRules.value) {
-										loading.value = true;
+										globalStore.visibleLoading();
 										bookStore
 											.saveBookForSale(bookData)
 											.then(async () => {
@@ -80,19 +81,19 @@ const saveBookForSale = () => {
 														"محصول با موفقیت ثبت شد\n وضعیت محصولات ثبت‌شده توسط شما در سبد فروش شما قابل مشاهده‌می‌باشد"
 													);
 													router.push("/sell-basket");
-													loading.value = false;
+													globalStore.inVisibleLoading();
 												} else {
 													toast.error(
 														"مشکلی رخ داده‌است لطفا دقایقی بعد مجددا تلاش کنید"
 													);
-													loading.value = false;
+													globalStore.inVisibleLoading();
 												}
 											})
 											.catch((error) => {
 												toast.error(
 													"مشکلی رخ داده‌است لطفا دقایقی بعد مجددا تلاش کنید"
 												);
-												loading.value = false;
+												globalStore.inVisibleLoading();
 											});
 									} else {
 										toast.error(
@@ -371,7 +372,6 @@ onMounted(() => {
 				title="بارگذاری"
 				height="40px"
 				background-color="var(--color-background-yellow)"
-				:isLoading="loading"
 				@click="saveBookForSale"
 			/>
 		</div>

@@ -40,7 +40,7 @@ const route = useRoute();
     right: 0;
     padding-top: 8px;
     margin: auto;
-    z-index: 100;
+    z-index: 1000;
     box-shadow: var(--box-shadow-secondary);
     background-image: url(../../assets/images/main-background.png);
 

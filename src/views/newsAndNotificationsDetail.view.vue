@@ -2,6 +2,7 @@
 import HeaderPage from '@/components/header/HeaderPage.vue';
 import Background from '@/components/background/Background.vue';
 import { useNewsStore } from '@/stores/news';
+import { useGlobalStore } from "@/stores/global";
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import apiConstants from '@/constants/api';
@@ -11,23 +12,19 @@ import SVGLike from '@/components/svgs/like.svg'
 import SVGDislike from '@/components/svgs/dislike.svg'
 
 const newsStore = useNewsStore();
+const globalStore = useGlobalStore();
 const route = useRoute();
 
 const newsDetailComputed = computed(() => newsStore.newsDetail?.data?.data?.notifications);
-const loading = ref(false);
 const relativeDateRef = ref('')
 
-const getNewsDetail = () => {
+const getNewsDetail = async () => {
     try {
-        loading.value = true;
-        newsStore.getNewsDetail(route.params.id)
+        await newsStore.getNewsDetail(route.params.id)
             .then(() => {
-                loading.value = false
                 relativeDateRef.value = computeRelativeDate(newsDetailComputed.value?.date_create)
             })
-            .catch(() => loading.value = false)
     } catch (error) {
-        loading.value = false;
     }
 }
 
@@ -55,8 +52,10 @@ const feedbackNews = (feedbackType) => {
     }
 }
 
-onMounted(() => {
-    getNewsDetail();
+onMounted(async () => {
+    globalStore.visibleLoading();
+    await getNewsDetail();
+    globalStore.inVisibleLoading();
 })
 
 </script>
@@ -99,7 +98,7 @@ onMounted(() => {
         margin-top: 8.5rem;
         display: flex;
         flex-direction: column;
-        padding: 12px;
+        padding: 8px;
         gap: 10px;
 
         &--title {
