@@ -3,18 +3,22 @@ import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
 import SellBookCard from "@/components/book/SellBookCard.vue";
 import { useBookStore } from "@/stores/book.js";
+import { useGlobalStore } from "@/stores/global";
 import { onMounted, computed } from "vue";
 
 const bookStore = useBookStore();
+const globalStore = useGlobalStore();
 
 const salesBooksComputed = computed(() => bookStore.salesBooks?.data?.data?.books);
 
-const getSalesBooks = () => {
-	bookStore.getSalesBooks();
+const getSalesBooks = async () => {
+	await bookStore.getSalesBooks();
 };
 
-onMounted(() => {
-	getSalesBooks();
+onMounted(async () => {
+	globalStore.visibleLoading();
+	await getSalesBooks();
+	globalStore.inVisibleLoading();
 });
 </script>
 

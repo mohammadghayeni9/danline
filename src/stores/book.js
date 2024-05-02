@@ -19,6 +19,7 @@ export const useBookStore = defineStore({
 		pictureData: null,
 		salesBooks: null,
 		bookStatus: null,
+		removeBookStatus: null,
 	}),
 
 	actions: {
@@ -193,6 +194,16 @@ export const useBookStore = defineStore({
 					status: "E"
 				});
 				this.bookStatus = response;
+			} catch (error) {
+				console.log(error.response);
+			}
+		},
+		async removeMyBook(bookId) {
+			try {
+				const response = await axios.post("/book/book-delete-view/", {
+					pk: bookId,
+				});
+				this.removeBookStatus = response;
 			} catch (error) {
 				console.log(error.response);
 			}

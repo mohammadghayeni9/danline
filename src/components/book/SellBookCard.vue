@@ -2,6 +2,11 @@
 import { toRefs, computed } from "vue";
 import apiConstants from "@/constants/api";
 import bookPlaceholderImage from "@/assets/images/book-placeholder.png";
+import { useBookStore } from "@/stores/book.js"; 
+import { useGlobalStore } from "@/stores/global";
+ 
+const bookStore = useBookStore();
+const globalStore = useGlobalStore();
 
 const props = defineProps({
 	bookCardData: {
@@ -29,6 +34,13 @@ const statusComputed = computed(
 const kindComputed = computed(() =>
 	bookCardData?.value?.kind == "B" ? "کتاب " : "جزوه "
 );
+
+const removeBook = async () => {
+	globalStore.visibleLoading();
+	await bookStore.removeMyBook(bookCardData.value.id);
+	await bookStore.getSalesBooks();
+	globalStore.inVisibleLoading();
+}
 </script>
 
 <template>
@@ -51,8 +63,13 @@ const kindComputed = computed(() =>
 					تومان
 				</div>
 			</div>
-			<div class="sell-book-card__info--status">
-				{{ statusComputed }}
+			<div class="sell-book-card__info__actions">
+				<div class="sell-book-card__info__actions--status">
+					{{ statusComputed }}
+				</div>
+				<div class="sell-book-card__info__actions__btn-wrapper">
+					<button @click="removeBook">حذف</button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -73,6 +90,7 @@ const kindComputed = computed(() =>
 		flex-direction: row;
 		align-items: start;
 		gap: 12px;
+		height: 100%;
 
 		&--image {
 			min-width: 70px;
@@ -107,13 +125,44 @@ const kindComputed = computed(() =>
 			}
 		}
 
-		&--status {
-			font-size: 0.8rem;
-			padding: 4px 8px;
-			border: 1px solid var(--color-background-yellow);
-			border-radius: var(--border-radius-secondary);
-			color: var(--color-primary-main);
-			white-space: nowrap;
+		&__actions {
+			display: flex;
+			flex-direction: column;
+			align-items: end;
+			justify-content: space-between;
+			height: 100%;
+
+			&--status {
+				font-size: 0.8rem;
+				padding: 5px 8px;
+				border: 1px solid var(--color-background-yellow);
+				border-radius: var(--border-radius-secondary);
+				color: var(--color-primary-main);
+				white-space: nowrap;
+				min-height: 25%;
+			}
+
+			&__btn-wrapper {
+				display: flex;
+				justify-content: end;
+				flex-grow: 1;
+				min-height: 58px;
+				align-self: end;
+				margin-top: auto;
+
+				button {
+					display: flex;
+					margin-top: auto;
+					justify-content: end;
+					padding: 4px 15px;
+					font-size: 0.82rem;
+					color: var(--color-text-white);
+					background-color: var(--color-background-red);
+					border-radius: var(--border-radius-secondary);
+					white-space: nowrap;
+					cursor: pointer;
+				}
+			}
 		}
 	}
 }
