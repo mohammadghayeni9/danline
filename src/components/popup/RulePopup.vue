@@ -47,7 +47,7 @@ const closePopup = () => {
 				لیست فروش نمایش داده شود.
 				<ul>
 					<li>
-						زیرگذر ایستگاه قطار شهری پارک ملت،
+						مشهد، زیرگذر ایستگاه قطار شهری پارک ملت،
 						<span
 							style="
 								color: var(--color-background-red);

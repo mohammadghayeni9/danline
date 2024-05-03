@@ -183,7 +183,7 @@ onMounted(() => {
 						<div
 							class="basket__container__main__info__present--address"
 						>
-							زیرگذر ایستگاه قطار شهری پارک ملت،
+							مشهد، زیرگذر ایستگاه قطار شهری پارک ملت،
 							<span>پاتوق کتاب</span>
 						</div>
 					</div>
