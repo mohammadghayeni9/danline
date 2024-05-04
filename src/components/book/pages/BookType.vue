@@ -2,9 +2,7 @@
 import BookProfile from "../BookProfile.vue";
 import PersonalInfo from "@/components/profile/PersonalInfo.vue";
 import BookList from "@/components/book/BookList.vue";
-import apiConstants from "@/constants/api";
 import BaseButton from "@/components/Base/BaseButton.vue";
-import bookPlaceholderImage from "@/assets/images/book-placeholder.png";
 import { useBookStore } from "@/stores/book.js";
 import { computed, onMounted, ref } from "vue";
 import { useToast } from "vue-toastification";
@@ -31,10 +29,8 @@ const subjectBooksFilteredComputed = computed(() =>
 		(book) => book.id != bookDetailComputed.value?.id
 	)
 );
-const bookImageComputed = computed(() =>
-	bookDetailComputed.value?.pictures?.length > 0
-		? apiConstants.baseURL + bookDetailComputed.value?.pictures?.[0]
-		: bookPlaceholderImage
+const bookImagesComputed = computed(
+	() => bookDetailComputed.value?.pictures
 );
 const bookPriceComputed = computed(() =>
 	Number(bookDetailComputed?.value?.price)?.toLocaleString("en-US")
@@ -72,7 +68,7 @@ onMounted(() => {
 	<div class="book-type">
 		<div class="book-type__title">
 			<BookProfile
-				:image="bookImageComputed"
+				:images="bookImagesComputed"
 				:title="bookDetailComputed?.name"
 				:author="authorComputed"
 			></BookProfile>

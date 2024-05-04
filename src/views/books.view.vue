@@ -87,7 +87,7 @@ onMounted(async () => {
 	text-align: center;
 
 	&_wrapper {
-		margin-top: 2rem;
+		margin-top: 0.5rem;
 	}
 }
 </style>
