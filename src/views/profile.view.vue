@@ -174,7 +174,6 @@ onMounted(() => {
 					@change="uploadImage"
 					hidden
 					id="upload-image"
-					capture="user"
 					accept="image/*"
 				/>
 			</div>

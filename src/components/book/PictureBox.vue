@@ -83,7 +83,6 @@ const { title, sequence } = toRefs(props);
 				@change="uploadCover"
 				hidden
 				:id="sequence"
-				capture="environment"
 				accept="image/*"
 			/>
 			<div
