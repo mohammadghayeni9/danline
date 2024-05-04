@@ -20,6 +20,7 @@ export const useBookStore = defineStore({
 		salesBooks: null,
 		bookStatus: null,
 		removeBookStatus: null,
+		uploadedPictureIds: [],
 	}),
 
 	actions: {
@@ -103,6 +104,7 @@ export const useBookStore = defineStore({
 					category: bookData.subject,
 					quality: bookData.status,
 					course: bookData.relatedCourse,
+					pictures: bookData.pictures
 				});
 				this.sellBookData = response;
 			} catch (error) {
@@ -208,5 +210,8 @@ export const useBookStore = defineStore({
 				console.log(error.response);
 			}
 		},
+		addPictureId(id, index) {
+			this.uploadedPictureIds[index] = id;
+		}
 	},
 });
