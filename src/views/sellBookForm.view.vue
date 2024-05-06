@@ -1,7 +1,6 @@
 <script setup>
 import HeaderPage from "@/components/header/HeaderPage.vue";
 import Background from "@/components/background/Background.vue";
-import cameraImage from "@/assets/images/camera.png";
 import SellBookHeaderPage from "@/components/book/SellBookHeaderPage.vue";
 import { computed, ref, onMounted, reactive } from "vue";
 import { useRouter } from "vue-router";
@@ -17,10 +16,6 @@ const bookStore = useBookStore();
 const globalStore = useGlobalStore();
 const toast = useToast();
 
-const coverPicture = ref(null);
-const certificatePicture = ref(null);
-const otherPicture = ref(null);
-const uploadedPictures = ref([]);
 const isOpenRulePopup = ref(false);
 
 const bookData = reactive({
@@ -63,6 +58,7 @@ const saveBookForSale = () => {
 										globalStore.visibleLoading();
 										bookData.pictures =
 											bookStore.uploadedPictureIds;
+										bookStore.uploadedPictureIds = [];
 										bookData.pictures = bookStore
 											.saveBookForSale(bookData)
 											.then(async () => {

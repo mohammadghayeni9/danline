@@ -100,6 +100,7 @@ export const useBookStore = defineStore({
 					kind: bookData.kind,
 					name: bookData.title,
 					price: bookData.price,
+					writer: bookData.author,
 					description: bookData.description,
 					category: bookData.subject,
 					quality: bookData.status,

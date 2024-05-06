@@ -39,7 +39,7 @@ const savePicture = async () => {
 			.then(() => {
 				if (bookStore.pictureData?.status == 200) {
 					bookStore.addPictureId(
-						bookStore.pictureData?.data?.data?.image_id,
+						bookStore.pictureData.data.data.image_id,
 						sequence.value
 					);
 					toast.success("عکس با موفقیت ثبت شد");
