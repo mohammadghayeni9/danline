@@ -2,11 +2,13 @@
 import { toRefs, computed } from "vue";
 import apiConstants from "@/constants/api";
 import bookPlaceholderImage from "@/assets/images/book-placeholder.png";
-import { useBookStore } from "@/stores/book.js"; 
+import { useBookStore } from "@/stores/book.js";
 import { useGlobalStore } from "@/stores/global";
- 
+import { useToast } from "vue-toastification";
+
 const bookStore = useBookStore();
 const globalStore = useGlobalStore();
+const toast = useToast();
 
 const props = defineProps({
 	bookCardData: {
@@ -27,20 +29,45 @@ const bookPriceComputed = computed(() =>
 	Number(bookCardData?.value?.price)?.toLocaleString("en-US")
 );
 
+const statusKeyComputed = computed(() => bookCardData?.value?.status);
 const statusComputed = computed(
-	() => apiConstants["status"][bookCardData?.value?.status]
+	() => apiConstants["status"][statusKeyComputed?.value]
 );
 
 const kindComputed = computed(() =>
 	bookCardData?.value?.kind == "B" ? "کتاب " : "جزوه "
 );
 
+const removeBtnTextComputed = computed(() => {
+	if (statusKeyComputed?.value == "W") {
+		return "حذف";
+	} else if (
+		statusKeyComputed?.value == "C" ||
+		statusKeyComputed?.value == "A"
+	) {
+		return "انصراف از فروش";
+	}
+});
+
+const removeMyBook = async () => {
+	bookStore
+		.removeMyBook(bookCardData.value.id)
+		.then(() => {
+			if (bookStore?.removeBookStatus?.status == 200) {
+				toast.success(bookStore.removeBookStatus.data.data.msg);
+			} else {
+				toast.info(bookStore.removeBookStatusError.data.error.msg);
+			}
+		})
+		.catch(() => {});
+};
+
 const removeBook = async () => {
 	globalStore.visibleLoading();
-	await bookStore.removeMyBook(bookCardData.value.id);
+	await removeMyBook();
 	await bookStore.getSalesBooks();
 	globalStore.inVisibleLoading();
-}
+};
 </script>
 
 <template>
@@ -53,7 +80,7 @@ const removeBook = async () => {
 			/>
 			<div class="sell-book-card__info__container">
 				<div class="sell-book-card__info__container--name">
-					{{ kindComputed }} {{ bookCardData?.name }}
+					{{ bookCardData?.name }}
 				</div>
 				<div class="sell-book-card__info__container--author">
 					{{ bookCardData?.writer }}
@@ -67,8 +94,15 @@ const removeBook = async () => {
 				<div class="sell-book-card__info__actions--status">
 					{{ statusComputed }}
 				</div>
-				<div class="sell-book-card__info__actions__btn-wrapper">
-					<button @click="removeBook">حذف</button>
+				<div
+					v-if="
+						statusKeyComputed == 'W' ||
+						statusKeyComputed == 'C' ||
+						statusKeyComputed == 'A'
+					"
+					class="sell-book-card__info__actions__btn-wrapper"
+				>
+					<button @click="removeBook">{{ removeBtnTextComputed }}</button>
 				</div>
 			</div>
 		</div>
@@ -88,7 +122,7 @@ const removeBook = async () => {
 	&__info {
 		display: flex;
 		flex-direction: row;
-		align-items: start;
+		align-items: center;
 		gap: 12px;
 		height: 100%;
 
@@ -109,18 +143,26 @@ const removeBook = async () => {
 			justify-content: space-between;
 
 			&--name {
-				font-size: 0.9rem;
+				font-size: 0.8rem;
 				font-weight: bold;
 				margin-bottom: 2px;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				max-width: calc(90px + 3vw);
+				overflow: hidden;
 			}
 
 			&--author {
-				font-size: 0.8rem;
+				font-size: 0.75rem;
+				white-space: nowrap;
+				text-overflow: ellipsis;
+				max-width: calc(90px + 3vw);
+				overflow: hidden;
 			}
 
 			&__counter-price {
 				width: 100%;
-				font-size: 0.8rem;
+				font-size: 0.75rem;
 				margin: 12px 0 6px 0;
 			}
 		}
@@ -131,15 +173,17 @@ const removeBook = async () => {
 			align-items: end;
 			justify-content: space-between;
 			height: 100%;
+			margin-bottom: auto;
 
 			&--status {
-				font-size: 0.8rem;
+				font-size: 0.75rem;
 				padding: 5px 8px;
 				border: 1px solid var(--color-background-yellow);
 				border-radius: var(--border-radius-secondary);
 				color: var(--color-primary-main);
 				white-space: nowrap;
 				min-height: 25%;
+				
 			}
 
 			&__btn-wrapper {
@@ -155,7 +199,7 @@ const removeBook = async () => {
 					margin-top: auto;
 					justify-content: end;
 					padding: 4px 15px;
-					font-size: 0.82rem;
+					font-size: 0.75rem;
 					color: var(--color-text-white);
 					background-color: var(--color-background-red);
 					border-radius: var(--border-radius-secondary);

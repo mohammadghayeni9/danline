@@ -7,11 +7,12 @@ import BookType from "@/components/book/pages/BookType.vue";
 import { useRoute } from "vue-router";
 import { useBookStore } from "@/stores/book.js";
 import { computed, onMounted } from "vue";
-import Basket from "@/components/basket/Basket.vue";
 import BookHeaderPage from "@/components/book/BookHeaderPage.vue";
+import { useGlobalStore } from "@/stores/global";
 
 const route = useRoute();
 const bookStore = useBookStore();
+const globalStore = useGlobalStore();
 
 const activePageType = computed(() => {
 	switch (route.query.type) {
@@ -57,10 +58,11 @@ const getSubjectDetail = async () => {
 };
 
 onMounted(async () => {
+	globalStore.visibleLoading();
 	await getBookDetail();
-	getWriterDetail();
-	getSubjectDetail();
-	console.log(11111);
+	await getWriterDetail();
+	await getSubjectDetail();
+	globalStore.inVisibleLoading();
 });
 </script>
 

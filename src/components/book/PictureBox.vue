@@ -37,19 +37,22 @@ const savePicture = async () => {
 		bookStore
 			.uploadBookPicture(formData)
 			.then(() => {
-				if (bookStore.pictureData?.status == 200) {
+				if (bookStore?.pictureData?.status == 200) {
 					bookStore.addPictureId(
 						bookStore.pictureData.data.data.image_id,
 						sequence.value
 					);
 					toast.success("عکس با موفقیت ثبت شد");
-					globalStore.inVisibleLoading();
+				} else if (bookStore?.pictureError?.status == 413) {
+					toast.error(
+						"حجم عکس ارسالی بالا می‌باشد، عکس با حجم کمتر بارگذاری کنید"
+					);
 				} else {
 					toast.error(
 						"ثبت عکس با مشکل مواجه شد، دقایقی بعد مجدد تلاش کنید"
 					);
-					globalStore.inVisibleLoading();
 				}
+				globalStore.inVisibleLoading();
 			})
 			.catch(() => {
 				toast.error(
@@ -60,7 +63,9 @@ const savePicture = async () => {
 	}
 };
 
-const pictureIsSubmitted = computed(() => bookStore.uploadedPictureIds[sequence.value] != null);
+const pictureIsSubmitted = computed(
+	() => bookStore.uploadedPictureIds[sequence.value] != null
+);
 
 const { title, sequence } = toRefs(props);
 </script>
@@ -96,7 +101,7 @@ const { title, sequence } = toRefs(props);
 				class="picture-box__wrapper--submitted-btn"
 				v-else-if="coverPicture"
 			>
-				 ثبت شده
+				ثبت شده
 			</div>
 		</div>
 	</div>
@@ -116,7 +121,7 @@ const { title, sequence } = toRefs(props);
 		&--image {
 			width: 96px;
 			height: 135px;
-			max-height: 135px;
+			max-height: 131px;
 			object-fit: contain;
 		}
 

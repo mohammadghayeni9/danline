@@ -17,9 +17,11 @@ export const useBookStore = defineStore({
 		waitingBooks: null,
 		collectingBooks: null,
 		pictureData: null,
+		pictureError: null,
 		salesBooks: null,
 		bookStatus: null,
 		removeBookStatus: null,
+		removeBookStatusError: null,
 		uploadedPictureIds: [],
 	}),
 
@@ -69,6 +71,7 @@ export const useBookStore = defineStore({
 		},
 		async finalizeOrder(order) {
 			try {
+				this.paymentLink = null;
 				const response = await axios.post("/book/buy/", {
 					booklist: order.bookIds,
 					back_url: "/#/payment",
@@ -146,6 +149,7 @@ export const useBookStore = defineStore({
 		},
 		async uploadBookPicture(picture) {
 			try {
+				this.pictureData = null;
 				const response = await axios.post(
 					"/book/add-book-picture/",
 					picture,
@@ -157,7 +161,7 @@ export const useBookStore = defineStore({
 				);
 				this.pictureData = response;
 			} catch (error) {
-				console.log(error.response);
+				this.pictureError = error.response;
 			}
 		},
 		async getSalesBooks() {
@@ -192,6 +196,7 @@ export const useBookStore = defineStore({
 		},
 		async rejectBook(bookId, actionType) {
 			try {
+				this.bookStatus = null;
 				const response = await axios.post(actionType == "collecting" ? "/book/book-be-collected/" : "/book/book-be-received/", {
 					pk: bookId,
 					status: "E"
@@ -203,12 +208,13 @@ export const useBookStore = defineStore({
 		},
 		async removeMyBook(bookId) {
 			try {
+				this.removeBookStatus = null;
 				const response = await axios.post("/book/book-delete-view/", {
 					pk: bookId,
 				});
 				this.removeBookStatus = response;
 			} catch (error) {
-				console.log(error.response);
+				this.removeBookStatusError = error.response;
 			}
 		},
 		addPictureId(id, index) {

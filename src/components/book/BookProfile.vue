@@ -1,5 +1,4 @@
 <script setup>
-import bookPlaceholderImage from "@/assets/images/book-placeholder.png";
 import apiConstants from "@/constants/api";
 import authorIcon from "@/assets/icons/author.png";
 import { computed, toRefs } from "vue";
@@ -16,17 +15,13 @@ const props = defineProps({
 	},
 });
 
-const bookImages = computed(() => {
-
-})
-
 const { images, title, author } = toRefs(props);
 </script>
 
 <template>
 	<div class="book-profile">
 		<div class="book-profile__image">
-			<v-carousel height="350" touch dir="ltr">
+			<v-carousel v-if="images?.length" height="350" touch dir="ltr" :cycle="true" lazy>
 				<v-carousel-item
                     width="300"
 					v-for="(image, i) in images"
@@ -34,6 +29,7 @@ const { images, title, author } = toRefs(props);
 					:src="apiConstants.baseURL + image"
                     transition="fade-transition"
 					contain
+					eager
 				></v-carousel-item>
 			</v-carousel>
 			<!-- <img :src="image" /> -->
@@ -75,6 +71,10 @@ const { images, title, author } = toRefs(props);
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
+
+	&__image {
+		height: 350px;
+	}
 
 	&__title {
 		padding: 6px 0 0 0;
