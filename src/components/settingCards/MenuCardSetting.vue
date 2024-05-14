@@ -20,6 +20,8 @@ const isBookRecipient = computed(
 const isBookCollector = computed(
 	() => localStorage.getItem("group") == "BookCollector"
 );
+
+const usernameComputed = computed(() => localStorage.getItem("username"))
 </script>
 
 <template>
@@ -54,6 +56,14 @@ const isBookCollector = computed(
 			@click="goToPage('/book-collector')"
 		>
 			جمع‌آوری کتاب
+		</button>
+		<div class="menu-card__line" v-if="usernameComputed == 'mohammad9' || usernameComputed == 'mahdi123' || usernameComputed == 'admin'"></div>
+		<button
+			class="menu-card__link"
+			v-if="usernameComputed == 'mohammad9' || usernameComputed == 'mahdi123' || usernameComputed == 'admin' "
+			@click="goToPage('/questionnaires')"
+		>
+			پرسشنامه
 		</button>
 	</div>
 </template>
