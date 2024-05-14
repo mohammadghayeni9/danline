@@ -57,7 +57,7 @@ const { completedQuestionnaireCount, activeQuestionnaireCount } = toRefs(props);
         row-gap: 8px;
 
         &-icon {
-            background-color: var(--color-background-yellow);
+            background-color: var(--color-background-secondary);
             border-radius: 50%;
             max-width: 30px;
             min-width: 30px;
@@ -86,7 +86,7 @@ const { completedQuestionnaireCount, activeQuestionnaireCount } = toRefs(props);
         row-gap: 8px;
 
         &-icon {
-            background-color: var(--color-background-yellow);
+            background-color: var(--color-background-secondary);
             border-radius: 50%;
             max-width: 30px;
             min-width: 30px;

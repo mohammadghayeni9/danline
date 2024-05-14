@@ -8,9 +8,12 @@ import QuestionnaireSimilarCard from "@/components/questionnaire/QuestionnaireSi
 import { useQuestionnaireStore } from "@/stores/questionnaire";
 import { ref, computed, onMounted } from "vue";
 import { useRoute } from "vue-router";
+import { useGlobalStore } from "@/stores/global";
+import apiConstants from "@/constants/api";
 
 const questionnaireStore = useQuestionnaireStore();
 const route = useRoute();
+const globalStore = useGlobalStore();
 
 const questionnaireDetail = computed(
 	() => questionnaireStore.questionnaireDetail?.data?.data?.questionnaire
@@ -19,12 +22,16 @@ const questionnaireQuestions = computed(
 	() => questionnaireStore.questionnaireDetail?.data?.data?.questions
 );
 
+const questionnaireLogogComputed = computed(() => apiConstants.baseURL + questionnaireDetail.value?.logo)
+
 const dialog = ref(false);
 const closeDialog = () => (dialog.value = false);
 const openDialog = () => (dialog.value = true);
 
-onMounted(() => {
-	questionnaireStore.getQuestionnaireDetail(route.params.id);
+onMounted(async () => {
+	globalStore.visibleLoading();
+	await questionnaireStore.getQuestionnaireDetail(route.params.id);
+	globalStore.inVisibleLoading();
 });
 </script>
 
@@ -33,7 +40,7 @@ onMounted(() => {
 		<Background />
 		<!-- :image="questionnaireImage" text="پرسشنامه‌یار" -->
 		<HeaderPage />
-		<mainLogoSMSVG class="questionnaire-detail__logo-svg" />
+		<img class="questionnaire-detail__logo" :src="questionnaireLogogComputed" alt="">
 		<div class="questionnaire-detail__title">
 			{{ questionnaireDetail?.title }}
 		</div>
@@ -131,6 +138,16 @@ onMounted(() => {
 	display: flex;
 	flex-direction: column;
 
+	&__logo {
+		display: flex;
+		align-self: center;
+		margin-top: 3rem;
+		max-width: 320px;
+		max-height: 280px;
+		object-fit: cover;
+		border-radius: var(--border-radius-primary);
+	}
+
 	&__logo-svg {
 		display: flex;
 		align-self: center;
@@ -141,14 +158,14 @@ onMounted(() => {
 
 	&__title {
 		text-align: center;
-		padding: 0.5rem 2.5rem;
+		padding: 1rem 2rem;
 		margin-bottom: 12px;
 	}
 
 	&__complete-btn {
 		margin: 1rem auto;
 		border-radius: var(--border-radius-primary);
-		background-color: var(--color-background-yellow);
+		background-color: var(--color-background-secondary);
 		padding: 0.75rem 3rem;
 	}
 

@@ -4,10 +4,11 @@ import Background from "@/components/background/Background.vue";
 import QuestionnaireInfoBox from "@/components/questionnaire/QuestionnairesInfoBox.vue";
 import QuestionnaireCard from "@/components/questionnaire/QuestionnaireCard.vue";
 import questionnaireImage from "@/assets/images/questionnaire.png";
-import Loading from "@/components/loadingDots.vue";
 import { useQuestionnaireStore } from "@/stores/questionnaire";
 import { onMounted, computed, ref } from "vue";
+import { useGlobalStore } from "@/stores/global";
 
+const globalStore = useGlobalStore();
 const questionnaireStore = useQuestionnaireStore();
 
 const questionnairesComputed = computed(
@@ -16,9 +17,9 @@ const questionnairesComputed = computed(
 const loading = ref(false);
 
 onMounted(async () => {
-	loading.value = true;
+	globalStore.visibleLoading();
 	await questionnaireStore.getQuestionnaires();
-	loading.value = false;
+	globalStore.inVisibleLoading();
 });
 </script>
 
@@ -34,9 +35,8 @@ onMounted(async () => {
 		/>
 		<div class="questionnaires__title">پرسشنامه‌ها</div>
 		<div class="questionnaires__wrapper">
-			<Loading v-if="loading" class="questionnaires__wrapper-loading" />
 			<QuestionnaireCard
-				v-else-if="questionnairesComputed?.length"
+				v-if="questionnairesComputed?.length"
 				v-for="questionnaire in questionnairesComputed"
 				:title="questionnaire.title"
 				date="۲ روز پیش"
