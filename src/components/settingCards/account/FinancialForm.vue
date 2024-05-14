@@ -73,6 +73,7 @@ onMounted(() => {
 				label="شماره کارت *"
 				variant="underlined"
 				@change="insertSpaceInInput()"
+				dir="ltr"
 			></v-text-field>
 			<div class="financial-form__form__sheba">
 				<v-text-field
@@ -81,6 +82,7 @@ onMounted(() => {
 					color="var(--color-primary-main)"
 					label="شماره شبا *"
 					variant="underlined"
+					dir="ltr"
 				></v-text-field>
 				<span class="financial-form__form__sheba--text">IR</span>
 			</div>
