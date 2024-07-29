@@ -5,7 +5,9 @@ export const useQuestionnaireStore = defineStore({
 	id: 'questionnaire',
 	state: () => ({
         questionnaires: null,
-        questionnaireDetail: null
+        questionnaireDetail: null,
+        questionnaireAnswer: null,
+        questionnaireAnswerError: null,
 	}),
 
 	actions: {
@@ -27,14 +29,18 @@ export const useQuestionnaireStore = defineStore({
 				console.log(error.response);
 			}
 		},
-        // async answerQuestionnaire() {
-		// 	try {
-		// 		await axios.post('/questionnaire/answer-to-form/', {
-
-        //         })
-		// 	} catch (error) {
-		// 		console.log(error.response);
-		// 	}
-		// },
+        async answerQuestionnaire(questionnaireId, user_answers) {
+			try {
+				this.questionnaireAnswer = null;
+				const response = await axios.post('/questionnaire/answer-to-form', {
+					questionnaire: questionnaireId,
+					user_answers
+                });
+				this.questionnaireAnswer = response;
+			} catch (error) {
+				this.questionnaireAnswerError = error.response;
+				console.log(error.response);
+			}
+		},
 	}
 })

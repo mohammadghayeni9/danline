@@ -37,7 +37,7 @@ const panel = ref([]);
         <v-expansion-panels v-model="panel">
             <v-expansion-panel elevation="0" v-if="type === 'teacher'">
                 <v-expansion-panel-title class="expansion-panel__title">{{ title }}</v-expansion-panel-title>
-                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.group">
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.collage">
                     دانشکده: {{ information.collage }}
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="expansion-panel__text" v-if="information?.group">
@@ -66,6 +66,21 @@ const panel = ref([]);
                 </v-expansion-panel-text>
                 <v-expansion-panel-text class="expansion-panel__text">
                     توضیحات: {{ information.description }}
+                </v-expansion-panel-text>
+            </v-expansion-panel>
+            <v-expansion-panel elevation="0" v-if="type === 'questionnaire'">
+                <v-expansion-panel-title class="expansion-panel__title">{{ title }}</v-expansion-panel-title>
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.title">
+                    عنوان کامل پرسشنامه: {{ information.title }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.deadline">
+                    مهلت تکمیل پرسشنامه: {{ information.deadline }}
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text" v-if="information?.required_time">
+                    زمان لازم برای تکمیل پرسشنامه: {{ information.required_time }} دقیقه
+                </v-expansion-panel-text>
+                <v-expansion-panel-text class="expansion-panel__text"  v-if="information?.other">
+                    سایر: {{ information.other }}
                 </v-expansion-panel-text>
             </v-expansion-panel>
         </v-expansion-panels>

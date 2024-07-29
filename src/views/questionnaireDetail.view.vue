@@ -6,7 +6,7 @@ import mainLogoSMSVG from "@/components/icons/main-logo-sm.vue";
 import PersonalInfo from "@/components/profile/PersonalInfo.vue";
 import QuestionnaireSimilarCard from "@/components/questionnaire/QuestionnaireSimilarCard.vue";
 import { useQuestionnaireStore } from "@/stores/questionnaire";
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, reactive } from "vue";
 import { useRoute } from "vue-router";
 import { useGlobalStore } from "@/stores/global";
 import apiConstants from "@/constants/api";
@@ -22,7 +22,17 @@ const questionnaireQuestions = computed(
 	() => questionnaireStore.questionnaireDetail?.data?.data?.questions
 );
 
-const questionnaireLogogComputed = computed(() => apiConstants.baseURL + questionnaireDetail.value?.logo)
+const questionDescription = reactive({
+	title: questionnaireDetail.value?.title,
+	deadline: new Date(questionnaireDetail.value?.deadline).toLocaleDateString(
+		"fa"
+	),
+	required_time: questionnaireDetail.value?.required_time,
+});
+
+const questionnaireLogogComputed = computed(
+	() => apiConstants.baseURL + questionnaireDetail.value?.logo
+);
 
 const dialog = ref(false);
 const closeDialog = () => (dialog.value = false);
@@ -40,11 +50,19 @@ onMounted(async () => {
 		<Background />
 		<!-- :image="questionnaireImage" text="پرسشنامه‌یار" -->
 		<HeaderPage />
-		<img class="questionnaire-detail__logo" :src="questionnaireLogogComputed" alt="">
+		<img
+			class="questionnaire-detail__logo"
+			:src="questionnaireLogogComputed"
+			alt=""
+		/>
 		<div class="questionnaire-detail__title">
 			{{ questionnaireDetail?.title }}
 		</div>
-		<PersonalInfo :information="{}" title="توضیحات" />
+		<PersonalInfo
+			type="questionnaire"
+			:information="questionDescription"
+			title="توضیحات"
+		/>
 		<button class="questionnaire-detail__complete-btn" @click="openDialog">
 			تکمیل پرسشنامه
 		</button>
@@ -61,7 +79,6 @@ onMounted(async () => {
 					<mainLogoSMSVG
 						class="questionnaire-detail__logo-svg mb-10"
 					/>
-					<div class="mt-16">تعداد سوالات:‌ ۱۶</div>
 					<button
 						class="questionnaire-detail__complete-btn px-16 py-2"
 						@click="openDialog"
@@ -74,36 +91,24 @@ onMounted(async () => {
 					dir="rtl"
 					v-else
 				>
+					<img
+						class="questionnaire-detail__dialog-content__question-wrapper__logo"
+						:src="questionnaireLogogComputed"
+						alt=""
+					/>
 					<div
 						class="questionnaire-detail__dialog-content__question-wrapper__title"
 					>
-						مدل کسب درمد را توضیح دهید
+						تعداد سوالات: {{ questionnaireQuestions?.length }}
 					</div>
-					<v-radio-group
-						class="questionnaire-detail__dialog-content__question-wrapper__items"
+
+					<router-link
+						:to="'/questionnaires/questions/' + route.params.id"
+						class="questionnaire-detail__complete-btn px-12 py-1"
+						@click="openDialog"
 					>
-						<v-radio label="خیلی خوب" value="1"></v-radio>
-						<v-radio label="خوب" value="2"></v-radio>
-						<v-radio label="متوسط" value="3"></v-radio>
-						<v-radio label="بد" value="4"></v-radio>
-						<v-radio label="خیلی بد" value="5"></v-radio>
-					</v-radio-group>
-					<div
-						class="questionnaire-detail__dialog-content__question-wrapper__actions"
-					>
-						<button
-							class="questionnaire-detail__complete-btn px-12 py-1"
-							@click="openDialog"
-						>
-							بعدی
-						</button>
-						<button
-							class="questionnaire-detail__complete-btn px-12 py-1"
-							@click="openDialog"
-						>
-							قبلی
-						</button>
-					</div>
+						شروع
+					</router-link>
 				</div>
 			</div>
 		</v-dialog>
@@ -143,7 +148,9 @@ onMounted(async () => {
 		align-self: center;
 		margin-top: 3rem;
 		max-width: 320px;
-		max-height: 280px;
+		min-width: 320px;
+		max-height: 250px;
+		min-height: 250px;
 		object-fit: cover;
 		border-radius: var(--border-radius-primary);
 	}
@@ -193,6 +200,7 @@ onMounted(async () => {
 
 				&__title {
 					padding-bottom: 24px;
+					text-align: center;
 				}
 
 				&__actions {

@@ -12,6 +12,7 @@ import notificationsView from "@/views/notifications.view.vue";
 import newsAndNotificationsDetailView from "@/views/newsAndNotificationsDetail.view.vue";
 import questionnairesView from "@/views/questionnaires.view.vue";
 import questionnaireDetailView from "@/views/questionnaireDetail.view.vue";
+import questionnaireQuestionsView from "@/views/questionnaireQuestions.view.vue";
 import profileView from "@/views/profile.view.vue";
 import paymentView from "@/views/payment.view.vue";
 import basketView from "@/views/basket.view.vue";
@@ -95,6 +96,11 @@ const router = createRouter({
 			path: "/questionnaires/:id",
 			name: "questionnaire-detail",
 			component: questionnaireDetailView,
+		},
+		{
+			path: "/questionnaires/questions/:id",
+			name: "questionnaire-questions",
+			component: questionnaireQuestionsView,
 		},
 		{
 			path: "/profile",
