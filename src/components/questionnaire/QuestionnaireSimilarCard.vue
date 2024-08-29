@@ -7,7 +7,6 @@ const props = defineProps({
     },
     link: {
         type: String,
-        default: 'questionnaires/1'
     }
 })
 

@@ -126,8 +126,7 @@ onMounted(() => {
 					<span> ارزشیابی اساتید </span>
 				</router-link>
 				<router-link
-					to="/"
-					@click="showToastForDisableItems"
+					to="/questionnaires"
 					class="home-tiles__wrapper__tile item2"
 				>
 					<span>پرسشنامه</span>
@@ -316,7 +315,7 @@ onMounted(() => {
 					align-items: center;
 					justify-content: space-between;
 					font-size: 1rem;
-					filter: grayscale(100%);
+					// filter: grayscale(100%);
 					// pointer-events: none;
 
 					img {

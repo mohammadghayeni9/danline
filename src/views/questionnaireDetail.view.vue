@@ -21,14 +21,17 @@ const questionnaireDetail = computed(
 const questionnaireQuestions = computed(
 	() => questionnaireStore.questionnaireDetail?.data?.data?.questions
 );
+const similarQuestionnaires = computed(
+	() => questionnaireStore.questionnaireDetail?.data?.data?.similar
+);
 
-const questionDescription = reactive({
+const questionDescription = computed(() => reactive({
 	title: questionnaireDetail.value?.title,
 	deadline: new Date(questionnaireDetail.value?.deadline).toLocaleDateString(
 		"fa"
 	),
 	required_time: questionnaireDetail.value?.required_time,
-});
+}));
 
 const questionnaireLogogComputed = computed(
 	() => apiConstants.baseURL + questionnaireDetail.value?.logo
@@ -115,20 +118,9 @@ onMounted(async () => {
 		<div class="questionnaire-detail__similar-title">موارد مشابه</div>
 		<div class="questionnaire-detail__similar-wrapper">
 			<QuestionnaireSimilarCard
-				title=" نظرسنجی ساعات کاری کتابخانه مرکزی "
-				link="3"
-			/>
-			<QuestionnaireSimilarCard
-				title=" نظرسنجی ساعات کاری کتابخانه مرکزی و شیوه امانت‌دهی کتاب‌ها"
-				link="4"
-			/>
-			<QuestionnaireSimilarCard
-				title=" نظرسنجی ساعات کاری کتابخانه مرکزی و شیوه امانت‌دهی کتاب‌ها نظرسنجی ساعات کاری کتابخانه مرکزی و شیوه امانت‌دهی کتاب‌ها"
-				link="5"
-			/>
-			<QuestionnaireSimilarCard
-				title=" نظرسنجی ساعات کاری کتابخانه مرکزی و شیوه امانت‌دهی کتاب‌ها"
-				link="6"
+				v-for="questionnaire in similarQuestionnaires"
+				:title="questionnaire.title"
+				:link="'questionnaires/' + questionnaire.id"
 			/>
 		</div>
 	</div>

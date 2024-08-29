@@ -14,6 +14,12 @@ const questionnaireStore = useQuestionnaireStore();
 const questionnairesComputed = computed(
 	() => questionnaireStore.questionnaires?.data?.data?.questionnaires
 );
+const activeQuestionnairesComputed = computed(
+	() => questionnaireStore.questionnaires?.data?.data?.number_of_active
+);
+const answeredQuestionnairesComputed = computed(
+	() => questionnaireStore.questionnaires?.data?.data?.number_of_answered
+);
 const loading = ref(false);
 
 onMounted(async () => {
@@ -29,8 +35,8 @@ onMounted(async () => {
 		<!-- :image="questionnaireImage" text="پرسشنامه‌یار" -->
 		<HeaderPage />
 		<QuestionnaireInfoBox
-			:completedQuestionnaireCount="3"
-			:activeQuestionnaireCount="4"
+			:completedQuestionnaireCount="answeredQuestionnairesComputed"
+			:activeQuestionnaireCount="activeQuestionnairesComputed"
 			class="questionnaires__info-box"
 		/>
 		<div class="questionnaires__title">پرسشنامه‌ها</div>
@@ -41,6 +47,7 @@ onMounted(async () => {
 				:title="questionnaire.title"
 				date="۲ روز پیش"
 				:link="'questionnaires/' + questionnaire.id"
+				:is-complete="questionnaire.answered"
 			/>
 			<div class="text-center" v-else>
 				پرسشنامه‌ای برای نمایش وجود ندارد

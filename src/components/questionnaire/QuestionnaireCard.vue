@@ -1,5 +1,6 @@
 <script setup>
-import { toRefs } from 'vue';
+import computeRelativeDate from "@/utils/dateUtils";
+import { toRefs, ref, computed } from 'vue';
 
 const props = defineProps({
     title: {
@@ -17,11 +18,16 @@ const props = defineProps({
     }
 })
 
-const { title, date, isComplete, link } = toRefs(props)
+const { title, date, isComplete, link } = toRefs(props);
+
+const relativeDateRef = ref(null); 
+relativeDateRef.value = computeRelativeDate(date.value) || "2 روز پیش";
+
+const linkComputed = computed(() => isComplete.value ? "" : link.value)
 </script>
 
 <template>
-    <router-link :to="link" class="questionnaire-card" :class="{ completed: isComplete }">
+    <router-link :to='linkComputed' class="questionnaire-card" :class="{ completed: isComplete }">
         <div class="questionnaire-card__title">
             {{ title }} 
         </div>
@@ -44,6 +50,7 @@ const { title, date, isComplete, link } = toRefs(props)
     &.completed {
         background-color: transparent;
         border: 2px solid var(--color-background-green);
+        pointer-events: none;
     }
 
     &__title {
