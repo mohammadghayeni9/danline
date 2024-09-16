@@ -81,32 +81,26 @@ const imageLoadingRef = ref(false);
 const uploadImage = (e) => {
 	const file = e.target?.files?.[0];
 	if (file) {
-		if (file.size <= 1024000) {
-			imageLoadingRef.value = true;
-			const formData = new FormData();
-			formData.append("picture", file);
-			authStore
-				.uploadProfilePicture(formData)
-				.then(async () => {
-					if (authStore.uploadProfilePictureData?.status == 200) {
-						await authStore.getUserProfile();
-						toast.success("عکس با موفقیت بارگذاری شد");
-					} else {
-						toast.error(
-							"مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید"
-						);
-					}
-					setTimeout(() => (imageLoadingRef.value = false), 1000);
-				})
-				.catch(() => {
-					imageLoadingRef.value = false;
+		imageLoadingRef.value = true;
+		const formData = new FormData();
+		formData.append("picture", file);
+		authStore
+			.uploadProfilePicture(formData)
+			.then(async () => {
+				if (authStore.uploadProfilePictureData?.status == 200) {
+					await authStore.getUserProfile();
+					toast.success("عکس با موفقیت بارگذاری شد");
+				} else {
 					toast.error(
 						"مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید"
 					);
-				});
-		} else {
-			toast.error("لطفا عکس با کیفیت کمتر از یک مگابایت بارگذاری کنید");
-		}
+				}
+				setTimeout(() => (imageLoadingRef.value = false), 1000);
+			})
+			.catch(() => {
+				imageLoadingRef.value = false;
+				toast.error("مشکلی رخ داده است لطفا دقایقی بعد مجدد تلاش کنید");
+			});
 	}
 };
 
@@ -121,7 +115,7 @@ const goToPreviousTab = () => {
 		getActiveProfileTab() == "account-financial" ||
 		getActiveProfileTab() == "account-profile"
 	) {
-		setActiveProfileTab("account-menu")
+		setActiveProfileTab("account-menu");
 	} else {
 		setActiveProfileTab("menu");
 	}
