@@ -57,14 +57,6 @@ const usernameComputed = computed(() => localStorage.getItem("username"))
 		>
 			جمع‌آوری کتاب
 		</button>
-		<!-- <div class="menu-card__line" v-if="usernameComputed == 'mohammad9' || usernameComputed == 'mahdi123' || usernameComputed == 'admin'"></div>
-		<button
-			class="menu-card__link"
-			v-if="usernameComputed == 'mohammad9' || usernameComputed == 'mahdi123' || usernameComputed == 'admin' "
-			@click="goToPage('/questionnaires')"
-		>
-			پرسشنامه
-		</button> -->
 	</div>
 </template>
 

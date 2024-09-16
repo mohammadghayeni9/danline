@@ -9,6 +9,7 @@ import SendCode from '@/components/Forms/Account/SendCode.vue';
 import ForgetPassword from '@/components/Forms/Account/ForgetPassword.vue';
 import { useRouter, useRoute } from 'vue-router'
 import { computed } from 'vue';
+import InviteCode from '@/components/Forms/Account/InviteCode.vue';
 
 const router = useRouter();
 const route = useRoute();
@@ -32,6 +33,9 @@ const activeComponent = computed(() => {
 
         case 'forget-password':
             return ForgetPassword;
+
+        case 'invite-code':
+            return InviteCode;
 
         default:
             router.push({

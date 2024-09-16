@@ -35,17 +35,17 @@ const completeProfile = () => {
 			loading.value = true;
 			authStore
 				.completeProfile(registerForm)
-				.then(() => {
+				.then(async () => {
 					loading.value = false;
 					if (authStore.completionProfileData?.status == 200) {
 						toast.success(
-							"ثبت‌نام شما با موفقیت انجام شد\n با نام کاربری و کلمه عبور انتخابی وارد شوید"
+							"ثبت‌نام شما با موفقیت انجام شد"
 						);
 						localStorage.removeItem("token");
 						localStorage.setItem("username", registerForm.username);
 						router.push({
 							query: {
-								form: "login",
+								form: "invite-code",
 							},
 						});
 					} else if (

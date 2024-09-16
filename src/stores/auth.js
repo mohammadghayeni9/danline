@@ -26,6 +26,8 @@ export const useAuthStore = defineStore({
 		versionData: null,
 		financialData: null,
 		completionFinancialData: null,
+		inviteCodeData: null,
+		inviteCodeError: null,
 	}),
 
 	actions: {
@@ -89,6 +91,7 @@ export const useAuthStore = defineStore({
 					password: information.password,
 					first_name: information.firstName,
 					last_name: information.lastName,
+					reeferral_code: information.inviteCode,
 					university: information.university,
 					collage: information.faculty,
 				})
@@ -203,6 +206,18 @@ export const useAuthStore = defineStore({
 				this.completionFinancialData = response;
 			} catch (error) {
 				console.log(error.response);
+			}
+		},
+		async setInviteCode(inviteCode) {
+			try {
+				this.inviteCodeData = null;
+				this.inviteCodeError = null;
+				const response = await axios.post('/accounts/registration-referral-code/', {
+					code: inviteCode
+				})
+				this.inviteCodeData = response;
+			} catch (error) {
+				this.inviteCodeError = error;
 			}
 		},
 	}

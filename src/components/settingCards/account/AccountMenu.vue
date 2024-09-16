@@ -57,6 +57,16 @@ const isFinancialInfoComplete = computed(()=> {
             <button class="account-menu__links__link" @click="setActiveProfileTab('account-change-password')">
                 تغییر کلمه عبور
             </button>
+            <div class="account-menu__links__line"></div>
+            <button class="account-menu__links__link">
+                <span class="account-menu__links__link--key">کد معرف</span>
+                <span class="account-menu__links__link--value">{{ userProfile?.referral_code }}</span>
+            </button>
+            <div class="account-menu__links__line"></div>
+            <button class="account-menu__links__link">
+                <span class="account-menu__links__link--key">امتیاز</span>
+                <span class="account-menu__links__link--value">{{ userProfile?.score }}</span>
+            </button>
         </div>
     </div>
 </template>
@@ -88,6 +98,14 @@ const isFinancialInfoComplete = computed(()=> {
 
             &--image {
                 width: 26px;
+            }
+
+            &--value {
+                font-size: 0.95rem;
+                background-color: var(--color-background-green);
+                color: var(--color-text-white);
+                padding: 1px 8px;
+                border-radius: 6px;
             }
         }
 
