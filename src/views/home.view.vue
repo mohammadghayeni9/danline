@@ -20,8 +20,20 @@ const toast = useToast();
 const authStore = useAuthStore();
 const sliderImages = ref([
 	{
+		image: sliderImage1,
+		link: "teacher-search",
+	},
+	{
+		image: sliderImage2,
+		link: "book-search",
+	},
+	{
 		image: sliderImage3,
 		link: "news-notifications",
+	},
+	{
+		image: sliderImage4,
+		link: "questionnaires",
 	},
 ]);
 const usernameComputed = computed(() => localStorage.getItem("username"));
@@ -110,19 +122,15 @@ onMounted(() => {
 		</div>
 		<div class="home-tiles">
 			<div class="home-tiles__wrapper">
-				<!-- to="/teacher-search" -->
 				<router-link
-					to="/"
-					@click="showToastForDisableItems"
+					to="/teacher-search"
 					class="home-tiles__wrapper__tile item1"
 				>
 					<img :src="teacherImage" />
 					<span> ارزشیابی اساتید </span>
 				</router-link>
-				<!-- to="/questionnaires" -->
 				<router-link
-					to="/"
-					@click="showToastForDisableItems"
+					to="/questionnaires"
 					class="home-tiles__wrapper__tile item2"
 				>
 					<span>پرسشنامه</span>
@@ -138,10 +146,8 @@ onMounted(() => {
 					</div>
 					<img :src="newsImage" />
 				</router-link>
-				<!-- to="/book-search" -->
 				<router-link
-					to="/"
-					@click="showToastForDisableItems"
+					to="/book-search"
 					class="home-tiles__wrapper__tile item4"
 				>
 					<span>کتاب و جزوه</span>
@@ -289,7 +295,6 @@ onMounted(() => {
 					color: var(--color-primary-main);
 					display: flex;
 					align-items: center;
-					filter: grayscale(100%);
 
 					img {
 						max-width: 120px;
@@ -314,7 +319,6 @@ onMounted(() => {
 					align-items: center;
 					justify-content: space-between;
 					font-size: 1rem;
-					filter: grayscale(100%);
 					// pointer-events: none;
 
 					img {
@@ -367,7 +371,6 @@ onMounted(() => {
 					color: var(--color-text-white);
 					display: flex;
 					align-items: center;
-					filter: grayscale(100%);
 					// pointer-events: none;
 
 					img {
