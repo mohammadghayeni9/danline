@@ -31,7 +31,7 @@ const getVerifyCodeWitPhonehNumber = async () => {
 							},
 						});
 					} else if (authStore.otpCodeError?.status == 400) {
-						toast.error(authStore.otpCodeError.data.error.message);
+						toast.error(authStore.otpCodeError.data.error.msg);
 					} else {
 						toast.error(
 							"مشکلی رخ داده‌ است لطفا دقایقی بعد تلاش کنید"

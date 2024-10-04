@@ -20,6 +20,7 @@ const setInviteCode = async () => {
 				authStore.inviteCodeData?.response?.status == 200 ||
 				authStore.inviteCodeData?.status == 200
 			) {
+				localStorage.removeItem("token");
 				toast.success("کد معرف با موفقیت ثبت شد");
 			} else if (
 				authStore.inviteCodeError?.response?.status == 400 ||
@@ -38,6 +39,7 @@ const setInviteCode = async () => {
 };
 
 const cancelInviteCode = () => {
+	localStorage.removeItem("token");
 	router.push({
 		query: {
 			form: "login",
@@ -64,7 +66,6 @@ const cancelInviteCode = () => {
 				backgroundColor="var(--color-background-red)"
 				color="var(--color-text-white)"
 				radius="var(--border-radius-primary)"
-				:isLoading="loading"
 				@click="cancelInviteCode"
 			/>
 			<BaseButton

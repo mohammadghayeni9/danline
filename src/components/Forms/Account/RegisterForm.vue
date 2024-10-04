@@ -41,7 +41,6 @@ const completeProfile = () => {
 						toast.success(
 							"ثبت‌نام شما با موفقیت انجام شد"
 						);
-						localStorage.removeItem("token");
 						localStorage.setItem("username", registerForm.username);
 						router.push({
 							query: {

@@ -160,7 +160,7 @@ router.beforeEach((to, from, next) => {
 		}
 	} else {
 		if (localStorage.getItem("token")) {
-			if (to.query.form === "register") {
+			if (to.query.form === "register" || to.query.form === "invite-code") {
 				next();
 			} else {
 				next({ name: "home" });

@@ -63,7 +63,7 @@ const createUser = async () => {
             then(() => {
                 if (authStore.creationUserData?.status == 200) {
                     let decodedToken = parseJwt(authStore.creationUserData.data.token);
-                    localStorage.setItem('token', authStore.creationUserData.data.token)
+                    localStorage.setItem('token', authStore.creationUserData.data.token);
                     localStorage.setItem('group', decodedToken.group);
                     router.push({
                         query: {

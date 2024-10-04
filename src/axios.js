@@ -25,7 +25,7 @@ instance.interceptors.response.use((response) => {
             localStorage.clear();
             setTimeout(() => {
                 location.reload();
-            }, 2000)
+            }, 3000)
         }
     }
     return Promise.reject(error);
