@@ -175,7 +175,7 @@ onMounted(async () => {
 			border-radius: var(--border-radius-secondary);
 			min-height: 100%;
 			min-width: 300px;
-			max-width: 90vw;
+			max-width: var(--width-max-size);
 
 			&__start {
 				display: flex;
@@ -189,6 +189,11 @@ onMounted(async () => {
 				display: flex;
 				flex-direction: column;
 				padding: 12px;
+
+				&__logo {
+					border-radius: var(--border-radius-primary);
+					margin-bottom: 12px;
+				}
 
 				&__title {
 					padding-bottom: 24px;
