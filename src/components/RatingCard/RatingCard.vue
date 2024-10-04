@@ -27,16 +27,17 @@ const evalTeacher = () => {
 		loading.value = true;
 		teacherStore
 			.evalTeacher(route.params.id, scoresComputed.value)
-			.then(() => {
+			.then(async () => {
 				if (teacherStore.teacherEval?.status == 200) {
 					loading.value = false;
 					isRating.value = false;
-					teacherStore.getTeacherDetail(route.params.id);
 					if (isTeacherEvaluated.value) {
 						toast.success("ارزیابی شما با موفقیت ویرایش شد");
 					} else {
 						toast.success("ارزیابی شما با موفقیت ثبت شد");
 					}
+					await teacherStore.getTeacherDetail(route.params.id);
+					clearScores();
 				}
 			})
 			.catch(() => (loading.value = false));
@@ -73,6 +74,17 @@ const getEvalItems = () => {
 		loading.value = false;
 	}
 };
+
+const clearScores = () => {
+	for (const item of evalItemsComputed.value) {
+		scores.value[item.id] = 0;
+	}
+};
+
+const cancelRaiting = () => {
+	isRating.value = false;
+	clearScores();
+}
 
 onMounted(() => {
 	getEvalItems();
@@ -123,11 +135,7 @@ onMounted(() => {
 			>
 				<div
 					class="cancel-comment-button"
-					@click="
-						() => {
-							isRating = false;
-						}
-					"
+					@click="cancelRaiting"
 				>
 					<span>لغو</span>
 				</div>
