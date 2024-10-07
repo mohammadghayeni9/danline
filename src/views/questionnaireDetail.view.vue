@@ -120,7 +120,7 @@ onMounted(async () => {
 			<QuestionnaireSimilarCard
 				v-for="questionnaire in similarQuestionnaires"
 				:title="questionnaire.title"
-				:link="'questionnaires/' + questionnaire.id"
+				:link="'/questionnaires/' + questionnaire.id"
 			/>
 		</div>
 	</div>
