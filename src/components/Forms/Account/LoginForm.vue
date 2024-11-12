@@ -112,14 +112,14 @@ const login = async () => {
 			@click="login"
 		/>
 		<v-row class="text-caption pt-4" justify="center">
-			<v-col
+			<!-- <v-col
 				class="pa-0 pointer"
 				cols="auto"
 				@click="updateQueryRoute('forget-password')"
 			>
 				فراموشی کلمه عبور
-			</v-col>
-			<v-col class="pa-0 px-2" cols="auto">/</v-col>
+			</v-col> -->
+			<!-- <v-col class="pa-0 px-2" cols="auto">/</v-col> -->
 			<v-col
 				class="pa-0 pointer"
 				cols="auto"
