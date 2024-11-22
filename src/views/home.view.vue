@@ -12,12 +12,14 @@ import questionnaireImage from "@/assets/images/dashboard/questionnaire.png";
 import placeholderImage from "@/assets/images/placeholder.png";
 import apiConstants from "@/constants/api";
 import { computed, ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import { version } from "../../package.json";
 import { useAuthStore } from "@/stores/auth.js";
 
 const toast = useToast();
 const authStore = useAuthStore();
+const router = useRouter();
 const sliderImages = ref([
 	{
 		image: sliderImage1,
@@ -86,6 +88,10 @@ const reload = () => {
 	location.reload();
 };
 
+const goToPofile = () => {
+	router.push('/profile')
+}
+
 onMounted(() => {
 	getUserProfile();
 	setTimeout(() => checkForUpdate(), 2000);
@@ -95,7 +101,7 @@ onMounted(() => {
 <template>
 	<div class="home">
 		<div class="home-header">
-			<div class="home-header__username">
+			<div class="home-header__username" @click="goToPofile">
 				<div class="home-header__username__image">
 					<img :src="profileImageComputed" />
 				</div>
@@ -225,6 +231,7 @@ onMounted(() => {
 			gap: 5px;
 			font-weight: bold;
 			margin-top: -5px;
+			cursor: pointer;
 
 			&__image {
 				border-radius: 50%;
