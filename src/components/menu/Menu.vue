@@ -1,8 +1,17 @@
 <script setup>
-import homeSVG from '@/components/svgs/home.svg';
+import contactSVG from '@/components/svgs/contact-us.svg';
 import userSVG from '@/components/svgs/user.svg';
 import mainLogoSMSVG from '@/components/icons/main-logo-sm.vue';
 import { useRoute } from 'vue-router'
+import { useProfileStore } from "@/stores/profile.js";
+
+const profileStore = useProfileStore();
+
+const setActiveProfileTab = (tabName) =>
+	profileStore.setActiveProfileTab(tabName);
+
+const getActiveProfileTab = () => 
+    profileStore.getActiveProfileTab();
 
 const route = useRoute();
 
@@ -14,12 +23,12 @@ const route = useRoute();
             <userSVG />
             <span>پروفایل</span>
         </router-link>
-        <div class="menu-logo">
+        <router-link to="/" class="menu-logo">
             <mainLogoSMSVG class="menu-logo-svg" />
-        </div>
-        <router-link class="menu-home" to="/" :class="{ 'active': route.name === 'home' }">
-            <homeSVG />
-            <span>خانه</span>
+        </router-link>
+        <router-link class="menu-home" to="/profile" @click="setActiveProfileTab('contact-us')" :class="{ 'active': route.name === 'profile' && getActiveProfileTab() == 'contact-us' }">
+            <contactSVG />
+            <span>ارتباط با ما</span>
         </router-link>
     </div>
 </template>
@@ -94,7 +103,7 @@ const route = useRoute();
             opacity: 0.75;
 
             :deep(path) {
-                fill: var(--color-text-secondary);
+                fill: var(--color-text-secondary) !important;
             }
         }
     }
